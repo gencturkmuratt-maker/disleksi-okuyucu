@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>RahatOku — Akıcı ve Odaklı Okuma Alanı</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -77,20 +79,20 @@
         <span class="text-lg font-semibold italic text-slate-700 leading-tight mt-0.5" style="font-family: 'Playfair Display', Georgia, serif;">Murat Gençtürk</span>
       </div>
 
-      <div class="flex items-center gap-2 flex-wrap">
-        <button id="toggleLibraryBtn" type="button" class="px-3 py-1.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="toggleLibraryBtn" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
           Çalışma Metinleri
         </button>
-        <button id="toggleEditBtn" type="button" class="px-3 py-1.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
+        <button id="toggleEditBtn" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
           Metni Düzenle
         </button>
-        <button id="fullscreenBtn" type="button" class="px-3 py-1.5 text-sm font-medium rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 transition">
+        <button id="fullscreenBtn" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 transition">
           Tam Ekran
         </button>
-        <button id="toggleControlsBtn" type="button" class="lg:hidden px-3 py-1.5 text-sm font-medium rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
+        <button id="toggleControlsBtn" type="button" class="lg:hidden px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
           Ayarlar
         </button>
-        <button id="resetBtn" type="button" class="px-3 py-1.5 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100 transition">
+        <button id="resetBtn" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100 transition">
           Sıfırla
         </button>
       </div>
@@ -179,6 +181,19 @@
           <button type="button" data-theme="mint" title="Nane Yeşili" class="theme-btn h-9 rounded-xl border border-slate-300 shadow-sm" style="background:#ECFDF5;"></button>
           <button type="button" data-theme="blue" title="Açık Mavi" class="theme-btn h-9 rounded-xl border border-slate-300 shadow-sm" style="background:#EFF6FF;"></button>
           <button type="button" data-theme="dark" title="Koyu Mod" class="theme-btn h-9 rounded-xl border border-slate-400 shadow-sm" style="background:#18181B;"></button>
+        </div>
+      </div>
+
+      <!-- Text Color -->
+      <div>
+        <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Yazı Rengi</span>
+        <div class="grid grid-cols-6 gap-2">
+          <button type="button" data-fg="auto" title="Tema Varsayılanı" class="fg-btn h-9 rounded-xl border-2 border-blue-600 bg-slate-100 text-[11px] font-bold text-slate-700 shadow-sm">Oto</button>
+          <button type="button" data-fg="#111827" title="Siyah" class="fg-btn h-9 rounded-xl border border-slate-300 shadow-sm" style="background:#111827;"></button>
+          <button type="button" data-fg="#1E3A8A" title="Lacivert" class="fg-btn h-9 rounded-xl border border-slate-300 shadow-sm" style="background:#1E3A8A;"></button>
+          <button type="button" data-fg="#065F46" title="Koyu Yeşil" class="fg-btn h-9 rounded-xl border border-slate-300 shadow-sm" style="background:#065F46;"></button>
+          <button type="button" data-fg="#7C2D12" title="Kahve / Bordo" class="fg-btn h-9 rounded-xl border border-slate-300 shadow-sm" style="background:#7C2D12;"></button>
+          <button type="button" data-fg="#FFFFFF" title="Beyaz (Koyu zemin için)" class="fg-btn h-9 rounded-xl border border-slate-300 shadow-sm" style="background:#FFFFFF;"></button>
         </div>
       </div>
 
@@ -304,7 +319,7 @@
       </div>
 
       <!-- Reader Surface -->
-      <div id="readerContainer" class="reader-surface relative rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-10 min-h-[460px] overflow-hidden select-text">
+      <div id="readerContainer" class="reader-surface relative rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-10 min-h-[460px] overflow-hidden select-text">
         <div id="readingRuler" class="reading-ruler hidden flex items-center justify-end pr-2" style="top: 40px; height: 42px;">
           <button id="rulerHandle" type="button" aria-label="Cetveli sürükle" class="pointer-events-auto touch-none select-none w-8 h-7 rounded-full bg-amber-500/90 text-white shadow flex items-center justify-center text-xs font-bold cursor-ns-resize">
             ⇅
@@ -545,6 +560,7 @@
       wordSpacing: 0.16,
       lineHeight: 1.9,
       theme: 'cream',
+      textColor: 'auto',
       ruler: false,
       syllable: false,
       confusable: false,
@@ -872,8 +888,9 @@
 
     function applyStyles() {
       const t = THEMES[state.theme] || THEMES.cream;
+      const resolvedFg = (state.textColor && state.textColor !== 'auto') ? state.textColor : t.fg;
       document.documentElement.style.setProperty('--reader-bg', t.bg);
-      document.documentElement.style.setProperty('--reader-fg', t.fg);
+      document.documentElement.style.setProperty('--reader-fg', resolvedFg);
       document.documentElement.style.setProperty('--ruler-color', t.rulerBg);
       document.documentElement.style.setProperty('--ruler-border', t.rulerBorder);
       document.documentElement.style.setProperty('--syl-0', t.syl0);
@@ -914,6 +931,13 @@
 
       document.querySelectorAll('.theme-btn').forEach(btn => {
         const active = btn.dataset.theme === state.theme;
+        btn.classList.toggle('border-blue-600', active);
+        btn.classList.toggle('border-2', active);
+        btn.classList.toggle('scale-105', active);
+      });
+
+      document.querySelectorAll('.fg-btn').forEach(btn => {
+        const active = btn.dataset.fg === state.textColor;
         btn.classList.toggle('border-blue-600', active);
         btn.classList.toggle('border-2', active);
         btn.classList.toggle('scale-105', active);
@@ -1152,6 +1176,13 @@
     document.querySelectorAll('.theme-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.theme = btn.dataset.theme;
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('.fg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.textColor = btn.dataset.fg;
         renderAll();
       });
     });
