@@ -60,7 +60,7 @@
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
   <!-- Top Bar -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+  <header id="topHeader" class="bg-white border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
@@ -73,8 +73,14 @@
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
+        <button id="toggleLibraryBtn" type="button" class="px-3 py-1.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
+          Sınıf Metinleri
+        </button>
         <button id="toggleEditBtn" type="button" class="px-3 py-1.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
           Metni Düzenle
+        </button>
+        <button id="fullscreenBtn" type="button" class="px-3 py-1.5 text-sm font-medium rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 transition">
+          Tam Ekran
         </button>
         <button id="toggleControlsBtn" type="button" class="lg:hidden px-3 py-1.5 text-sm font-medium rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
           Ayarlar
@@ -226,8 +232,15 @@
 
     </aside>
 
+    <!-- Floating Exit Fullscreen Bar -->
+    <div id="fullscreenExitBar" class="hidden fixed top-3 right-3 z-50 flex items-center gap-2 bg-white/95 backdrop-blur border border-slate-300 shadow-lg rounded-full px-3 py-1.5">
+      <button id="exitFullscreenBtn" type="button" class="text-xs sm:text-sm font-semibold text-slate-800 hover:text-blue-600 transition">
+        ✕ Tam Ekrandan Çık
+      </button>
+    </div>
+
     <!-- Right Reading / Editing Area -->
-    <section class="lg:col-span-8 flex flex-col gap-3">
+    <section id="readerSection" class="lg:col-span-8 flex flex-col gap-3">
 
       <!-- Legend when confusable highlight is active -->
       <div id="letterLegend" class="hidden bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs flex flex-wrap items-center gap-3 text-slate-700">
@@ -237,6 +250,26 @@
         <span><strong class="hl-p px-1.5">p</strong> Yeşil</span>
         <span><strong class="hl-m px-1.5">m</strong> Mor</span>
         <span><strong class="hl-n px-1.5">n</strong> Turuncu</span>
+      </div>
+
+      <!-- Grade-Level Text Library (hidden by default) -->
+      <div id="libraryBox" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Sınıf Düzeyine Göre Hazır Metinler</h2>
+            <p class="text-xs text-slate-500">Öğrencinin düzeyine uygun bir metin seçip hemen okumaya başlayın.</p>
+          </div>
+          <button id="closeLibraryBtn" type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 transition">
+            Kapat
+          </button>
+        </div>
+        <div id="gradeTabs" class="flex flex-wrap gap-1.5">
+          <button type="button" data-grade="1" class="grade-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition">1. Sınıf</button>
+          <button type="button" data-grade="2" class="grade-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition">2. Sınıf</button>
+          <button type="button" data-grade="3" class="grade-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition">3. Sınıf</button>
+          <button type="button" data-grade="4" class="grade-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition">4. Sınıf</button>
+        </div>
+        <div id="gradeTextsList" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
       </div>
 
       <!-- Editor View (hidden by default) -->
@@ -280,11 +313,86 @@
 
   </main>
 
+  <footer id="pageFooter" class="max-w-7xl w-full mx-auto px-4 pb-5 pt-1 text-center sm:text-right text-xs text-slate-400">
+    Hazırlayan: Murat Gençtürk
+  </footer>
+
   <script>
     const SAMPLES = {
       story: `Küçük kirpi Pamuk, ormanda yürürken parlak bir yaprak buldu. Yaprağın üzerinde minik bir uğur böceği uyuyordu. Pamuk, arkadaşını uyandırmamak için çok yavaş adımlarla yoluna devam etti.\n\nAkşam güneşi ağaçların arasından süzülürken, yuvasına vardığında gördüğü bu güzel günü defterine çizdi. Ertesi sabah ormanda yeni maceralar onu bekliyordu.`,
       letters: `Baloncu dede, mavi bisikletiyle parkın kapısından içeri girdi. Elindeki pembe ve beyaz balonları çocuklara dağıttı. Deniz, büyük bir balon seçip neşeyle zıpladı.\n\nMinik kedi Duman, minderinin üzerinde mışıl mışıl uyurken dışarıdan gelen neşeli sesleri dinledi. Bahçedeki nar ağacının altında beş arkadaş oyun oynadı.`,
       nature: `Deniz kaplumbağaları, yumurtalarını bırakmak için her yıl aynı kumsallara geri döner. Yavrular gece karanlığında yumurtadan çıkar ve ay ışığının denizdeki yansımasını takip ederek suya ulaşır.\n\nBu yüzden sahillerdeki yapay ışıkların azaltılması, yavru kaplumbağaların yönlerini doğru bulabilmesi için çok önemlidir.`
+    };
+
+    const GRADE_TEXTS = {
+      '1': [
+        {
+          title: 'Ali ile Topu',
+          tag: 'Kısa cümleler',
+          text: `Ali eline top aldı. Topu yere attı. Top sekip durdu. Ali topu tuttu. Oya ile pas attı. İki arkadaş çok neşeli oyun oynadı.`
+        },
+        {
+          title: 'Ela ve Lale',
+          tag: 'Temel heceler',
+          text: `Ela eline lale aldı. Lale al renkli. Ela laleyi annesine verdi. Annesi çok mutlu oldu. Masaya güzel bir vazo koydu.`
+        },
+        {
+          title: 'Minik Kedi',
+          tag: 'Günlük yaşam',
+          text: `Sarı kedi kapıda durdu. Süt içmek istedi. Ece kaba ılık süt koydu. Kedi sütü içti ve mırıldandı. Sonra mindere kıvrılıp uyudu.`
+        }
+      ],
+      '2': [
+        {
+          title: 'Baloncu Dede',
+          tag: 'b – d ayrımı',
+          text: `Baloncu dede, mavi bisikletiyle parkın kapısından içeri girdi. Elindeki pembe ve beyaz balonları çocuklara dağıttı. Deniz, büyük bir balon seçip neşeyle zıpladı.\n\nDede, bisikletinin ziline bastı ve gülümseyerek diğer sokağa doğru ilerledi.`
+        },
+        {
+          title: 'Mavi Minder',
+          tag: 'm – n ayrımı',
+          text: `Minik kedi Duman, mavi minderinin üzerinde mışıl mışıl uyuyordu. Dışarıdan gelen neşeli kuş seslerini dinledi. Bahçedeki nar ağacının altında beş arkadaş ip atlıyordu.\n\nDuman da yanlarına gidip oyunu izledi.`
+        },
+        {
+          title: 'Küçük Kirpi Pamuk',
+          tag: 'Kısa öykü',
+          text: `Küçük kirpi Pamuk, ormanda yürürken parlak bir yaprak buldu. Yaprağın üzerinde minik bir uğur böceği uyuyordu. Pamuk, arkadaşını uyandırmamak için çok yavaş adımlarla yoluna devam etti.`
+        }
+      ],
+      '3': [
+        {
+          title: 'Deniz Kaplumbağaları',
+          tag: 'Doğa bilgisi',
+          text: `Deniz kaplumbağaları, yumurtalarını bırakmak için her yıl aynı kumsallara geri döner. Yavrular gece karanlığında yumurtadan çıkar ve ay ışığının denizdeki yansımasını takip ederek suya ulaşır.\n\nBu yüzden sahillerdeki yapay ışıkların azaltılması, yavru kaplumbağaların yönlerini doğru bulabilmesi için çok önemlidir.`
+        },
+        {
+          title: 'Arıların Dansı',
+          tag: 'Bilgilendirici',
+          text: `Bal arıları, çiçeklerle dolu bir bahçe bulduklarında kovana dönüp arkadaşlarına haber verir. Bunu özel bir dans yaparak anlatırlar. Dansın yönü ve hızı, çiçeklerin ne kadar uzakta olduğunu gösterir.\n\nBöylece diğer arılar da aynı çiçeklere kolayca ulaşır.`
+        },
+        {
+          title: 'Yağmur Damlası',
+          tag: 'Olay sırası',
+          text: `Küçük bir yağmur damlası, gri buluttan aşağıya süzüldü. Önce yüksek bir çam ağacının iğne yaprağına kondu. Oradan kayıp toprağa düştü ve susamış bir papatyanın köklerine ulaştı.\n\nGüneş açtığında papatya yapraklarını gökyüzüne doğru uzattı.`
+        }
+      ],
+      '4': [
+        {
+          title: 'Gökyüzü Gözlemcisi',
+          tag: 'Bilim ve merak',
+          text: `Zeynep, her yaz akşamı teraslarına çıkıp yıldızları izlemeyi çok severdi. Babasının aldığı küçük dürbünle Ay'ın yüzeyindeki kraterleri ilk kez gördüğünde çok şaşırmıştı. Defterine her gece gördüğü takımyıldızların şeklini çizer, isimlerini altına not ederdi.\n\nZamanla gökyüzünün aslında dev bir harita gibi olduğunu fark etti. Hangi mevsimde hangi yıldızların göründüğünü öğrendikçe, arkadaşlarına da gökyüzünü anlatmaya başladı.`
+        },
+        {
+          title: 'Eski Saatçi',
+          tag: 'Dikkat ve öykü',
+          text: `Mahallenin köşesindeki küçük dükkânda her gün tıkır tıkır sesler duyulurdu. Saatçi Hasan Usta, bozulan eski saatleri sabırla onarır, küçücük dişlileri tek tek temizlerdi. Çocuklar okul çıkışında vitrinin önünde durup duvar saatlerinin aynı anda çalmasını beklerdi.\n\nHasan Usta her zaman "Acele etmeden çalışan el, en sağlam işi çıkarır" der ve işine sevgiyle devam ederdi.`
+        },
+        {
+          title: 'Ormanın Sesi',
+          tag: 'Betimleme',
+          text: `Sabahın ilk ışıkları vadinin üzerine vurduğunda orman yavaş yavaş uyanmaya başlardı. Yüksek kayın ağaçlarının tepesinden esen hafif rüzgâr, yaprakları hışırdatarak tatlı bir melodi oluştururdu. Uzaktan akan derenin serin sesi, kuş cıvıltılarına karışırdı.\n\nBu yürüyüş parkuruna gelen ziyaretçiler, doğanın düzenini bozmamak için sessizce ilerler ve çevreyi temiz tutmaya özen gösterirdi.`
+        }
+      ]
     };
 
     const THEMES = {
@@ -308,7 +416,10 @@
       confusable: false,
       bionic: false,
       speechRate: 0.9,
-      isEditing: false
+      isEditing: false,
+      isLibraryOpen: false,
+      isFullscreen: false,
+      activeGrade: '1'
     };
 
     let state = loadState();
@@ -317,7 +428,17 @@
     // Elements
     const controlsPanel = document.getElementById('controlsPanel');
     const toggleControlsBtn = document.getElementById('toggleControlsBtn');
+    const toggleLibraryBtn = document.getElementById('toggleLibraryBtn');
+    const libraryBox = document.getElementById('libraryBox');
+    const closeLibraryBtn = document.getElementById('closeLibraryBtn');
+    const gradeTextsList = document.getElementById('gradeTextsList');
     const toggleEditBtn = document.getElementById('toggleEditBtn');
+    const topHeader = document.getElementById('topHeader');
+    const pageFooter = document.getElementById('pageFooter');
+    const readerSection = document.getElementById('readerSection');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const fullscreenExitBar = document.getElementById('fullscreenExitBar');
+    const exitFullscreenBtn = document.getElementById('exitFullscreenBtn');
     const resetBtn = document.getElementById('resetBtn');
     const fontSelect = document.getElementById('fontSelect');
     const fontSizeRange = document.getElementById('fontSizeRange');
@@ -355,7 +476,7 @@
       try {
         const saved = localStorage.getItem('dyslexia_reader_state_v1');
         if (saved) {
-          return { ...DEFAULT_STATE, ...JSON.parse(saved), isEditing: false };
+          return { ...DEFAULT_STATE, ...JSON.parse(saved), isEditing: false, isLibraryOpen: false, isFullscreen: false };
         }
       } catch (e) {}
       return { ...DEFAULT_STATE };
@@ -562,9 +683,62 @@
         btn.classList.toggle('scale-105', active);
       });
 
-      editorBox.classList.toggle('hidden', !state.isEditing);
-      readerContainer.classList.toggle('hidden', state.isEditing);
+      const fs = state.isFullscreen;
+      topHeader.classList.toggle('hidden', fs);
+      controlsPanel.classList.toggle('hidden', fs);
+      pageFooter.classList.toggle('hidden', fs);
+      fullscreenExitBar.classList.toggle('hidden', !fs);
+
+      readerSection.classList.toggle('lg:col-span-8', !fs);
+      readerSection.classList.toggle('lg:col-span-12', fs);
+      readerContainer.classList.toggle('min-h-[460px]', !fs);
+      readerContainer.classList.toggle('min-h-[calc(100vh-5rem)]', fs);
+
+      libraryBox.classList.toggle('hidden', fs || !state.isLibraryOpen);
+      editorBox.classList.toggle('hidden', fs || !state.isEditing);
+      readerContainer.classList.toggle('hidden', !fs && state.isEditing);
+      rulerStepControls.classList.toggle('hidden', !state.ruler || (!fs && state.isEditing));
       toggleEditBtn.textContent = state.isEditing ? 'Okumaya Dön' : 'Metni Düzenle';
+      toggleLibraryBtn.classList.toggle('bg-blue-50', state.isLibraryOpen);
+      toggleLibraryBtn.classList.toggle('border-blue-400', state.isLibraryOpen);
+      toggleLibraryBtn.classList.toggle('text-blue-700', state.isLibraryOpen);
+      renderGradeLibrary();
+    }
+
+    function renderGradeLibrary() {
+      document.querySelectorAll('.grade-tab').forEach(tab => {
+        const active = tab.dataset.grade === state.activeGrade;
+        tab.classList.toggle('bg-blue-600', active);
+        tab.classList.toggle('text-white', active);
+        tab.classList.toggle('border-blue-600', active);
+        tab.classList.toggle('bg-slate-50', !active);
+        tab.classList.toggle('text-slate-700', !active);
+        tab.classList.toggle('border-slate-200', !active);
+      });
+
+      const items = GRADE_TEXTS[state.activeGrade] || [];
+      gradeTextsList.innerHTML = items.map((item, idx) => `
+        <button type="button" data-grade="${state.activeGrade}" data-idx="${idx}" class="grade-text-card text-left p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 transition flex flex-col justify-between gap-1.5">
+          <div class="font-semibold text-sm text-slate-900">${escapeHtml(item.title)}</div>
+          <div class="text-xs text-slate-500 line-clamp-2">${escapeHtml(item.text.slice(0, 70))}...</div>
+          <span class="inline-block self-start text-[11px] font-medium px-2 py-0.5 rounded-full bg-white border border-slate-200 text-blue-700">${escapeHtml(item.tag)}</span>
+        </button>
+      `).join('');
+
+      gradeTextsList.querySelectorAll('.grade-text-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const g = card.dataset.grade;
+          const idx = Number(card.dataset.idx);
+          const chosen = (GRADE_TEXTS[g] || [])[idx];
+          if (!chosen) return;
+          state.text = chosen.text;
+          textInput.value = state.text;
+          state.isLibraryOpen = false;
+          state.isEditing = false;
+          renderAll();
+          showToast(`${g}. Sınıf — ${chosen.title} yüklendi.`);
+        });
+      });
     }
 
     function renderAll() {
@@ -581,15 +755,73 @@
       if (willShow) window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
+    toggleLibraryBtn.addEventListener('click', () => {
+      state.isLibraryOpen = !state.isLibraryOpen;
+      if (state.isLibraryOpen) state.isEditing = false;
+      renderAll();
+    });
+
+    closeLibraryBtn.addEventListener('click', () => {
+      state.isLibraryOpen = false;
+      renderAll();
+    });
+
+    document.querySelectorAll('.grade-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        state.activeGrade = tab.dataset.grade;
+        renderGradeLibrary();
+        saveState();
+      });
+    });
+
     toggleEditBtn.addEventListener('click', () => {
       state.isEditing = !state.isEditing;
       if (state.isEditing) {
+        state.isLibraryOpen = false;
         textInput.value = state.text;
         setTimeout(() => textInput.focus(), 50);
       } else {
         state.text = textInput.value;
       }
       renderAll();
+    });
+
+    function enterFullscreen() {
+      state.isFullscreen = true;
+      state.isEditing = false;
+      state.isLibraryOpen = false;
+      renderAll();
+      try {
+        if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function exitFullscreen() {
+      state.isFullscreen = false;
+      renderAll();
+      try {
+        if (document.exitFullscreen && document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    fullscreenBtn.addEventListener('click', enterFullscreen);
+    exitFullscreenBtn.addEventListener('click', exitFullscreen);
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && state.isFullscreen) {
+        state.isFullscreen = false;
+        renderAll();
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && state.isFullscreen) {
+        exitFullscreen();
+      }
     });
 
     applyTextBtn.addEventListener('click', () => {
