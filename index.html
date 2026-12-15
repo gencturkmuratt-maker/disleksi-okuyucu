@@ -79,7 +79,7 @@
 
       <div class="flex items-center gap-2 flex-wrap">
         <button id="toggleLibraryBtn" type="button" class="px-3 py-1.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
-          Sınıf Metinleri
+          Çalışma Metinleri
         </button>
         <button id="toggleEditBtn" type="button" class="px-3 py-1.5 text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
           Metni Düzenle
@@ -247,6 +247,12 @@
     <!-- Right Reading / Editing Area -->
     <section id="readerSection" class="lg:col-span-8 flex flex-col gap-3">
 
+      <!-- Special Exercise Bar (for Kelime Ayırma & Çift Hikâye) -->
+      <div id="exerciseBar" class="hidden bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2 text-slate-800">
+        <span id="exercisePrompt" class="font-semibold text-amber-900"></span>
+        <div id="exerciseControls" class="flex items-center gap-1.5 flex-wrap"></div>
+      </div>
+
       <!-- Legend when confusable highlight is active -->
       <div id="letterLegend" class="hidden bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs flex flex-wrap items-center gap-3 text-slate-700">
         <span class="font-semibold text-slate-500">Renk Anahtarı:</span>
@@ -273,6 +279,8 @@
           <button type="button" data-grade="2" class="grade-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition">2. Sınıf</button>
           <button type="button" data-grade="3" class="grade-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition">3. Sınıf</button>
           <button type="button" data-grade="4" class="grade-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition">4. Sınıf</button>
+          <button type="button" data-grade="unspaced" class="grade-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition">Kelime Ayırma (10)</button>
+          <button type="button" data-grade="dual" class="grade-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition">Çift Hikâye (10)</button>
         </div>
         <div id="gradeTextsList" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
       </div>
@@ -400,6 +408,122 @@
       ]
     };
 
+    const UNSPACED_TEXTS = [
+      {
+        title: '1. Açıkgöz Bilgin',
+        tag: 'Kelime Ayırma',
+        spaced: 'bilgin sürekli açıkgözlülüğü ile övünen bir çocuktu sinemada bilet alırken otobüs dolmuş beklerken sıraya girmekten hiç hoşlanmazdı alışveriş yaptığı dükkanlarda da kasa önlerinde sıra beklemezdi hemen bekleyenlerin arasına dalardı ne yapar eder öne geçmenin işini tezden bitirmenin yolunu bulurdu onun küçüklüğünden beri açıkgöz olmaya özendiren ailesi de oğullarının bu özelliğiyle övünür dururlardı bilgin o yıl beşinci sınıfa geçiyordu okulunun kapanmasına az bir süre vardı bir gün sınıfta sirkeciden trene binip floryaya geziye gittiler oradaki piknik yerine yayıldılar neşe içinde koştular oynadılar sonra çıkınlarını açtılar güle oynaya azıklarını yemeye başladılar'
+      },
+      {
+        title: '2. Küçük Fırıncı',
+        tag: 'Kelime Ayırma',
+        spaced: 'kerem sabah güneş doğmadan uyanıp dedesinin fırınına giderdi sıcacık ekmek kokusu bütün sokağa yayılırdı un çuvallarının arasında koşuşturmak ona büyük bir keyif verirdi dedesi hamuru yoğururken kerem de küçük parçaları tepsiye dizerdi fırından çıkan çıtır simitleri komşulara dağıtmak günün en güzel anıydı mahalledeki herkes keremin güler yüzünü çok severdi'
+      },
+      {
+        title: '3. Kayıp Şemsiye',
+        tag: 'Kelime Ayırma',
+        spaced: 'yağmurlu bir sonbahar sabahında melis sarı şemsiyesini yanına alıp okula doğru yürüdü rüzgar sert esince yapraklar kaldırımlarda dans etmeye başladı okul bahçesine vardığında şemsiyesini kapının yanındaki sepete bıraktı dersler bitip eve dönerken şemsiyesini yerinde bulamadı sınıf arkadaşlarıyla birlikte koridorları aradılar sonunda öğretmenler odasının önünde unutulduğunu fark edip çok sevindiler'
+      },
+      {
+        title: '4. Bahçedeki Sincap',
+        tag: 'Kelime Ayırma',
+        spaced: 'zeynep pencereden dışarı bakarken ceviz ağacının dalında minik bir sincap gördü sincap ağzında kocaman bir fındık taşıyordu hızlı adımlarla gövdeden aşağı inip toprağı kazmaya başladı kış hazırlığı için yiyeceklerini gizliyordu zeynep ses çıkarmadan onu izledi işi bitince sincap yeniden dalların arasına zıplayıp gözden kayboldu'
+      },
+      {
+        title: '5. Mavi Bisiklet',
+        tag: 'Kelime Ayırma',
+        spaced: 'emre yaz tatilinde köydeki amcasının yanına gitti bahçenin köşesinde eski ama sağlam mavi bir bisiklet buldu amcası tekerlekleri şişirip zincirleri yağladı ertesi sabah emre köy yolunda pedal çevirmeye başladı tarlaların yanından geçerken traktör süren çiftçilere el salladı akşam olduğunda yorgun ama çok mutluydu'
+      },
+      {
+        title: '6. Kitap Kurdu Selin',
+        tag: 'Kelime Ayırma',
+        spaced: 'selin her hafta sonu mahalle kütüphanesine uğrardı rafların arasında dolaşıp yeni macera kitapları seçerdi en çok da denizlerin altını anlatan resimli ansiklopedileri severdi okuduğu ilginç bilgileri küçük defterine not alırdı pazartesi günü sınıfta arkadaşlarına öğrendiği yeni şeyleri heyecanla anlatırdı'
+      },
+      {
+        title: '7. Uçurtma Şenliği',
+        tag: 'Kelime Ayırma',
+        spaced: 'nisan ayının rüzgarlı bir pazar gününde çocuklar tepedeki geniş çayırda toplandı herkes kendi yaptığı rengarenk uçurtmayı gökyüzüne bırakmak için sabırsızlanıyordu can uzun kuyruklu kırmızı uçurtmasını rüzgara karşı tuttu ipi yavaşça saldıkça uçurtma bulutlara doğru yükseldi gökyüzü kısa sürede onlarca renkle süslendi'
+      },
+      {
+        title: '8. Yıldızlı Gece',
+        tag: 'Kelime Ayırma',
+        spaced: 'defne ağustos akşamlarında dedesiyle birlikte çatıya çıkıp gökyüzünü seyrederdi dedesi ona büyük ayı takım yıldızını parmağıyla gösterirdi şehir ışıklarından uzak oldukları için yıldızlar elmas gibi parlardı bazen gökyüzünden hızla kayan bir meteor görürlerdi defne büyüyünce uzay bilimci olmayı hayal ederdi'
+      },
+      {
+        title: '9. Deniz Feneri',
+        tag: 'Kelime Ayırma',
+        spaced: 'kayalıkların ucunda duran beyaz deniz feneri geceleri gemilere yol gösterirdi fener bekçisi salih amca her akşam lambayı kontrol eder camları silerdi fırtınalı gecelerde dalgalar kayalara çarparken bile fenerin ışığı hiç sönmezdi balıkçı tekneleri bu güçlü ışığı görünce limana güvenle dönerdi'
+      },
+      {
+        title: '10. Sabırlı Ressam',
+        tag: 'Kelime Ayırma',
+        spaced: 'mert resim yapmayı çok severdi ancak boyaları sık sık birbirine karıştırırdı öğretmeni ona sabırla fırça kullanmayı öğretti önce açık renkleri sürüp kurumasını beklemesi gerektiğini söyledi mert bu kuralı uygulayınca tabloları çok daha net görünmeye başladı okul sergisinde yaptığı doğa resmi herkesin beğenisini kazandı'
+      }
+    ];
+
+    const DUAL_STORIES = [
+      {
+        title: '1. Park ve Kedi',
+        tag: 'Çift Hikâye',
+        storyA: 'Ece sabah erkenden uyandı. Kahvaltısını yaptıktan sonra çantasını hazırladı. Parka gidip arkadaşlarıyla buluştu. Birlikte oyun oynadılar. Yorulunca ağacın altında dinlendiler. Ece eve dönerken arkadaşlarına el salladı. Bugün gerçekten çok eğlenmişti.',
+        storyB: 'Deniz bahçede küçük bir kedi gördü. Kedi ağacın yanında sessizce bekliyordu. Deniz ona bir kap su getirdi. Kedinin karnı acıkmıştı. Biraz mama verdi. Kedi sevinçle kuyruğunu salladı. Deniz mutlu oldu.'
+      },
+      {
+        title: '2. Pazar ve Kütüphane',
+        tag: 'Çift Hikâye',
+        storyA: 'Ahmet annesiyle semt pazarına gitti. Taze elma ve portakal seçtiler. Tezgahların arasında renkli sebzelere baktılar. Eve dönünce meyveleri güzelce yıkadılar. Akşam sofrada taze salata yediler.',
+        storyB: 'Elif okul çıkışı kütüphaneye uğradı. Sessiz masalardan birine oturdu. Raftan resimli bir uzay kitabı aldı. Gezegenlerin isimlerini dikkatlice defterine yazdı. Eve giderken kitabı çantasına koydu.'
+      },
+      {
+        title: '3. Yağmur ve Güneş',
+        tag: 'Çift Hikâye',
+        storyA: 'Sabah gökyüzü gri bulutlarla kaplandı. Yağmur damlaları pencere camına vurdu. Arda sarı yağmurluğunu giyip dışarı çıktı. Su birikintilerinin üzerinden dikkatlice atladı. Eve gelince sıcak çorba içti.',
+        storyB: 'Öğleden sonra güneş parlak yüzünü gösterdi. Çiçekler bahçede yeniden başını kaldırdı. Renkli kelebekler papatyaların üzerine kondu. Kuşlar ağaç dallarında neşeyle öttü. Doğa taze bir nefes aldı.'
+      },
+      {
+        title: '4. Fırın ve Marangoz',
+        tag: 'Çift Hikâye',
+        storyA: 'Fırıncı usta hamuru tezgaha koydu. Susamlı simitleri tepsiye özenle dizdi. Sıcak fırının kapağını yavaşça açtı. Çıtır simitler kısa sürede altın rengini aldı. Çocuklar kokuyu alıp dükkana koştu.',
+        storyB: 'Marangoz dede tahtayı zımpara ile düzeltti. Küçük bir kuş yuvası yapmak istiyordu. Parçaları çiviyle sağlam şekilde birleştirdi. Çatısını mavi boyayla güzelce boyadı. Yuvayı bahçedeki çam ağacına astı.'
+      },
+      {
+        title: '5. Tren ve Vapur',
+        tag: 'Çift Hikâye',
+        storyA: 'Kırmızı tren istasyondan yavaşça hareket etti. Yolcular pencereden yeşil tepeleri seyretti. Tünellerden geçerken ışıklar yanıp söndü. Çocuklar camdan dışarı el salladı. Tren akşam üstü şehre vardı.',
+        storyB: 'Beyaz vapur iskeleden usulca ayrıldı. Martılar geminin peşinden kanat çırptı. Yolcular çaylarını içip denizi izledi. Rüzgar saçları hafifçe savurdu. Vapur karşı kıyıya güvenle yanaştı.'
+      },
+      {
+        title: '6. Futbol ve Yüzme',
+        tag: 'Çift Hikâye',
+        storyA: 'Can okul bahçesinde arkadaşlarıyla maç yaptı. Topu ayağıyla hızlıca sürdü. Kaleye doğru güzel bir pas verdi. Takımı son dakikada gol attı. Herkes sevinçle birbirini alkışladı.',
+        storyB: 'Defne yazın yüzme kursuna başladı. Öğretmeni ona nefes almayı öğretti. Kulaç atarak havuzun sonuna ulaştı. Su üzerinde durmayı hemen başardı. Akşam madalyasını gururla gösterdi.'
+      },
+      {
+        title: '7. Piknik ve Kamp',
+        tag: 'Çift Hikâye',
+        storyA: 'Ailemiz pazar günü göl kenarına gitti. Çimlerin üzerine büyük bir örtü serdik. Termostan sıcak çayları doldurduk. Öğleden sonra hep birlikte ip atladık. Çöplerimizi toplayıp eve döndük.',
+        storyB: 'İzciler ormanın düzlüğüne çadırlarını kurdu. Akşam olunca küçük bir ateş yaktılar. Yıldızların altında güzel şarkılar söylediler. Sabah kuş sesleriyle erkenden uyandılar. Doğada harika bir gün geçirdiler.'
+      },
+      {
+        title: '8. Resim ve Müzik',
+        tag: 'Çift Hikâye',
+        storyA: 'Zeynep kağıdın üzerine büyük bir dağ çizdi. Fırçasını mavi ve yeşil boyaya batırdı. Gökyüzüne beyaz bulutlar ekledi. Resmini kurusun diye masaya bıraktı. Öğretmeni tablosunu çok beğendi.',
+        storyB: 'Burak odasında gitarını eline aldı. Notalara bakarak tellere yavaşça dokundu. Güzel bir melodi odayı doldurdu. Kardeşi müziğin ritmiyle dans etti. Birlikte çok keyifli vakit geçirdiler.'
+      },
+      {
+        title: '9. Bahçe ve Mutfak',
+        tag: 'Çift Hikâye',
+        storyA: 'Dedem bahçedeki toprağı kürekle yumuşattı. Küçük çukurlara domates fidelerini dikti. Hortumla tüm bitkilere bolca su verdi. Birkaç hafta sonra kırmızı domatesler büyüdü. Sepetleri taze ürünlerle doldurduk.',
+        storyB: 'Annem mutfakta elmalı kurabiye pişirdi. Tarçın kokusu bütün evi sardı. Tepsiden çıkan kurabiyeleri tabağa dizdik. Üzerlerine pudra şekeri serptik. Komşularımıza da ikram ettik.'
+      },
+      {
+        title: '10. Kış ve İlkbahar',
+        tag: 'Çift Hikâye',
+        storyA: 'Gece yağan kar yolları bembeyaz örttü. Çocuklar kalın atkılarını takıp sokağa çıktı. Havuç burunlu koca bir kardan adam yaptılar. Kartopu oynayıp yanakları kızarana kadar güldüler. Eve girince ellerini ısıttılar.',
+        storyB: 'Mart gelince karlar yavaş yavaş eridi. Ağaçların dallarında pembe tomurcuklar belirdi. Leylekler uzun yolculuktan yuvalarına döndü. Çimenler yeniden yeşermeye başladı. Herkes baharın gelişini kutladı.'
+      }
+    ];
+
     const THEMES = {
       cream: { bg: '#FDF6E3', fg: '#2B2A27', rulerBg: 'rgba(250, 204, 21, 0.24)', rulerBorder: 'rgba(202, 138, 4, 0.45)', syl0: '#1d4ed8', syl1: '#b45309' },
       yellow: { bg: '#FEF9C3', fg: '#1F2937', rulerBg: 'rgba(59, 130, 246, 0.16)', rulerBorder: 'rgba(37, 99, 235, 0.4)', syl0: '#1d4ed8', syl1: '#be123c' },
@@ -424,7 +548,11 @@
       isEditing: false,
       isLibraryOpen: false,
       isFullscreen: false,
-      activeGrade: '1'
+      activeGrade: '1',
+      mode: 'normal', // 'normal' | 'unspaced' | 'dual'
+      unspacedShowSpaces: false,
+      dualFilter: 'all', // 'all' | 'A' | 'B'
+      dualData: null
     };
 
     let state = loadState();
@@ -459,6 +587,9 @@
     const confusableToggle = document.getElementById('confusableToggle');
     const bionicToggle = document.getElementById('bionicToggle');
     const letterLegend = document.getElementById('letterLegend');
+    const exerciseBar = document.getElementById('exerciseBar');
+    const exercisePrompt = document.getElementById('exercisePrompt');
+    const exerciseControls = document.getElementById('exerciseControls');
     const editorBox = document.getElementById('editorBox');
     const textInput = document.getElementById('textInput');
     const applyTextBtn = document.getElementById('applyTextBtn');
@@ -618,7 +749,98 @@
       return out;
     }
 
+    function renderExerciseBar() {
+      if (state.mode === 'unspaced') {
+        exerciseBar.classList.remove('hidden');
+        exercisePrompt.textContent = 'Kelime Ayırma: Bitişik yazılmış kelimeleri zihninizden ayırarak okuyun.';
+        exerciseControls.innerHTML = `
+          <button id="toggleSpacesBtn" type="button" class="px-2.5 py-1 rounded-lg border text-xs font-semibold transition ${state.unspacedShowSpaces ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-amber-900 border-amber-300 hover:bg-amber-100'}">
+            ${state.unspacedShowSpaces ? 'Bitişik Görünüme Dön' : 'Boşlukları Göster (Kontrol)'}
+          </button>
+        `;
+        document.getElementById('toggleSpacesBtn').addEventListener('click', () => {
+          state.unspacedShowSpaces = !state.unspacedShowSpaces;
+          renderAll();
+        });
+      } else if (state.mode === 'dual') {
+        exerciseBar.classList.remove('hidden');
+        exercisePrompt.textContent = 'Siyah ve kırmızı sözcükleri ayrı ayrı okuyunuz.';
+        const btnCls = (active) => active
+          ? 'bg-amber-600 text-white border-amber-600'
+          : 'bg-white text-amber-900 border-amber-300 hover:bg-amber-100';
+        exerciseControls.innerHTML = `
+          <button type="button" data-dfilter="all" class="dual-filter-btn px-2.5 py-1 rounded-lg border text-xs font-semibold transition ${btnCls(state.dualFilter === 'all')}">İç İçe</button>
+          <button type="button" data-dfilter="A" class="dual-filter-btn px-2.5 py-1 rounded-lg border text-xs font-semibold transition ${btnCls(state.dualFilter === 'A')}">Sadece Siyah</button>
+          <button type="button" data-dfilter="B" class="dual-filter-btn px-2.5 py-1 rounded-lg border text-xs font-semibold transition ${btnCls(state.dualFilter === 'B')}">Sadece Kırmızı</button>
+        `;
+        exerciseControls.querySelectorAll('.dual-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.dualFilter = btn.dataset.dfilter;
+            renderAll();
+          });
+        });
+      } else {
+        exerciseBar.classList.add('hidden');
+        exerciseControls.innerHTML = '';
+      }
+    }
+
     function renderText() {
+      renderExerciseBar();
+
+      if (state.mode === 'unspaced') {
+        const raw = state.text.trim();
+        const isDark = state.theme === 'dark';
+        const c1 = isDark ? '#f87171' : '#dc2626';
+        const c2 = isDark ? '#34d399' : '#047857';
+        const c3 = isDark ? '#93c5fd' : '#1e3a8a';
+
+        if (state.unspacedShowSpaces) {
+          readerContent.classList.remove('break-all');
+          const tokens = raw.split(/(\s+)/);
+          const formatted = tokens.map(tok => /\s+/.test(tok) ? tok : formatWord(tok)).join('');
+          readerContent.innerHTML = `<p class="mb-0">${formatted}</p>`;
+        } else {
+          readerContent.classList.add('break-all');
+          const noSpace = raw.replace(/\s+/g, '');
+          const len = noSpace.length;
+          const p1 = Math.floor(len / 3);
+          const p2 = Math.floor((len * 2) / 3);
+          const s1 = escapeHtml(noSpace.slice(0, p1));
+          const s2 = escapeHtml(noSpace.slice(p1, p2));
+          const s3 = escapeHtml(noSpace.slice(p2));
+          readerContent.innerHTML = `<p class="mb-0"><span style="color:${c1}">${s1}</span><span style="color:${c2}">${s2}</span><span style="color:${c3}">${s3}</span></p>`;
+        }
+        const words = raw.split(/\s+/).filter(Boolean).length;
+        statsText.textContent = `${words} kelime · Kelime Ayırma Çalışması`;
+        return;
+      }
+
+      readerContent.classList.remove('break-all');
+
+      if (state.mode === 'dual' && state.dualData) {
+        const wordsA = state.dualData.storyA.trim().split(/\s+/).filter(Boolean);
+        const wordsB = state.dualData.storyB.trim().split(/\s+/).filter(Boolean);
+        const isDark = state.theme === 'dark';
+        const redColor = isDark ? '#f87171' : '#dc2626';
+
+        if (state.dualFilter === 'A') {
+          readerContent.innerHTML = `<p class="mb-0">${wordsA.map(w => formatWord(w)).join(' ')}</p>`;
+        } else if (state.dualFilter === 'B') {
+          readerContent.innerHTML = `<p class="mb-0" style="color:${redColor}">${wordsB.map(w => formatWord(w)).join(' ')}</p>`;
+        } else {
+          const maxLen = Math.max(wordsA.length, wordsB.length);
+          const parts = [];
+          for (let i = 0; i < maxLen; i++) {
+            if (i < wordsA.length) parts.push(`<span>${formatWord(wordsA[i])}</span>`);
+            if (i < wordsB.length) parts.push(`<span style="color:${redColor}">${formatWord(wordsB[i])}</span>`);
+          }
+          readerContent.innerHTML = `<p class="mb-0 leading-relaxed">${parts.join(' &nbsp;')}</p>`;
+        }
+        statsText.textContent = `${wordsA.length + wordsB.length} kelime · Çift Hikâye Çalışması`;
+        return;
+      }
+
       const raw = state.text.trim();
       if (!raw) {
         readerContent.innerHTML = '<p class="opacity-60 italic">Henüz metin yok. "Metni Düzenle" butonuna basarak metin ekleyebilirsiniz.</p>';
@@ -721,11 +943,19 @@
         tab.classList.toggle('border-slate-200', !active);
       });
 
-      const items = GRADE_TEXTS[state.activeGrade] || [];
+      let items = [];
+      if (state.activeGrade === 'unspaced') {
+        items = UNSPACED_TEXTS.map(u => ({ title: u.title, tag: u.tag, preview: u.spaced.replace(/\s+/g, '').slice(0, 55) + '...' }));
+      } else if (state.activeGrade === 'dual') {
+        items = DUAL_STORIES.map(d => ({ title: d.title, tag: d.tag, preview: d.storyA.slice(0, 60) + '...' }));
+      } else {
+        items = (GRADE_TEXTS[state.activeGrade] || []).map(g => ({ title: g.title, tag: g.tag, preview: g.text.slice(0, 65) + '...' }));
+      }
+
       gradeTextsList.innerHTML = items.map((item, idx) => `
         <button type="button" data-grade="${state.activeGrade}" data-idx="${idx}" class="grade-text-card text-left p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 transition flex flex-col justify-between gap-1.5">
           <div class="font-semibold text-sm text-slate-900">${escapeHtml(item.title)}</div>
-          <div class="text-xs text-slate-500 line-clamp-2">${escapeHtml(item.text.slice(0, 70))}...</div>
+          <div class="text-xs text-slate-500 break-words">${escapeHtml(item.preview)}</div>
           <span class="inline-block self-start text-[11px] font-medium px-2 py-0.5 rounded-full bg-white border border-slate-200 text-blue-700">${escapeHtml(item.tag)}</span>
         </button>
       `).join('');
@@ -734,14 +964,42 @@
         card.addEventListener('click', () => {
           const g = card.dataset.grade;
           const idx = Number(card.dataset.idx);
-          const chosen = (GRADE_TEXTS[g] || [])[idx];
-          if (!chosen) return;
-          state.text = chosen.text;
-          textInput.value = state.text;
-          state.isLibraryOpen = false;
-          state.isEditing = false;
-          renderAll();
-          showToast(`${g}. Sınıf — ${chosen.title} yüklendi.`);
+          if (g === 'unspaced') {
+            const chosen = UNSPACED_TEXTS[idx];
+            if (!chosen) return;
+            state.mode = 'unspaced';
+            state.unspacedShowSpaces = false;
+            state.dualData = null;
+            state.text = chosen.spaced;
+            textInput.value = state.text;
+            state.isLibraryOpen = false;
+            state.isEditing = false;
+            renderAll();
+            showToast(`${chosen.title} yüklendi.`);
+          } else if (g === 'dual') {
+            const chosen = DUAL_STORIES[idx];
+            if (!chosen) return;
+            state.mode = 'dual';
+            state.dualFilter = 'all';
+            state.dualData = { storyA: chosen.storyA, storyB: chosen.storyB };
+            state.text = chosen.storyA + '\n\n' + chosen.storyB;
+            textInput.value = state.text;
+            state.isLibraryOpen = false;
+            state.isEditing = false;
+            renderAll();
+            showToast(`${chosen.title} yüklendi.`);
+          } else {
+            const chosen = (GRADE_TEXTS[g] || [])[idx];
+            if (!chosen) return;
+            state.mode = 'normal';
+            state.dualData = null;
+            state.text = chosen.text;
+            textInput.value = state.text;
+            state.isLibraryOpen = false;
+            state.isEditing = false;
+            renderAll();
+            showToast(`${g}. Sınıf — ${chosen.title} yüklendi.`);
+          }
         });
       });
     }
@@ -786,6 +1044,8 @@
         textInput.value = state.text;
         setTimeout(() => textInput.focus(), 50);
       } else {
+        state.mode = 'normal';
+        state.dualData = null;
         state.text = textInput.value;
       }
       renderAll();
@@ -830,6 +1090,8 @@
     });
 
     applyTextBtn.addEventListener('click', () => {
+      state.mode = 'normal';
+      state.dualData = null;
       state.text = textInput.value;
       state.isEditing = false;
       renderAll();
@@ -844,6 +1106,8 @@
       btn.addEventListener('click', () => {
         const key = btn.dataset.sample;
         if (SAMPLES[key]) {
+          state.mode = 'normal';
+          state.dualData = null;
           state.text = SAMPLES[key];
           textInput.value = state.text;
           state.isEditing = false;
