@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Disleksi Dostu Metin Okuyucu</title>
+  <title>RahatOku — Akıcı ve Odaklı Okuma Alanı</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -67,8 +67,8 @@
           Aa
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Disleksi Dostu Metin Okuyucu</h1>
-          <p class="text-xs text-slate-500 hidden sm:block">Okuma güçlüğü yaşayan öğrenciler için özelleştirilebilir okuma alanı</p>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">RahatOku — Akıcı Okuma Alanı</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Her düzeyde okuyucu için özelleştirilebilir, odaklı okuma deneyimi</p>
         </div>
       </div>
 
@@ -101,7 +101,7 @@
   <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg max-w-xs"></div>
 
   <!-- Main Workspace -->
-  <main class="max-w-7xl w-full mx-auto px-4 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+  <main id="mainWorkspace" class="max-w-7xl w-full mx-auto px-4 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
     <!-- Left Controls Panel -->
     <aside id="controlsPanel" class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-5">
@@ -172,7 +172,8 @@
       <!-- Color Themes -->
       <div>
         <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Arka Plan Rengi (Göz Konforu)</span>
-        <div class="grid grid-cols-5 gap-2">
+        <div class="grid grid-cols-6 gap-2">
+          <button type="button" data-theme="white" title="Beyaz" class="theme-btn h-9 rounded-xl border border-slate-300 shadow-sm" style="background:#FFFFFF;"></button>
           <button type="button" data-theme="cream" title="Krem" class="theme-btn h-9 rounded-xl border-2 border-blue-600 shadow-sm" style="background:#FDF6E3;"></button>
           <button type="button" data-theme="yellow" title="Pastel Sarı" class="theme-btn h-9 rounded-xl border border-slate-300 shadow-sm" style="background:#FEF9C3;"></button>
           <button type="button" data-theme="mint" title="Nane Yeşili" class="theme-btn h-9 rounded-xl border border-slate-300 shadow-sm" style="background:#ECFDF5;"></button>
@@ -238,8 +239,11 @@
     </aside>
 
     <!-- Floating Exit Fullscreen Bar -->
-    <div id="fullscreenExitBar" class="hidden fixed top-3 right-3 z-50 flex items-center gap-2 bg-white/95 backdrop-blur border border-slate-300 shadow-lg rounded-full px-3 py-1.5">
-      <button id="exitFullscreenBtn" type="button" class="text-xs sm:text-sm font-semibold text-slate-800 hover:text-blue-600 transition">
+    <div id="fullscreenExitBar" class="hidden fixed bottom-4 right-4 z-50 flex items-center gap-2 bg-white/95 backdrop-blur border border-slate-300 shadow-lg rounded-full px-3 py-1.5">
+      <button id="fsFontDownBtn" type="button" title="Yazıyı Küçült" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">A-</button>
+      <button id="fsFontUpBtn" type="button" title="Yazıyı Büyüt" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">A+</button>
+      <span class="w-px h-4 bg-slate-200"></span>
+      <button id="exitFullscreenBtn" type="button" class="text-xs sm:text-sm font-semibold text-slate-800 hover:text-blue-600 transition px-1">
         ✕ Tam Ekrandan Çık
       </button>
     </div>
@@ -525,6 +529,7 @@
     ];
 
     const THEMES = {
+      white: { bg: '#FFFFFF', fg: '#1E293B', rulerBg: 'rgba(250, 204, 21, 0.24)', rulerBorder: 'rgba(202, 138, 4, 0.45)', syl0: '#1d4ed8', syl1: '#b45309' },
       cream: { bg: '#FDF6E3', fg: '#2B2A27', rulerBg: 'rgba(250, 204, 21, 0.24)', rulerBorder: 'rgba(202, 138, 4, 0.45)', syl0: '#1d4ed8', syl1: '#b45309' },
       yellow: { bg: '#FEF9C3', fg: '#1F2937', rulerBg: 'rgba(59, 130, 246, 0.16)', rulerBorder: 'rgba(37, 99, 235, 0.4)', syl0: '#1d4ed8', syl1: '#be123c' },
       mint: { bg: '#ECFDF5', fg: '#1E293B', rulerBg: 'rgba(16, 185, 129, 0.18)', rulerBorder: 'rgba(5, 150, 105, 0.45)', syl0: '#047857', syl1: '#7c2d12' },
@@ -567,11 +572,14 @@
     const gradeTextsList = document.getElementById('gradeTextsList');
     const toggleEditBtn = document.getElementById('toggleEditBtn');
     const topHeader = document.getElementById('topHeader');
+    const mainWorkspace = document.getElementById('mainWorkspace');
     const pageFooter = document.getElementById('pageFooter');
     const readerSection = document.getElementById('readerSection');
     const fullscreenBtn = document.getElementById('fullscreenBtn');
     const fullscreenExitBar = document.getElementById('fullscreenExitBar');
     const exitFullscreenBtn = document.getElementById('exitFullscreenBtn');
+    const fsFontDownBtn = document.getElementById('fsFontDownBtn');
+    const fsFontUpBtn = document.getElementById('fsFontUpBtn');
     const resetBtn = document.getElementById('resetBtn');
     const fontSelect = document.getElementById('fontSelect');
     const fontSizeRange = document.getElementById('fontSizeRange');
@@ -871,14 +879,15 @@
       document.documentElement.style.setProperty('--syl-0', t.syl0);
       document.documentElement.style.setProperty('--syl-1', t.syl1);
 
+      const activeFontSize = state.isFullscreen ? Math.min(40, Math.round(state.fontSize * 1.2)) : state.fontSize;
       readerContent.style.fontFamily = state.font;
-      readerContent.style.fontSize = `${state.fontSize}px`;
+      readerContent.style.fontSize = `${activeFontSize}px`;
       readerContent.style.letterSpacing = `${state.letterSpacing}em`;
       readerContent.style.wordSpacing = `${state.wordSpacing}em`;
       readerContent.style.lineHeight = String(state.lineHeight);
 
       // Update ruler height to match current line height
-      const linePx = Math.round(state.fontSize * state.lineHeight);
+      const linePx = Math.round(activeFontSize * state.lineHeight);
       readingRuler.style.height = `${linePx}px`;
       readingRuler.classList.toggle('hidden', !state.ruler);
       rulerStepControls.classList.toggle('hidden', !state.ruler || state.isEditing);
@@ -911,15 +920,25 @@
       });
 
       const fs = state.isFullscreen;
+      document.body.style.backgroundColor = fs ? t.bg : '';
       topHeader.classList.toggle('hidden', fs);
       controlsPanel.classList.toggle('hidden', fs);
       pageFooter.classList.toggle('hidden', fs);
       fullscreenExitBar.classList.toggle('hidden', !fs);
 
+      mainWorkspace.classList.toggle('max-w-7xl', !fs);
+      mainWorkspace.classList.toggle('max-w-full', fs);
+      mainWorkspace.classList.toggle('py-5', !fs);
+      mainWorkspace.classList.toggle('py-3', fs);
+
       readerSection.classList.toggle('lg:col-span-8', !fs);
       readerSection.classList.toggle('lg:col-span-12', fs);
       readerContainer.classList.toggle('min-h-[460px]', !fs);
       readerContainer.classList.toggle('min-h-[calc(100vh-5rem)]', fs);
+      readerContainer.classList.toggle('border', !fs);
+      readerContainer.classList.toggle('shadow-sm', !fs);
+      readerContent.classList.toggle('max-w-3xl', !fs);
+      readerContent.classList.toggle('max-w-5xl', fs);
 
       libraryBox.classList.toggle('hidden', fs || !state.isLibraryOpen);
       editorBox.classList.toggle('hidden', fs || !state.isEditing);
@@ -1075,6 +1094,14 @@
 
     fullscreenBtn.addEventListener('click', enterFullscreen);
     exitFullscreenBtn.addEventListener('click', exitFullscreen);
+    fsFontDownBtn.addEventListener('click', () => {
+      state.fontSize = Math.max(16, state.fontSize - 2);
+      renderAll();
+    });
+    fsFontUpBtn.addEventListener('click', () => {
+      state.fontSize = Math.min(34, state.fontSize + 2);
+      renderAll();
+    });
 
     document.addEventListener('fullscreenchange', () => {
       if (!document.fullscreenElement && state.isFullscreen) {
