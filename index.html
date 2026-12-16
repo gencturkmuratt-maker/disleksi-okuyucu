@@ -408,6 +408,9 @@
         <button type="button" data-att-area="sequence" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
           Ardıl İşlem & Hafıza
         </button>
+        <button type="button" data-att-area="spatial" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
+          Mekan İlişkileri (Nokta Çizimi)
+        </button>
       </div>
       <div id="latScoreBadge" class="text-xs sm:text-sm font-semibold text-slate-600 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl">
         Alıştırma 1 / 8
@@ -1925,11 +1928,17 @@
       }
     ];
 
+    // 120 Mekan İlişkileri Nokta Çizim Etkinliği (Mekan iliş Alg 3.pdf)
+    const SPATIAL_EXERCISES = [[[2,6],[3,6],[4,5],[5,6],[6,9],[6,10],[9,12],[10,14]],[[1,6],[3,6],[4,9],[6,9],[6,11],[9,12],[9,14]],[[0,4],[0,5],[3,7],[4,8],[5,10],[7,11],[8,12],[10,15],[11,15]],[[1,5],[5,9],[7,11],[8,9],[9,10],[9,13],[10,11]],[[0,4],[0,5],[3,6],[4,8],[5,10],[6,9],[8,12],[9,12],[10,15]],[[0,5],[2,6],[5,10],[6,10],[8,9],[9,10],[10,11],[10,14],[10,15]],[[0,1],[1,2],[2,3],[3,6],[6,9],[9,12],[12,13],[13,14],[14,15]],[[1,6],[2,5],[5,8],[5,10],[6,11],[10,15]],[[2,6],[3,7],[4,5],[5,6],[6,7],[6,10],[7,11],[11,15]],[[0,4],[2,5],[4,8],[5,8],[8,9],[8,12],[9,10],[10,11]],[[0,1],[1,2],[1,5],[2,3],[4,9],[5,9],[9,13],[9,14]],[[2,7],[3,6],[6,9],[8,13],[9,12]],[[0,1],[0,5],[1,2],[2,3],[2,6],[5,10],[6,10],[10,15]],[[5,6],[5,8],[6,7],[8,13]],[[0,1],[1,6],[3,6],[6,9],[6,11],[9,12]],[[1,6],[4,5],[5,6],[6,11],[7,10],[10,13]],[[0,4],[3,6],[4,5],[4,8],[5,6],[6,7],[6,9],[9,12]],[[0,5],[5,10],[10,15],[11,15],[12,13],[13,14],[14,15]],[[1,2],[1,5],[2,3],[3,7],[5,9],[7,11],[9,13]],[[2,6],[5,6],[6,7],[6,10],[8,9],[9,10],[10,11],[10,14]],[[3,7],[5,9],[7,11],[8,9],[9,10],[9,13],[10,11]],[[4,5],[4,9],[5,6],[6,7],[7,10],[9,14],[10,13]],[[0,5],[3,6],[4,5],[5,6],[5,10],[6,7],[6,9],[9,12]],[[0,5],[2,5],[5,9],[5,10],[9,13],[10,15]],[[1,5],[5,6],[6,7],[7,10],[10,13]],[[5,8],[5,10],[7,10],[10,13],[10,15]],[[0,1],[1,2],[2,5],[4,9],[5,8],[9,14]],[[6,7],[6,10],[10,14],[12,13],[13,14],[14,15]],[[2,5],[2,6],[3,6],[5,8],[6,9],[9,12]],[[3,7],[4,5],[5,6],[6,7],[7,11],[11,14]],[[0,1],[1,2],[2,6],[3,6],[4,9],[6,9],[6,10],[9,12],[9,14],[10,14]],[[1,4],[4,5],[5,6],[6,7],[7,10],[8,9],[9,10],[10,11],[10,13]],[[0,1],[1,2],[2,3],[3,6],[4,8],[4,9],[6,9],[8,12]],[[0,5],[5,10],[6,10],[7,11],[9,10],[10,11],[10,14],[11,15]],[[2,5],[3,7],[5,8],[6,10],[7,11],[8,9],[9,10],[10,11],[10,14]],[[1,5],[1,6],[4,5],[5,6],[5,9],[6,11],[8,9],[9,10],[9,13],[10,11]],[[0,5],[4,5],[5,6],[5,10],[6,9],[9,12],[10,15],[12,13],[13,14],[14,15]],[[0,1],[1,2],[2,5],[5,8],[7,10],[8,13],[10,13]],[[2,6],[5,8],[5,10],[6,10],[8,9],[9,10],[10,15]],[[0,5],[2,6],[5,6],[5,10],[6,10],[7,10],[10,13],[10,14]],[[1,4],[1,5],[1,6],[4,5],[5,6],[5,9],[9,13]],[[1,5],[1,6],[4,5],[4,9],[5,6],[6,7],[6,11],[9,14]],[[2,5],[3,6],[5,8],[6,9],[7,10],[8,13],[9,12],[10,13]],[[0,5],[4,5],[5,6],[5,9],[5,10],[6,7],[7,10],[9,13],[10,13],[10,15]],[[0,1],[1,2],[2,6],[4,5],[5,6],[5,9],[6,7],[6,10],[9,13]],[[0,1],[1,5],[4,5],[5,6],[5,9],[6,7],[7,10],[9,13],[10,13]],[[0,5],[2,5],[2,7],[7,10],[10,13]],[[0,4],[3,6],[3,7],[4,8],[6,9],[7,11],[8,12],[9,12],[11,15],[12,13],[13,14],[14,15]],[[0,1],[1,2],[2,3],[3,6],[3,7],[6,11],[7,11]],[[0,4],[0,5],[3,6],[3,7],[4,8],[5,10],[6,9],[7,11],[8,12],[10,15],[11,15]],[[0,1],[1,2],[2,3],[3,6],[4,5],[4,9],[5,6],[9,14]],[[1,5],[5,6],[5,9],[6,7],[7,10],[8,9],[9,10],[10,11],[10,13]],[[2,6],[3,6],[4,5],[5,6],[6,7],[6,9],[6,10],[10,14]],[[4,5],[4,9],[5,6],[6,7],[9,12],[9,13]],[[4,5],[5,6],[6,10],[9,10],[10,11],[10,14],[12,13],[13,14]],[[2,5],[2,6],[5,8],[6,10],[7,11],[8,9],[9,10],[10,11],[10,14]],[[1,6],[4,5],[5,6],[6,10],[6,11],[9,10],[10,11],[10,14]],[[2,5],[2,6],[2,7],[5,9],[6,10],[9,13],[10,14]],[[1,6],[4,5],[5,6],[6,7],[6,10],[6,11],[7,11],[10,14]],[[0,1],[1,2],[2,5],[2,6],[5,8],[6,10],[8,9],[9,10]],[[0,5],[1,5],[1,6],[2,5],[5,8],[5,10],[6,11],[10,11],[10,15]],[[2,5],[2,6],[2,7],[5,8],[6,10],[7,10],[8,9],[9,10],[10,14]],[[2,5],[2,7],[3,6],[5,10],[6,9],[7,10]],[[0,1],[0,5],[1,5],[5,6],[5,9],[5,10],[6,7],[7,10],[9,13]],[[0,5],[1,4],[1,6],[3,6],[4,8],[5,10],[6,9],[6,11],[8,12],[9,12],[10,15]],[[3,6],[3,7],[4,5],[5,6],[6,7],[7,10],[7,11],[10,11],[10,13]],[[1,2],[1,5],[2,3],[3,6],[5,6],[5,9],[6,9],[9,13],[12,13]],[[1,5],[5,6],[5,10],[6,9],[9,12],[10,15],[11,14]],[[3,7],[5,6],[5,9],[6,7],[9,10],[10,11],[11,14]],[[2,5],[2,6],[2,7],[4,5],[5,6],[6,7],[6,10],[7,10],[10,14]],[[1,2],[1,4],[2,3],[2,6],[3,6],[4,9],[6,9],[6,10],[9,14],[10,14]],[[2,5],[2,6],[2,7],[4,5],[5,6],[5,9],[6,7],[6,10],[9,13]],[[1,5],[1,6],[3,6],[4,5],[5,6],[5,9],[6,9],[6,11],[9,13]],[[0,4],[0,5],[3,6],[4,5],[4,8],[5,6],[5,10],[6,7],[6,9],[8,9]],[[1,2],[1,5],[2,6],[4,5],[4,9],[5,6],[5,9],[6,7],[9,13]],[[2,5],[2,7],[5,9],[7,10],[8,9],[9,10],[9,13],[10,13]],[[3,7],[4,5],[4,9],[5,6],[6,7],[6,9],[6,11],[7,11]],[[0,1],[1,2],[1,5],[2,3],[2,6],[5,6],[5,9],[6,10],[8,9],[9,10],[9,13],[10,11],[10,14]],[[2,5],[2,6],[5,8],[6,10],[8,9],[9,10],[10,11],[10,14],[11,15],[14,15]],[[1,5],[5,10],[8,9],[9,10],[10,11],[10,13],[11,14]],[[1,6],[2,6],[3,6],[5,6],[6,7],[6,9],[6,10],[6,11],[8,13],[9,12]],[[1,6],[3,6],[6,10],[10,13],[10,14],[10,15]],[[2,7],[3,6],[6,9],[6,10],[8,13],[9,10],[9,12]],[[0,1],[1,2],[1,5],[2,3],[3,6],[5,8],[5,9],[6,9],[8,13]],[[0,5],[2,5],[2,6],[5,8],[5,9],[5,10],[6,10],[9,10],[10,15]],[[0,4],[0,5],[2,6],[2,7],[4,5],[4,8],[5,6],[5,10],[6,7],[6,10],[8,12],[10,14],[10,15]],[[0,5],[2,3],[2,5],[3,6],[5,8],[5,10],[6,9],[8,12],[9,12],[10,15]],[[0,1],[0,4],[1,5],[4,5],[5,6],[5,9],[6,7],[7,11],[8,9],[9,10],[9,13],[10,11]],[[0,1],[0,5],[1,2],[2,3],[3,6],[4,9],[5,10],[6,9],[9,12],[9,14],[10,15],[12,13],[13,14],[14,15]],[[1,6],[3,6],[3,7],[6,11],[7,10],[7,11],[10,15],[11,15]],[[0,4],[0,5],[3,6],[3,7],[4,8],[5,6],[5,8],[5,10],[6,7],[10,15]],[[0,1],[0,5],[1,2],[2,3],[3,6],[4,5],[5,6],[5,9],[6,7],[6,10],[9,13],[10,14]],[[0,5],[2,6],[2,7],[4,5],[4,9],[5,6],[5,10],[6,7],[6,9],[6,10],[9,12],[9,14],[10,14],[10,15]],[[0,5],[1,5],[2,6],[3,6],[5,6],[5,9],[6,10],[9,13],[10,14],[13,14]],[[0,1],[0,4],[1,2],[2,5],[2,6],[4,8],[5,8],[6,10],[8,9],[9,10],[10,11],[10,14],[11,14]],[[0,5],[2,3],[2,6],[3,7],[5,10],[6,9],[9,10],[9,12],[10,15]],[[0,5],[1,4],[1,6],[3,6],[4,9],[5,10],[6,9],[6,11],[9,12],[9,14],[10,15],[11,14]],[[0,1],[0,4],[0,5],[1,6],[2,5],[4,9],[5,8],[6,11],[9,14]],[[0,5],[2,6],[2,7],[3,6],[5,10],[6,9],[6,10],[7,11],[9,12],[10,14],[10,15],[11,14]],[[5,9],[6,10],[9,13],[10,14]],[[5,8],[5,10],[6,10],[6,11],[8,9],[9,10],[10,11],[10,15]],[[0,1],[0,5],[1,2],[1,5],[2,6],[4,5],[5,6],[5,10],[6,7],[6,10],[10,14],[10,15],[14,15]],[[2,5],[2,7],[5,10],[6,9],[7,10],[8,12],[9,12],[12,13]],[[1,2],[1,4],[2,7],[4,8],[7,11],[8,9],[9,10],[10,11]],[[0,1],[0,4],[1,6],[4,8],[5,6],[6,7],[6,9],[8,9]],[[1,4],[1,5],[3,7],[4,9],[5,6],[5,9],[6,7],[7,11],[9,14],[11,15],[14,15]],[[0,5],[3,6],[4,5],[5,6],[5,10],[6,7],[6,9],[7,11],[8,9],[9,10],[9,12],[10,11],[10,15],[11,15],[12,13],[13,14],[14,15]],[[0,1],[1,2],[1,5],[2,3],[3,7],[5,6],[5,9],[6,7],[6,10],[8,9],[9,10],[9,13]],[[0,5],[1,5],[5,6],[5,8],[5,9],[5,10],[6,7],[7,11],[8,13],[9,13],[10,15],[11,15]],[[0,5],[1,2],[1,5],[2,6],[5,6],[5,9],[5,10],[6,7],[6,10],[9,10],[10,14],[10,15]],[[2,5],[2,6],[2,7],[4,5],[5,6],[5,8],[5,10],[6,7],[6,10],[7,10],[10,14]],[[0,5],[3,6],[5,8],[5,9],[5,10],[6,9],[6,10],[6,11],[8,9],[9,10],[9,12],[9,13],[10,11],[10,14],[10,15]],[[0,1],[1,2],[2,3],[2,6],[4,5],[4,9],[5,6],[6,7],[6,10],[7,10],[9,14],[11,14]],[[0,4],[0,5],[1,5],[2,6],[3,7],[4,5],[4,8],[5,6],[5,9],[5,10],[6,7],[6,10],[7,11],[9,13],[10,14],[10,15]],[[0,5],[4,5],[4,9],[5,6],[5,10],[6,7],[6,9],[7,10],[8,9],[9,10],[9,14]],[[1,2],[1,5],[2,3],[3,6],[4,9],[5,6],[5,9],[6,7],[6,9],[9,13],[9,14],[13,14]],[[0,1],[0,5],[1,2],[1,5],[2,6],[2,7],[5,9],[5,10],[6,10],[7,10],[9,13]],[[0,5],[3,6],[3,7],[4,5],[5,6],[5,10],[6,7],[6,9],[7,11],[8,9],[9,10],[9,12],[10,11],[10,15],[11,15]],[[1,2],[1,4],[2,7],[4,9],[7,10],[9,10]],[[1,4],[2,5],[4,5],[5,6],[5,8],[5,10],[6,7],[6,9],[7,10],[10,13]]];
+
     let attState = {
       area: 'lateral', // 'lateral' | 'logic' | 'sequence'
       latIdx: 0,
       logicIdx: 0,
       seqIdx: 0,
+      spatialIdx: 0,
+      spatialSegs: [],
+      spatialActiveDot: null,
       selected: new Set(),
       choice: null,
       hotspot: null,
@@ -1956,6 +1965,8 @@
       attState.choice = null;
       attState.hotspot = null;
       attState.seqPath = [];
+      attState.spatialSegs = [];
+      attState.spatialActiveDot = null;
       attState.checked = false;
       latFeedback.classList.add('hidden');
       latFeedback.textContent = '';
@@ -1968,7 +1979,7 @@
           ? 'att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl bg-blue-600 text-white shadow-sm transition'
           : 'att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
       });
-      seqUndoBtn.classList.toggle('hidden', attState.area !== 'sequence');
+      seqUndoBtn.classList.toggle('hidden', attState.area !== 'sequence' && attState.area !== 'spatial');
       seqMemoryBtn.classList.toggle('hidden', attState.area !== 'sequence');
       seqMemoryBtn.textContent = attState.hideRule ? 'Kuralı Göster' : 'Kuralı Gizle (Hafıza)';
     }
@@ -1992,11 +2003,30 @@
           const active = i === attState.logicIdx;
           return `<button type="button" data-ex-idx="${i}" class="lat-tab-btn w-8 h-8 text-xs font-bold rounded-xl border transition ${active ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${i + 1}</button>`;
         }).join('');
-      } else {
+      } else if (attState.area === 'sequence') {
         latExerciseTabs.innerHTML = SEQ_EXERCISES.map((ex, i) => {
           const active = i === attState.seqIdx;
           return `<button type="button" data-ex-idx="${i}" class="lat-tab-btn px-2.5 py-1.5 text-xs font-bold rounded-xl border transition ${active ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${i + 1} (${ex.size}×${ex.size})</button>`;
         }).join('');
+      } else {
+        const curPage = Math.floor(attState.spatialIdx / 10);
+        const curItem = attState.spatialIdx % 10;
+        const pageBtns = Array.from({ length: 12 }, (_, p) => {
+          const active = p === curPage;
+          return `<button type="button" data-sp-page="${p}" class="px-2.5 py-1 text-xs font-semibold rounded-lg border transition ${active ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">S.${p + 1}</button>`;
+        }).join('');
+        const itemBtns = Array.from({ length: 10 }, (_, k) => {
+          const active = k === curItem;
+          return `<button type="button" data-ex-idx="${curPage * 10 + k}" class="lat-tab-btn w-8 h-8 text-xs font-bold rounded-xl border transition ${active ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${k + 1}</button>`;
+        }).join('');
+        latExerciseTabs.innerHTML = `<div class="flex flex-col gap-2 w-full"><div class="flex flex-wrap gap-1">${pageBtns}</div><div class="flex flex-wrap gap-1.5">${itemBtns}</div></div>`;
+        latExerciseTabs.querySelectorAll('[data-sp-page]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            attState.spatialIdx = Number(btn.dataset.spPage) * 10;
+            resetLatSelections();
+            renderAttention();
+          });
+        });
       }
 
       latExerciseTabs.querySelectorAll('.lat-tab-btn').forEach(btn => {
@@ -2004,7 +2034,8 @@
           const idx = Number(btn.dataset.exIdx);
           if (attState.area === 'lateral') attState.latIdx = idx;
           else if (attState.area === 'logic') attState.logicIdx = idx;
-          else attState.seqIdx = idx;
+          else if (attState.area === 'sequence') attState.seqIdx = idx;
+          else attState.spatialIdx = idx;
           resetLatSelections();
           renderAttention();
         });
@@ -2290,13 +2321,204 @@
             renderAttention();
           });
         });
+      } else if (attState.area === 'spatial') {
+        const targetSegs = SPATIAL_EXERCISES[attState.spatialIdx];
+        const pageNum = Math.floor(attState.spatialIdx / 10) + 1;
+        const itemNum = (attState.spatialIdx % 10) + 1;
+        latScoreBadge.textContent = `Sayfa ${pageNum} · Şekil ${itemNum} (${attState.spatialIdx + 1}/${SPATIAL_EXERCISES.length})`;
+        latCategoryTag.textContent = 'Mekan İlişkilerinin Algılanması · Görsel Kopyalama';
+        latPrompt.textContent = 'Sol tarafta verilen çizgileri sağ taraftaki noktalı alana çizin.';
+
+        const dotCoord = (idx) => {
+          const r = Math.floor(idx / 4);
+          const c = idx % 4;
+          return { x: 32 + c * 52, y: 32 + r * 52 };
+        };
+
+        const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+        const splitSeg = (a, b) => {
+          const r1 = Math.floor(a / 4), c1 = a % 4;
+          const r2 = Math.floor(b / 4), c2 = b % 4;
+          const dr = r2 - r1, dc = c2 - c1;
+          const g = gcd(Math.abs(dr), Math.abs(dc));
+          const sr = dr / g, sc = dc / g;
+          const res = [];
+          for (let k = 0; k < g; k++) {
+            const p1 = (r1 + k * sr) * 4 + (c1 + k * sc);
+            const p2 = (r1 + (k + 1) * sr) * 4 + (c1 + (k + 1) * sc);
+            res.push([Math.min(p1, p2), Math.max(p1, p2)]);
+          }
+          return res;
+        };
+
+        const targetKeySet = new Set(targetSegs.map(s => `${s[0]}-${s[1]}`));
+        const userKeySet = new Set(attState.spatialSegs.map(s => `${s[0]}-${s[1]}`));
+
+        const renderRefLines = targetSegs.map(([a, b]) => {
+          const p1 = dotCoord(a), p2 = dotCoord(b);
+          return `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />`;
+        }).join('');
+
+        const renderUserLines = () => {
+          let out = '';
+          attState.spatialSegs.forEach(([a, b], idx) => {
+            const p1 = dotCoord(a), p2 = dotCoord(b);
+            const key = `${a}-${b}`;
+            let stroke = '#2563eb';
+            if (attState.checked) {
+              stroke = targetKeySet.has(key) ? '#16a34a' : '#dc2626';
+            }
+            out += `<line data-user-seg="${idx}" x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round" class="cursor-pointer" />`;
+          });
+          if (attState.checked) {
+            targetSegs.forEach(([a, b]) => {
+              const key = `${a}-${b}`;
+              if (!userKeySet.has(key)) {
+                const p1 = dotCoord(a), p2 = dotCoord(b);
+                out += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round" />`;
+              }
+            });
+          }
+          return out;
+        };
+
+        const dotsSvg = (interactive) => Array.from({ length: 16 }, (_, idx) => {
+          const { x, y } = dotCoord(idx);
+          if (!interactive) {
+            return `<circle cx="${x}" cy="${y}" r="4.5" fill="#0f172a" />`;
+          }
+          const isAct = attState.spatialActiveDot === idx;
+          return `
+            <g data-sp-dot="${idx}" class="cursor-pointer">
+              <circle cx="${x}" cy="${y}" r="18" fill="transparent" />
+              ${isAct ? `<circle cx="${x}" cy="${y}" r="11" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="2.5" />` : ''}
+              <circle cx="${x}" cy="${y}" r="5.5" fill="${isAct ? '#2563eb' : '#0f172a'}" />
+            </g>
+          `;
+        }).join('');
+
+        latStage.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-2xl items-center">
+            <div class="flex flex-col items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Örnek Şekil</span>
+              <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-2xl border-2 border-slate-800 bg-white p-2 shadow-sm">
+                <svg viewBox="0 0 220 220" class="w-full h-full select-none">
+                  ${renderRefLines}
+                  ${dotsSvg(false)}
+                </svg>
+              </div>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Çizim Alanı</span>
+              <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-2xl border-2 border-blue-500 bg-white p-2 shadow-sm touch-none">
+                <svg id="spatialDrawSvg" viewBox="0 0 220 220" class="w-full h-full select-none">
+                  ${renderUserLines()}
+                  <line id="spatialPreviewLine" x1="0" y1="0" x2="0" y2="0" stroke="#93c5fd" stroke-width="3.5" stroke-dasharray="5 4" stroke-linecap="round" class="hidden pointer-events-none" />
+                  ${dotsSvg(true)}
+                </svg>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mt-4 text-center">İki noktaya sırayla dokunarak veya bir noktadan diğerine sürükleyerek çizgi çekin. Silmek için çizgiye dokunun.</p>
+        `;
+
+        const svgEl = document.getElementById('spatialDrawSvg');
+        const previewEl = document.getElementById('spatialPreviewLine');
+        let dragStartDot = null;
+
+        const addSegmentBetween = (a, b) => {
+          if (a === b) return;
+          const pieces = splitSeg(a, b);
+          const existing = new Set(attState.spatialSegs.map(s => `${s[0]}-${s[1]}`));
+          pieces.forEach(([p1, p2]) => {
+            const k = `${p1}-${p2}`;
+            if (!existing.has(k)) {
+              attState.spatialSegs.push([p1, p2]);
+              existing.add(k);
+            }
+          });
+        };
+
+        const getNearestDotFromEvent = (e) => {
+          const rect = svgEl.getBoundingClientRect();
+          const vx = ((e.clientX - rect.left) / rect.width) * 220;
+          const vy = ((e.clientY - rect.top) / rect.height) * 220;
+          let best = null, bestD = 22;
+          for (let i = 0; i < 16; i++) {
+            const p = dotCoord(i);
+            const d = Math.hypot(vx - p.x, vy - p.y);
+            if (d < bestD) { bestD = d; best = i; }
+          }
+          return { dot: best, vx, vy };
+        };
+
+        svgEl.querySelectorAll('[data-user-seg]').forEach(line => {
+          line.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (attState.checked) return;
+            const idx = Number(line.dataset.userSeg);
+            attState.spatialSegs.splice(idx, 1);
+            renderAttention();
+          });
+        });
+
+        svgEl.addEventListener('pointerdown', (e) => {
+          if (attState.checked) return;
+          const { dot } = getNearestDotFromEvent(e);
+          if (dot === null) return;
+          dragStartDot = dot;
+          svgEl.setPointerCapture(e.pointerId);
+          const p = dotCoord(dot);
+          previewEl.setAttribute('x1', p.x);
+          previewEl.setAttribute('y1', p.y);
+          previewEl.setAttribute('x2', p.x);
+          previewEl.setAttribute('y2', p.y);
+        });
+
+        svgEl.addEventListener('pointermove', (e) => {
+          if (dragStartDot === null || attState.checked) return;
+          const { vx, vy } = getNearestDotFromEvent(e);
+          previewEl.classList.remove('hidden');
+          previewEl.setAttribute('x2', vx);
+          previewEl.setAttribute('y2', vy);
+        });
+
+        svgEl.addEventListener('pointerup', (e) => {
+          if (dragStartDot === null || attState.checked) return;
+          previewEl.classList.add('hidden');
+          const { dot } = getNearestDotFromEvent(e);
+          const start = dragStartDot;
+          dragStartDot = null;
+          if (dot !== null && dot !== start) {
+            addSegmentBetween(start, dot);
+            attState.spatialActiveDot = null;
+            renderAttention();
+          } else {
+            // Tap-to-connect fallback
+            if (attState.spatialActiveDot === null) {
+              attState.spatialActiveDot = start;
+            } else if (attState.spatialActiveDot === start) {
+              attState.spatialActiveDot = null;
+            } else {
+              addSegmentBetween(attState.spatialActiveDot, start);
+              attState.spatialActiveDot = null;
+            }
+            renderAttention();
+          }
+        });
+
       }
     }
 
     seqUndoBtn.addEventListener('click', () => {
-      if (attState.checked || attState.seqPath.length === 0) return;
-      attState.seqPath.pop();
-      renderAttention();
+      if (attState.checked) return;
+      if (attState.area === 'sequence' && attState.seqPath.length > 0) {
+        attState.seqPath.pop();
+        renderAttention();
+      } else if (attState.area === 'spatial' && attState.spatialSegs.length > 0) {
+        attState.spatialSegs.pop();
+        renderAttention();
+      }
     });
 
     seqMemoryBtn.addEventListener('click', () => {
@@ -2372,6 +2594,20 @@
           latFeedback.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
           latFeedback.textContent = `Doğru adım: ${matched}/${ex.path.length}. Turuncu kesikli numaralar doğru yolu gösteriyor.`;
         }
+      } else if (attState.area === 'spatial') {
+        const targetSegs = SPATIAL_EXERCISES[attState.spatialIdx];
+        const targetSet = new Set(targetSegs.map(s => `${s[0]}-${s[1]}`));
+        const userSet = new Set(attState.spatialSegs.map(s => `${s[0]}-${s[1]}`));
+        let correct = 0, wrong = 0;
+        userSet.forEach(k => { if (targetSet.has(k)) correct++; else wrong++; });
+        const missed = targetSet.size - correct;
+        if (wrong === 0 && missed === 0) {
+          latFeedback.classList.add('bg-green-50', 'text-green-800', 'border-green-200');
+          latFeedback.textContent = 'Harika! Şeklin tamamını eksiksiz ve hatasız çizdin.';
+        } else {
+          latFeedback.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
+          latFeedback.textContent = `Doğru çizgi: ${correct}/${targetSet.size} · Hatalı (kırmızı): ${wrong} · Eksik (turuncu kesikli): ${missed}`;
+        }
       }
       renderAttention();
     });
@@ -2379,7 +2615,8 @@
     latNextBtn.addEventListener('click', () => {
       if (attState.area === 'lateral') attState.latIdx = (attState.latIdx + 1) % LAT_EXERCISES.length;
       else if (attState.area === 'logic') attState.logicIdx = (attState.logicIdx + 1) % LOGIC_EXERCISES.length;
-      else attState.seqIdx = (attState.seqIdx + 1) % SEQ_EXERCISES.length;
+      else if (attState.area === 'sequence') attState.seqIdx = (attState.seqIdx + 1) % SEQ_EXERCISES.length;
+      else attState.spatialIdx = (attState.spatialIdx + 1) % SPATIAL_EXERCISES.length;
       resetLatSelections();
       renderAttention();
     });
