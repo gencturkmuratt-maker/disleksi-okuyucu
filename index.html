@@ -100,6 +100,36 @@
     .ws-grid { touch-action: none; user-select: none; -webkit-user-select: none; }
     .ws-cell { user-select: none; -webkit-user-select: none; transition: transform 0.1s ease, background-color 0.15s ease; }
     .ws-cell:active { transform: scale(0.94); }
+
+    .stage-fs-active {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 60 !important;
+      margin: 0 !important;
+      max-width: none !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0 !important;
+      overflow-y: auto !important;
+    }
+    #tachStageCard:fullscreen, #tachStageCard.stage-fs-active {
+      background: #ffffff;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #tachStageCard:fullscreen #tachDisplayBox, #tachStageCard.stage-fs-active #tachDisplayBox {
+      flex: 1;
+      min-height: 50vh;
+    }
+    #shadowStageCard:fullscreen, #shadowStageCard.stage-fs-active {
+      background: #fdfbf7;
+      padding: 2rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
@@ -539,12 +569,17 @@
     </div>
 
     <!-- Flash Stage Card -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 flex flex-col items-center justify-between min-h-[340px]">
-      <div class="w-full flex items-center justify-between text-xs text-slate-500">
+    <div id="tachStageCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 flex flex-col items-center justify-between min-h-[340px]">
+      <div class="w-full flex items-center justify-between gap-2 text-xs text-slate-500">
         <span id="tachStatsText">Doğru: 0 · Tekrar: 0</span>
-        <button id="tachShuffleBtn" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 font-medium text-slate-700 transition">
-          Karıştır
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button id="tachShuffleBtn" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 font-medium text-slate-700 transition">
+            Karıştır
+          </button>
+          <button id="tachFullscreenBtn" type="button" class="px-2.5 py-1 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 font-semibold text-blue-700 transition">
+            Tam Ekran
+          </button>
+        </div>
       </div>
 
       <!-- Stimulus Display -->
@@ -584,6 +619,9 @@
           <span id="shadowProgressBadge" class="text-xs sm:text-sm font-semibold text-slate-600 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl">
             0 / 0 kelime
           </span>
+          <button id="shadowFullscreenBtn" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 transition">
+            Tam Ekran
+          </button>
         </div>
       </div>
 
@@ -637,6 +675,10 @@
             <input id="shadowDimCheck" type="checkbox" checked class="w-4 h-4 accent-blue-600 rounded" />
             <span>Diğer kelimeleri soluklaştır (odak gölgesi)</span>
           </label>
+          <label class="mt-1.5 flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+            <input id="shadowHideReadCheck" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
+            <span>Okunan kelimeleri sil (gizle)</span>
+          </label>
         </div>
 
         <div>
@@ -664,6 +706,17 @@
 
     <!-- Reading Stage -->
     <div id="shadowStageCard" class="bg-[#fdfbf7] rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 min-h-[300px] leading-relaxed select-none">
+      <div id="shadowFsBar" class="hidden w-full max-w-5xl mx-auto mb-6 flex items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
+        <div class="flex items-center gap-2">
+          <button id="shadowFsPlayBtn" type="button" class="px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition">▶ Başlat</button>
+          <button id="shadowFsResetBtn" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">Başa Dön</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="shadowFsFontDownBtn" type="button" class="px-2.5 py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700">A−</button>
+          <button id="shadowFsFontUpBtn" type="button" class="px-2.5 py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700">A+</button>
+          <button id="shadowFsExitBtn" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 transition">✕ Çıkış</button>
+        </div>
+      </div>
       <div id="shadowTextContainer" class="max-w-4xl mx-auto"></div>
     </div>
   </section>
@@ -3610,6 +3663,7 @@
       chunkSize: 2,
       fontSize: 26,
       dimOthers: true,
+      hideRead: false,
       running: false,
       timerId: null
     };
@@ -3626,6 +3680,17 @@
     const shadowWpmRange = document.getElementById('shadowWpmRange');
     const shadowChunkVal = document.getElementById('shadowChunkVal');
     const shadowDimCheck = document.getElementById('shadowDimCheck');
+    const shadowHideReadCheck = document.getElementById('shadowHideReadCheck');
+    const tachStageCard = document.getElementById('tachStageCard');
+    const tachFullscreenBtn = document.getElementById('tachFullscreenBtn');
+    const shadowStageCard = document.getElementById('shadowStageCard');
+    const shadowFullscreenBtn = document.getElementById('shadowFullscreenBtn');
+    const shadowFsBar = document.getElementById('shadowFsBar');
+    const shadowFsPlayBtn = document.getElementById('shadowFsPlayBtn');
+    const shadowFsResetBtn = document.getElementById('shadowFsResetBtn');
+    const shadowFsFontDownBtn = document.getElementById('shadowFsFontDownBtn');
+    const shadowFsFontUpBtn = document.getElementById('shadowFsFontUpBtn');
+    const shadowFsExitBtn = document.getElementById('shadowFsExitBtn');
     const shadowSizeVal = document.getElementById('shadowSizeVal');
     const shadowSizeRange = document.getElementById('shadowSizeRange');
     const shadowPlayBtn = document.getElementById('shadowPlayBtn');
@@ -3656,6 +3721,11 @@
       shadowSizeVal.textContent = `${shadowState.fontSize} px`;
       shadowSizeRange.value = shadowState.fontSize;
       shadowDimCheck.checked = shadowState.dimOthers;
+      shadowHideReadCheck.checked = shadowState.hideRead;
+      if (shadowFsPlayBtn) {
+        shadowFsPlayBtn.textContent = shadowState.running ? '⏸ Duraklat' : (shadowState.wordIdx >= shadowState.words.length && shadowState.words.length > 0 ? '↻ Yeniden Başla' : '▶ Başlat');
+        shadowFsPlayBtn.className = `px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-xl text-white transition ${shadowState.running ? 'bg-amber-600 hover:bg-amber-700' : 'bg-blue-600 hover:bg-blue-700'}`;
+      }
 
       document.querySelectorAll('.shadow-chunk-btn').forEach(btn => {
         const active = Number(btn.dataset.chunkSize) === shadowState.chunkSize;
@@ -3686,6 +3756,8 @@
         let cls = 'inline-block px-1 py-0.5 rounded-lg transition-all duration-150 ';
         if (isCurrent) {
           cls += 'bg-amber-300/90 text-slate-950 font-semibold shadow-sm scale-[1.03]';
+        } else if (isPast && shadowState.hideRead) {
+          cls += 'opacity-0 select-none pointer-events-none';
         } else if (shadowState.dimOthers) {
           cls += isPast ? 'text-slate-400/60' : 'text-slate-700/35';
         } else {
@@ -3764,6 +3836,73 @@
     shadowDimCheck.addEventListener('change', e => {
       shadowState.dimOthers = e.target.checked;
       renderShadowUI();
+    });
+    shadowHideReadCheck.addEventListener('change', e => {
+      shadowState.hideRead = e.target.checked;
+      renderShadowUI();
+    });
+
+    function toggleStageFullscreen(cardEl, onChange) {
+      const isNativeFs = document.fullscreenElement === cardEl;
+      const isFallbackFs = cardEl.classList.contains('stage-fs-active');
+      if (isNativeFs || isFallbackFs) {
+        cardEl.classList.remove('stage-fs-active');
+        if (isNativeFs && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+        onChange(false);
+      } else {
+        cardEl.classList.add('stage-fs-active');
+        if (cardEl.requestFullscreen) {
+          cardEl.requestFullscreen().catch(() => {});
+        }
+        onChange(true);
+      }
+    }
+
+    function syncTachFsUi(active) {
+      tachFullscreenBtn.textContent = active ? '✕ Tam Ekrandan Çık' : 'Tam Ekran';
+    }
+    function syncShadowFsUi(active) {
+      shadowFullscreenBtn.textContent = active ? '✕ Tam Ekrandan Çık' : 'Tam Ekran';
+      shadowFsBar.classList.toggle('hidden', !active);
+    }
+
+    tachFullscreenBtn.addEventListener('click', () => toggleStageFullscreen(tachStageCard, syncTachFsUi));
+    shadowFullscreenBtn.addEventListener('click', () => toggleStageFullscreen(shadowStageCard, syncShadowFsUi));
+    shadowFsExitBtn.addEventListener('click', () => toggleStageFullscreen(shadowStageCard, syncShadowFsUi));
+    shadowFsPlayBtn.addEventListener('click', () => shadowPlayBtn.click());
+    shadowFsResetBtn.addEventListener('click', () => shadowResetBtn.click());
+    shadowFsFontDownBtn.addEventListener('click', () => {
+      shadowState.fontSize = Math.max(18, shadowState.fontSize - 2);
+      renderShadowUI();
+    });
+    shadowFsFontUpBtn.addEventListener('click', () => {
+      shadowState.fontSize = Math.min(72, shadowState.fontSize + 2);
+      renderShadowUI();
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      if (document.fullscreenElement !== tachStageCard && tachStageCard.classList.contains('stage-fs-active')) {
+        tachStageCard.classList.remove('stage-fs-active');
+        syncTachFsUi(false);
+      }
+      if (document.fullscreenElement !== shadowStageCard && shadowStageCard.classList.contains('stage-fs-active')) {
+        shadowStageCard.classList.remove('stage-fs-active');
+        syncShadowFsUi(false);
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (tachStageCard.classList.contains('stage-fs-active')) {
+          tachStageCard.classList.remove('stage-fs-active');
+          syncTachFsUi(false);
+        }
+        if (shadowStageCard.classList.contains('stage-fs-active')) {
+          shadowStageCard.classList.remove('stage-fs-active');
+          syncShadowFsUi(false);
+        }
+      }
     });
     shadowSizeRange.addEventListener('input', e => {
       shadowState.fontSize = Number(e.target.value);
