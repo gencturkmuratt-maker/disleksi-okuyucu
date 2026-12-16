@@ -546,13 +546,15 @@
             <span>Gösterim Süresi (Flaş)</span>
             <span id="tachFlashVal" class="font-bold text-blue-600">400 ms</span>
           </div>
-          <input id="tachFlashRange" type="range" min="100" max="1500" step="50" value="400" class="w-full cursor-pointer" />
+          <input id="tachFlashRange" type="range" min="100" max="6000" step="100" value="400" class="w-full cursor-pointer" />
           <div class="flex gap-1 mt-1.5 flex-wrap">
             <button type="button" data-flash-preset="150" class="tach-preset-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50">150ms</button>
             <button type="button" data-flash-preset="300" class="tach-preset-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50">300ms</button>
             <button type="button" data-flash-preset="500" class="tach-preset-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50">0.5sn</button>
-            <button type="button" data-flash-preset="800" class="tach-preset-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50">0.8sn</button>
             <button type="button" data-flash-preset="1200" class="tach-preset-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50">1.2sn</button>
+            <button type="button" data-flash-preset="2500" class="tach-preset-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50">2.5sn</button>
+            <button type="button" data-flash-preset="4000" class="tach-preset-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100">4sn (Çok Yavaş)</button>
+            <button type="button" data-flash-preset="6000" class="tach-preset-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100">6sn (En Yavaş)</button>
           </div>
         </div>
 
@@ -660,12 +662,14 @@
             <span>Okuma Hızı</span>
             <span id="shadowWpmVal" class="font-bold text-blue-600">150 K/dk</span>
           </div>
-          <input id="shadowWpmRange" type="range" min="60" max="450" step="10" value="150" class="w-full cursor-pointer" />
+          <input id="shadowWpmRange" type="range" min="10" max="450" step="5" value="150" class="w-full cursor-pointer" />
           <div class="flex gap-1 mt-1.5 flex-wrap">
+            <button type="button" data-wpm-preset="15" class="shadow-wpm-preset px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100">15 K/dk (Çok Yavaş)</button>
+            <button type="button" data-wpm-preset="30" class="shadow-wpm-preset px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100">30 K/dk (Yavaş)</button>
+            <button type="button" data-wpm-preset="50" class="shadow-wpm-preset px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50">50 K/dk</button>
             <button type="button" data-wpm-preset="100" class="shadow-wpm-preset px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50">100 K/dk</button>
             <button type="button" data-wpm-preset="150" class="shadow-wpm-preset px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50">150 K/dk</button>
             <button type="button" data-wpm-preset="220" class="shadow-wpm-preset px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50">220 K/dk</button>
-            <button type="button" data-wpm-preset="300" class="shadow-wpm-preset px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50">300 K/dk</button>
           </div>
         </div>
 
@@ -4857,7 +4861,7 @@
         });
       });
 
-      tachFlashVal.textContent = `${tachState.flashMs} ms`;
+      tachFlashVal.textContent = tachState.flashMs >= 1000 ? `${(tachState.flashMs / 1000).toFixed(1).replace(/\.0$/, '')} sn` : `${tachState.flashMs} ms`;
       tachFlashRange.value = tachState.flashMs;
       tachSizeVal.textContent = `${tachState.fontSize} px`;
       tachSizeRange.value = tachState.fontSize;
@@ -5148,7 +5152,7 @@
     }
 
     function renderShadowUI() {
-      shadowWpmVal.textContent = `${shadowState.wpm} K/dk`;
+      shadowWpmVal.textContent = shadowState.wpm < 60 ? `${shadowState.wpm} K/dk (${(60 / shadowState.wpm).toFixed(1).replace(/\.0$/, '')} sn/kelime)` : `${shadowState.wpm} K/dk`;
       shadowWpmRange.value = shadowState.wpm;
       shadowChunkVal.textContent = `${shadowState.chunkSize} kelime`;
       shadowSizeVal.textContent = `${shadowState.fontSize} px`;
