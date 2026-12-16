@@ -698,6 +698,15 @@
         </div>
       </div>
 
+      <!-- Dual Story Track Switcher (shown only when Çift Hikâye is active in Gölgeleme) -->
+      <div id="shadowDualBar" class="hidden flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+        <span class="font-semibold text-slate-600">Çift Hikâye (İç İçe) Takibi:</span>
+        <div class="flex items-center gap-1.5">
+          <button id="shadowDualTrackABtn" type="button" class="px-3 py-1 rounded-lg border font-semibold transition">1, 3, 5… (Siyah Hikâye)</button>
+          <button id="shadowDualTrackBBtn" type="button" class="px-3 py-1 rounded-lg border font-semibold transition">2, 4, 6… (Kırmızı Hikâye)</button>
+        </div>
+      </div>
+
       <!-- Progress Bar -->
       <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
         <div id="shadowProgressBar" class="h-full bg-blue-600 transition-all duration-150" style="width: 0%"></div>
@@ -3385,6 +3394,26 @@
         words: ['pazar','pencere','portakal','halı','havuç','horoz','vazo','vişne','yağmur','ağaç','dağ','fener','fil','fındık','garaj','kahvaltı','fotoğraf','öğretmen','bilgisayar','harita']
       },
       {
+        id: 's2',
+        label: '2 Sesli Kelimeler',
+        words: ["el", "al", "at", "et", "ev", "ok", "su", "ay", "iş", "ön", "ün", "az", "iç", "in", "it", "on", "ol", "ot", "öz", "üç", "ak", "an", "ar", "aş", "ek", "en", "eş", "il", "ip", "iz"]
+      },
+      {
+        id: 's3',
+        label: '3 Sesli Kelimeler',
+        words: ["ada", "ana", "arı", "ayı", "bal", "baş", "bel", "bir", "bol", "bot", "cam", "can", "çay", "çam", "dağ", "dal", "dik", "diş", "dün", "fil", "göl", "göz", "gün", "hal", "kar", "kaş", "kış", "kol", "kum", "kuş", "nar", "saç", "süt", "top", "yol"]
+      },
+      {
+        id: 's4',
+        label: '4 Sesli Kelimeler',
+        words: ["ağaç", "anne", "arpa", "ayna", "baba", "baca", "boya", "çatı", "dere", "dört", "elma", "etek", "fare", "gemi", "gece", "halı", "kale", "kapı", "kedi", "kutu", "kuzu", "lale", "masa", "mavi", "nane", "okul", "oyun", "renk", "saat", "sarı", "tepe", "tren", "uçak", "üzüm", "yazı"]
+      },
+      {
+        id: 's5',
+        label: '5 Sesli Kelimeler',
+        words: ["armut", "aslan", "araba", "bahçe", "balık", "balon", "bebek", "beyaz", "böcek", "börek", "bulut", "ceket", "çanta", "çiçek", "çilek", "çocuk", "çorap", "deniz", "dolap", "kalem", "kavun", "kayık", "kazak", "köpek", "kiraz", "kitap", "koyun", "limon", "makas", "marul", "orman", "pazar", "pembe", "sepet", "siyah", "tabak", "tavuk", "vişne", "yılan", "yeşil"]
+      },
+      {
         id: 'g24',
         label: '2.–4. Sınıf Hızlı Kelimeler',
         words: ['kelebek','kaplumbağa','gökkuşağı','kütüphane','salıncak','uçurtma','arkadaşlık','sorumluluk','macera','gözlem','paylaşmak','araştırma','hayal','keşif','başarı','düşünce']
@@ -3664,6 +3693,9 @@
       fontSize: 26,
       dimOthers: true,
       hideRead: false,
+      dualStories: null,
+      dualTrack: 'A',
+      dualPos: 0,
       running: false,
       timerId: null
     };
@@ -3681,6 +3713,9 @@
     const shadowChunkVal = document.getElementById('shadowChunkVal');
     const shadowDimCheck = document.getElementById('shadowDimCheck');
     const shadowHideReadCheck = document.getElementById('shadowHideReadCheck');
+    const shadowDualBar = document.getElementById('shadowDualBar');
+    const shadowDualTrackABtn = document.getElementById('shadowDualTrackABtn');
+    const shadowDualTrackBBtn = document.getElementById('shadowDualTrackBBtn');
     const tachStageCard = document.getElementById('tachStageCard');
     const tachFullscreenBtn = document.getElementById('tachFullscreenBtn');
     const shadowStageCard = document.getElementById('shadowStageCard');
@@ -3710,8 +3745,39 @@
       shadowState.text = (txt || '').trim() || SAMPLES.story;
       shadowState.words = shadowState.text.split(/\s+/).filter(Boolean);
       shadowState.wordIdx = 0;
+      shadowState.dualStories = null;
+      shadowState.dualPos = 0;
       shadowTextInput.value = shadowState.text;
       renderShadowUI();
+    }
+
+    function setShadowDualStory(storyA, storyB) {
+      stopShadowTimer();
+      const wordsA = storyA.trim().split(/\s+/).filter(Boolean);
+      const wordsB = storyB.trim().split(/\s+/).filter(Boolean);
+      const maxLen = Math.max(wordsA.length, wordsB.length);
+      const words = [];
+      const stories = [];
+      for (let i = 0; i < maxLen; i++) {
+        if (i < wordsA.length) { words.push(wordsA[i]); stories.push('A'); }
+        if (i < wordsB.length) { words.push(wordsB[i]); stories.push('B'); }
+      }
+      shadowState.text = words.join(' ');
+      shadowState.words = words;
+      shadowState.dualStories = stories;
+      shadowState.dualPos = 0;
+      shadowState.wordIdx = 0;
+      shadowTextInput.value = shadowState.text;
+      renderShadowUI();
+    }
+
+    function getShadowTrackedIndices() {
+      if (!shadowState.dualStories) return null;
+      const indices = [];
+      for (let i = 0; i < shadowState.dualStories.length; i++) {
+        if (shadowState.dualStories[i] === shadowState.dualTrack) indices.push(i);
+      }
+      return indices;
     }
 
     function renderShadowUI() {
@@ -3722,8 +3788,13 @@
       shadowSizeRange.value = shadowState.fontSize;
       shadowDimCheck.checked = shadowState.dimOthers;
       shadowHideReadCheck.checked = shadowState.hideRead;
+
+      const tracked = getShadowTrackedIndices();
+      const total = tracked ? tracked.length : shadowState.words.length;
+      const curPos = tracked ? shadowState.dualPos : shadowState.wordIdx;
+
       if (shadowFsPlayBtn) {
-        shadowFsPlayBtn.textContent = shadowState.running ? '⏸ Duraklat' : (shadowState.wordIdx >= shadowState.words.length && shadowState.words.length > 0 ? '↻ Yeniden Başla' : '▶ Başlat');
+        shadowFsPlayBtn.textContent = shadowState.running ? '⏸ Duraklat' : (curPos >= total && total > 0 ? '↻ Yeniden Başla' : '▶ Başlat');
         shadowFsPlayBtn.className = `px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-xl text-white transition ${shadowState.running ? 'bg-amber-600 hover:bg-amber-700' : 'bg-blue-600 hover:bg-blue-700'}`;
       }
 
@@ -3731,14 +3802,18 @@
         const active = Number(btn.dataset.chunkSize) === shadowState.chunkSize;
         btn.className = `shadow-chunk-btn py-1.5 text-xs font-bold rounded-xl border transition ${active ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}`;
       });
-
-      const total = shadowState.words.length;
-      const shown = Math.min(shadowState.wordIdx, total);
+      const shown = Math.min(curPos, total);
       shadowProgressBadge.textContent = `${shown} / ${total} kelime`;
       const pct = total ? Math.round((shown / total) * 100) : 0;
       shadowProgressBar.style.width = `${pct}%`;
 
-      shadowPlayBtn.textContent = shadowState.running ? '⏸ Duraklat' : (shadowState.wordIdx >= total && total > 0 ? '↻ Yeniden Başla' : '▶ Başlat');
+      shadowDualBar.classList.toggle('hidden', !tracked);
+      if (tracked) {
+        shadowDualTrackABtn.className = `px-3 py-1 rounded-lg border font-semibold transition ${shadowState.dualTrack === 'A' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`;
+        shadowDualTrackBBtn.className = `px-3 py-1 rounded-lg border font-semibold transition ${shadowState.dualTrack === 'B' ? 'bg-red-600 text-white border-red-600' : 'bg-white text-red-700 border-red-200 hover:bg-red-50'}`;
+      }
+
+      shadowPlayBtn.textContent = shadowState.running ? '⏸ Duraklat' : (curPos >= total && total > 0 ? '↻ Yeniden Başla' : '▶ Başlat');
       shadowPlayBtn.className = `flex-1 py-2 text-xs sm:text-sm font-semibold rounded-xl text-white shadow-sm transition ${shadowState.running ? 'bg-amber-600 hover:bg-amber-700' : 'bg-blue-600 hover:bg-blue-700'}`;
 
       shadowTextContainer.style.fontFamily = state.font;
@@ -3749,31 +3824,46 @@
 
       const startIdx = shadowState.wordIdx;
       const endIdx = startIdx + shadowState.chunkSize;
+      const currentSet = tracked ? new Set(tracked.slice(shadowState.dualPos, shadowState.dualPos + shadowState.chunkSize)) : null;
+      const activeBoundary = tracked
+        ? (shadowState.dualPos < tracked.length ? tracked[shadowState.dualPos] : shadowState.words.length)
+        : startIdx;
 
       shadowTextContainer.innerHTML = shadowState.words.map((w, i) => {
-        const isCurrent = i >= startIdx && i < endIdx;
-        const isPast = i < startIdx;
+        const isCurrent = currentSet ? currentSet.has(i) : (i >= startIdx && i < endIdx);
+        const isPast = i < activeBoundary;
+        const isRed = shadowState.dualStories && shadowState.dualStories[i] === 'B';
         let cls = 'inline-block px-1 py-0.5 rounded-lg transition-all duration-150 ';
         if (isCurrent) {
-          cls += 'bg-amber-300/90 text-slate-950 font-semibold shadow-sm scale-[1.03]';
+          cls += `bg-amber-300/90 ${isRed ? 'text-red-700' : 'text-slate-950'} font-semibold shadow-sm scale-[1.03]`;
         } else if (isPast && shadowState.hideRead) {
           cls += 'opacity-0 select-none pointer-events-none';
         } else if (shadowState.dimOthers) {
-          cls += isPast ? 'text-slate-400/60' : 'text-slate-700/35';
+          if (isRed) cls += isPast ? 'text-red-400/40' : 'text-red-600/40';
+          else cls += isPast ? 'text-slate-400/60' : 'text-slate-700/35';
         } else {
-          cls += isPast ? 'text-slate-500' : 'text-slate-900';
+          if (isRed) cls += isPast ? 'text-red-400' : 'text-red-600';
+          else cls += isPast ? 'text-slate-500' : 'text-slate-900';
         }
         return `<span data-sw-idx="${i}" class="${cls} cursor-pointer">${escapeHtml(w)}</span>`;
       }).join(' ');
 
       shadowTextContainer.querySelectorAll('[data-sw-idx]').forEach(sp => {
         sp.addEventListener('click', () => {
-          shadowState.wordIdx = Number(sp.dataset.swIdx);
+          const clickedIdx = Number(sp.dataset.swIdx);
+          if (shadowState.dualStories) {
+            shadowState.dualTrack = shadowState.dualStories[clickedIdx];
+            const newTracked = getShadowTrackedIndices();
+            const pos = newTracked.indexOf(clickedIdx);
+            shadowState.dualPos = pos >= 0 ? pos : 0;
+          } else {
+            shadowState.wordIdx = clickedIdx;
+          }
           renderShadowUI();
         });
       });
 
-      const activeSpan = shadowTextContainer.querySelector(`[data-sw-idx="${startIdx}"]`);
+      const activeSpan = shadowTextContainer.querySelector(`[data-sw-idx="${activeBoundary}"]`);
       if (activeSpan && shadowState.running) {
         activeSpan.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       }
@@ -3785,12 +3875,23 @@
       const stepMs = Math.max(120, Math.round(msPerWord * shadowState.chunkSize));
       shadowState.timerId = setTimeout(() => {
         if (!shadowState.running) return;
-        shadowState.wordIdx += shadowState.chunkSize;
-        if (shadowState.wordIdx >= shadowState.words.length) {
-          shadowState.wordIdx = shadowState.words.length;
-          stopShadowTimer();
-          renderShadowUI();
-          return;
+        const tracked = getShadowTrackedIndices();
+        if (tracked) {
+          shadowState.dualPos += shadowState.chunkSize;
+          if (shadowState.dualPos >= tracked.length) {
+            shadowState.dualPos = tracked.length;
+            stopShadowTimer();
+            renderShadowUI();
+            return;
+          }
+        } else {
+          shadowState.wordIdx += shadowState.chunkSize;
+          if (shadowState.wordIdx >= shadowState.words.length) {
+            shadowState.wordIdx = shadowState.words.length;
+            stopShadowTimer();
+            renderShadowUI();
+            return;
+          }
         }
         renderShadowUI();
         scheduleShadowStep();
@@ -3802,7 +3903,10 @@
         stopShadowTimer();
         renderShadowUI();
       } else {
-        if (shadowState.wordIdx >= shadowState.words.length) {
+        const tracked = getShadowTrackedIndices();
+        if (tracked) {
+          if (shadowState.dualPos >= tracked.length) shadowState.dualPos = 0;
+        } else if (shadowState.wordIdx >= shadowState.words.length) {
           shadowState.wordIdx = 0;
         }
         shadowState.running = true;
@@ -3814,6 +3918,19 @@
     shadowResetBtn.addEventListener('click', () => {
       stopShadowTimer();
       shadowState.wordIdx = 0;
+      shadowState.dualPos = 0;
+      renderShadowUI();
+    });
+    shadowDualTrackABtn.addEventListener('click', () => {
+      stopShadowTimer();
+      shadowState.dualTrack = 'A';
+      shadowState.dualPos = 0;
+      renderShadowUI();
+    });
+    shadowDualTrackBBtn.addEventListener('click', () => {
+      stopShadowTimer();
+      shadowState.dualTrack = 'B';
+      shadowState.dualPos = 0;
       renderShadowUI();
     });
 
@@ -3909,7 +4026,11 @@
       renderShadowUI();
     });
     shadowUseActiveBtn.addEventListener('click', () => {
-      setShadowText(state.text);
+      if (state.mode === 'dual' && state.dualData) {
+        setShadowDualStory(state.dualData.storyA, state.dualData.storyB);
+      } else {
+        setShadowText(state.text);
+      }
     });
     function populateShadowSelect() {
       const gradeLabels = { '1': '1. Sınıf (Ses Grupları)', '2': '2. Sınıf Metinleri', '3': '3. Sınıf Metinleri', '4': '4. Sınıf Metinleri' };
@@ -3928,6 +4049,13 @@
         });
         opts += '</optgroup>';
       });
+      if (typeof DUAL_STORIES !== 'undefined' && DUAL_STORIES.length) {
+        opts += '<optgroup label="Çift Hikâye (10)">';
+        DUAL_STORIES.forEach((d, idx) => {
+          opts += `<option value="dual:${idx}">${escapeHtml(d.title)}</option>`;
+        });
+        opts += '</optgroup>';
+      }
       shadowLibrarySelect.innerHTML = opts;
     }
     populateShadowSelect();
@@ -3942,6 +4070,9 @@
         const [, g, idxStr] = val.split(':');
         const item = (GRADE_TEXTS[g] || [])[Number(idxStr)];
         if (item) setShadowText(item.text);
+      } else if (val.startsWith('dual:')) {
+        const d = DUAL_STORIES[Number(val.split(':')[1])];
+        if (d) setShadowDualStory(d.storyA, d.storyB);
       }
     });
     shadowEditToggleBtn.addEventListener('click', () => {
