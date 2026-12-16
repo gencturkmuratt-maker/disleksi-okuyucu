@@ -3046,7 +3046,7 @@
       tachFlashRange.value = tachState.flashMs;
       tachSizeVal.textContent = `${tachState.fontSize} px`;
       tachSizeRange.value = tachState.fontSize;
-      tachWordEl.style.fontFamily = FONTS[state.font] || FONTS.lexend;
+      tachWordEl.style.fontFamily = state.font;
 
       const isMan = tachState.mode === 'manual';
       tachModeVal.textContent = isMan ? 'Manuel (Space)' : 'Otomatik (1.5sn)';
