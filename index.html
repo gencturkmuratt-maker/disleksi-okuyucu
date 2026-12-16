@@ -679,6 +679,10 @@
             <input id="shadowHideReadCheck" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
             <span>Okunan kelimeleri sil (gizle)</span>
           </label>
+          <label class="mt-1.5 flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+            <input id="shadowHideTrackedOnlyCheck" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
+            <span>Çift hikâyede sadece okunanı sil (diğeri kalsın)</span>
+          </label>
         </div>
 
         <div>
@@ -3693,6 +3697,7 @@
       fontSize: 26,
       dimOthers: true,
       hideRead: false,
+      hideTrackedOnly: false,
       dualStories: null,
       dualTrack: 'A',
       dualPos: 0,
@@ -3713,6 +3718,7 @@
     const shadowChunkVal = document.getElementById('shadowChunkVal');
     const shadowDimCheck = document.getElementById('shadowDimCheck');
     const shadowHideReadCheck = document.getElementById('shadowHideReadCheck');
+    const shadowHideTrackedOnlyCheck = document.getElementById('shadowHideTrackedOnlyCheck');
     const shadowDualBar = document.getElementById('shadowDualBar');
     const shadowDualTrackABtn = document.getElementById('shadowDualTrackABtn');
     const shadowDualTrackBBtn = document.getElementById('shadowDualTrackBBtn');
@@ -3788,6 +3794,7 @@
       shadowSizeRange.value = shadowState.fontSize;
       shadowDimCheck.checked = shadowState.dimOthers;
       shadowHideReadCheck.checked = shadowState.hideRead;
+      shadowHideTrackedOnlyCheck.checked = shadowState.hideTrackedOnly;
 
       const tracked = getShadowTrackedIndices();
       const total = tracked ? tracked.length : shadowState.words.length;
@@ -3836,7 +3843,7 @@
         let cls = 'inline-block px-1 py-0.5 rounded-lg transition-all duration-150 ';
         if (isCurrent) {
           cls += `bg-amber-300/90 ${isRed ? 'text-red-700' : 'text-slate-950'} font-semibold shadow-sm scale-[1.03]`;
-        } else if (isPast && shadowState.hideRead) {
+        } else if (isPast && ((shadowState.dualStories && shadowState.hideTrackedOnly && shadowState.dualStories[i] === shadowState.dualTrack) || (!shadowState.hideTrackedOnly && shadowState.hideRead))) {
           cls += 'opacity-0 select-none pointer-events-none';
         } else if (shadowState.dimOthers) {
           if (isRed) cls += isPast ? 'text-red-400/40' : 'text-red-600/40';
@@ -3956,6 +3963,10 @@
     });
     shadowHideReadCheck.addEventListener('change', e => {
       shadowState.hideRead = e.target.checked;
+      renderShadowUI();
+    });
+    shadowHideTrackedOnlyCheck.addEventListener('change', e => {
+      shadowState.hideTrackedOnly = e.target.checked;
       renderShadowUI();
     });
 
