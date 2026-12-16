@@ -416,6 +416,9 @@
         <div id="readerContent" class="relative z-0 max-w-3xl mx-auto break-words"></div>
       </div>
 
+      <!-- Okuduğunu Anlama Soruları (Okuma Alanı) -->
+      <div id="readingQuizCard" class="hidden mt-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6"></div>
+
       <!-- Mobile-friendly Ruler Step Buttons -->
       <div id="rulerStepControls" class="hidden fixed bottom-4 left-4 z-40 flex items-center gap-1.5 bg-white/95 backdrop-blur border border-slate-300 shadow-lg rounded-full px-2 py-1.5">
         <button id="rulerUpBtn" type="button" aria-label="Cetveli yukarı taşı" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 font-bold text-base flex items-center justify-center">↑</button>
@@ -567,6 +570,10 @@
             <button id="tachModeManualBtn" type="button" class="py-1.5 text-xs font-semibold rounded-xl border transition">Manuel</button>
             <button id="tachModeAutoBtn" type="button" class="py-1.5 text-xs font-semibold rounded-xl border transition">Otomatik (1.5sn)</button>
           </div>
+          <label class="mt-2 flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
+            <input id="tachWriteModeCheck" type="checkbox" class="w-4 h-4 accent-purple-600 rounded" />
+            <span>✍️ Okuduğunu Yazma Modu</span>
+          </label>
         </div>
 
         <div>
@@ -596,6 +603,15 @@
       <!-- Stimulus Display -->
       <div id="tachDisplayBox" class="my-6 w-full min-h-[170px] rounded-2xl border-2 border-slate-200 bg-[#fdfbf7] flex items-center justify-center px-4 text-center select-none cursor-pointer">
         <span id="tachWordEl" class="font-bold text-slate-900 tracking-wide transition-opacity">▶ Başlat</span>
+      </div>
+
+      <!-- Write Recall Box (shown when Okuduğunu Yazma Modu is active) -->
+      <div id="tachWriteBox" class="hidden mb-5 w-full max-w-md mx-auto flex flex-col items-center gap-2.5">
+        <div class="flex w-full gap-2">
+          <input id="tachWriteInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gördüğün kelimeyi yaz..." class="flex-1 px-4 py-2.5 text-base font-bold rounded-xl border-2 border-purple-300 focus:border-purple-600 outline-none bg-white text-slate-900" />
+          <button id="tachWriteCheckBtn" type="button" class="px-4 py-2.5 text-sm font-bold rounded-xl bg-purple-600 hover:bg-purple-700 text-white shadow-sm transition">Kontrol Et</button>
+        </div>
+        <div id="tachWriteFeedback" class="hidden w-full text-center text-sm font-semibold px-3 py-2 rounded-xl border"></div>
       </div>
 
       <!-- Action Buttons -->
@@ -745,6 +761,8 @@
       </div>
       <div id="shadowTextContainer" class="max-w-4xl mx-auto"></div>
     </div>
+    <!-- Okuduğunu Anlama Soruları (Gölgeleme) -->
+    <div id="shadowQuizCard" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6"></div>
   </section>
 
   <footer id="pageFooter" class="max-w-7xl w-full mx-auto px-4 pb-5 pt-1 text-center sm:text-right text-xs text-slate-400">
@@ -839,121 +857,9 @@
       ]
     };
 
-    const UNSPACED_TEXTS = [
-      {
-        title: '1. Açıkgöz Bilgin',
-        tag: 'Kelime Ayırma',
-        spaced: 'bilgin sürekli açıkgözlülüğü ile övünen bir çocuktu sinemada bilet alırken otobüs dolmuş beklerken sıraya girmekten hiç hoşlanmazdı alışveriş yaptığı dükkanlarda da kasa önlerinde sıra beklemezdi hemen bekleyenlerin arasına dalardı ne yapar eder öne geçmenin işini tezden bitirmenin yolunu bulurdu onun küçüklüğünden beri açıkgöz olmaya özendiren ailesi de oğullarının bu özelliğiyle övünür dururlardı bilgin o yıl beşinci sınıfa geçiyordu okulunun kapanmasına az bir süre vardı bir gün sınıfta sirkeciden trene binip floryaya geziye gittiler oradaki piknik yerine yayıldılar neşe içinde koştular oynadılar sonra çıkınlarını açtılar güle oynaya azıklarını yemeye başladılar'
-      },
-      {
-        title: '2. Küçük Fırıncı',
-        tag: 'Kelime Ayırma',
-        spaced: 'kerem sabah güneş doğmadan uyanıp dedesinin fırınına giderdi sıcacık ekmek kokusu bütün sokağa yayılırdı un çuvallarının arasında koşuşturmak ona büyük bir keyif verirdi dedesi hamuru yoğururken kerem de küçük parçaları tepsiye dizerdi fırından çıkan çıtır simitleri komşulara dağıtmak günün en güzel anıydı mahalledeki herkes keremin güler yüzünü çok severdi'
-      },
-      {
-        title: '3. Kayıp Şemsiye',
-        tag: 'Kelime Ayırma',
-        spaced: 'yağmurlu bir sonbahar sabahında melis sarı şemsiyesini yanına alıp okula doğru yürüdü rüzgar sert esince yapraklar kaldırımlarda dans etmeye başladı okul bahçesine vardığında şemsiyesini kapının yanındaki sepete bıraktı dersler bitip eve dönerken şemsiyesini yerinde bulamadı sınıf arkadaşlarıyla birlikte koridorları aradılar sonunda öğretmenler odasının önünde unutulduğunu fark edip çok sevindiler'
-      },
-      {
-        title: '4. Bahçedeki Sincap',
-        tag: 'Kelime Ayırma',
-        spaced: 'zeynep pencereden dışarı bakarken ceviz ağacının dalında minik bir sincap gördü sincap ağzında kocaman bir fındık taşıyordu hızlı adımlarla gövdeden aşağı inip toprağı kazmaya başladı kış hazırlığı için yiyeceklerini gizliyordu zeynep ses çıkarmadan onu izledi işi bitince sincap yeniden dalların arasına zıplayıp gözden kayboldu'
-      },
-      {
-        title: '5. Mavi Bisiklet',
-        tag: 'Kelime Ayırma',
-        spaced: 'emre yaz tatilinde köydeki amcasının yanına gitti bahçenin köşesinde eski ama sağlam mavi bir bisiklet buldu amcası tekerlekleri şişirip zincirleri yağladı ertesi sabah emre köy yolunda pedal çevirmeye başladı tarlaların yanından geçerken traktör süren çiftçilere el salladı akşam olduğunda yorgun ama çok mutluydu'
-      },
-      {
-        title: '6. Kitap Kurdu Selin',
-        tag: 'Kelime Ayırma',
-        spaced: 'selin her hafta sonu mahalle kütüphanesine uğrardı rafların arasında dolaşıp yeni macera kitapları seçerdi en çok da denizlerin altını anlatan resimli ansiklopedileri severdi okuduğu ilginç bilgileri küçük defterine not alırdı pazartesi günü sınıfta arkadaşlarına öğrendiği yeni şeyleri heyecanla anlatırdı'
-      },
-      {
-        title: '7. Uçurtma Şenliği',
-        tag: 'Kelime Ayırma',
-        spaced: 'nisan ayının rüzgarlı bir pazar gününde çocuklar tepedeki geniş çayırda toplandı herkes kendi yaptığı rengarenk uçurtmayı gökyüzüne bırakmak için sabırsızlanıyordu can uzun kuyruklu kırmızı uçurtmasını rüzgara karşı tuttu ipi yavaşça saldıkça uçurtma bulutlara doğru yükseldi gökyüzü kısa sürede onlarca renkle süslendi'
-      },
-      {
-        title: '8. Yıldızlı Gece',
-        tag: 'Kelime Ayırma',
-        spaced: 'defne ağustos akşamlarında dedesiyle birlikte çatıya çıkıp gökyüzünü seyrederdi dedesi ona büyük ayı takım yıldızını parmağıyla gösterirdi şehir ışıklarından uzak oldukları için yıldızlar elmas gibi parlardı bazen gökyüzünden hızla kayan bir meteor görürlerdi defne büyüyünce uzay bilimci olmayı hayal ederdi'
-      },
-      {
-        title: '9. Deniz Feneri',
-        tag: 'Kelime Ayırma',
-        spaced: 'kayalıkların ucunda duran beyaz deniz feneri geceleri gemilere yol gösterirdi fener bekçisi salih amca her akşam lambayı kontrol eder camları silerdi fırtınalı gecelerde dalgalar kayalara çarparken bile fenerin ışığı hiç sönmezdi balıkçı tekneleri bu güçlü ışığı görünce limana güvenle dönerdi'
-      },
-      {
-        title: '10. Sabırlı Ressam',
-        tag: 'Kelime Ayırma',
-        spaced: 'mert resim yapmayı çok severdi ancak boyaları sık sık birbirine karıştırırdı öğretmeni ona sabırla fırça kullanmayı öğretti önce açık renkleri sürüp kurumasını beklemesi gerektiğini söyledi mert bu kuralı uygulayınca tabloları çok daha net görünmeye başladı okul sergisinde yaptığı doğa resmi herkesin beğenisini kazandı'
-      }
-    ];
+    const UNSPACED_TEXTS = [{"title": "1. Açıkgöz Bilgin", "tag": "Kelime Ayırma", "spaced": "bilgin sürekli açıkgözlülüğü ile övünen bir çocuktu sinemada bilet alırken otobüs dolmuş beklerken sıraya girmekten hiç hoşlanmazdı alışveriş yaptığı dükkanlarda da kasa önlerinde sıra beklemezdi hemen bekleyenlerin arasına dalardı ne yapar eder öne geçmenin işini tezden bitirmenin yolunu bulurdu onun küçüklüğünden beri açıkgöz olmaya özendiren ailesi de oğullarının bu özelliğiyle övünür dururlardı bilgin o yıl beşinci sınıfa geçiyordu okulunun kapanmasına az bir süre vardı bir gün sınıfta sirkeciden trene binip floryaya geziye gittiler oradaki piknik yerine yayıldılar neşe içinde koştular oynadılar sonra çıkınlarını açtılar güle oynaya azıklarını yemeye başladılar", "questions": [{"q": "Bilgin hangi davranışıyla övünürdü?", "opts": ["Sıra beklemeden öne geçmesiyle", "Çok hızlı koşmasıyla", "Herkese yardım etmesiyle"], "ans": 0}, {"q": "Bilgin o yıl kaçıncı sınıfa geçiyordu?", "opts": ["Üçüncü sınıfa", "Beşinci sınıfa", "Altıncı sınıfa"], "ans": 1}, {"q": "Sınıf arkadaşlarıyla trene binip nereye geziye gittiler?", "opts": ["Adalara", "Floryaya", "Polonezköye"], "ans": 1}]}, {"title": "2. Küçük Fırıncı", "tag": "Kelime Ayırma", "spaced": "kerem sabah güneş doğmadan uyanıp dedesinin fırınına giderdi sıcacık ekmek kokusu bütün sokağa yayılırdı un çuvallarının arasında koşuşturmak ona büyük bir keyif verirdi dedesi hamuru yoğururken kerem de küçük parçaları tepsiye dizerdi fırından çıkan çıtır simitleri komşulara dağıtmak günün en güzel anıydı mahalledeki herkes keremin güler yüzünü çok severdi", "questions": [{"q": "Kerem sabah erkenden kimin fırınına giderdi?", "opts": ["Amcasının", "Dedesinin", "Dayısının"], "ans": 1}, {"q": "Dedesi hamuru yoğururken Kerem ne yapardı?", "opts": ["Küçük parçaları tepsiye dizerdi", "Çay demlerdi", "Sokağı süpürürdü"], "ans": 0}, {"q": "Fırından çıkan çıtır simitleri kimlere dağıtırlardı?", "opts": ["Yoldan geçenlere", "Okul arkadaşlarına", "Komşulara"], "ans": 2}]}, {"title": "3. Kayıp Şemsiye", "tag": "Kelime Ayırma", "spaced": "yağmurlu bir sonbahar sabahında melis sarı şemsiyesini yanına alıp okula doğru yürüdü rüzgar sert esince yapraklar kaldırımlarda dans etmeye başladı okul bahçesine vardığında şemsiyesini kapının yanındaki sepete bıraktı dersler bitip eve dönerken şemsiyesini yerinde bulamadı sınıf arkadaşlarıyla birlikte koridorları aradılar sonunda öğretmenler odasının önünde unutulduğunu fark edip çok sevindiler", "questions": [{"q": "Melis'in şemsiyesi ne renkti?", "opts": ["Kırmızı", "Mavi", "Sarı"], "ans": 2}, {"q": "Melis okul bahçesine vardığında şemsiyesini nereye bıraktı?", "opts": ["Sırasının altına", "Kapının yanındaki sepete", "Bahçedeki banka"], "ans": 1}, {"q": "Şemsiye sonunda nerede bulundu?", "opts": ["Öğretmenler odasının önünde", "Kütüphanede", "Kantin önünde"], "ans": 0}]}, {"title": "4. Bahçedeki Sincap", "tag": "Kelime Ayırma", "spaced": "zeynep pencereden dışarı bakarken ceviz ağacının dalında minik bir sincap gördü sincap ağzında kocaman bir fındık taşıyordu hızlı adımlarla gövdeden aşağı inip toprağı kazmaya başladı kış hazırlığı için yiyeceklerini gizliyordu zeynep ses çıkarmadan onu izledi işi bitince sincap yeniden dalların arasına zıplayıp gözden kayboldu", "questions": [{"q": "Zeynep sincabı hangi ağacın dalında gördü?", "opts": ["Elma ağacının", "Çam ağacının", "Ceviz ağacının"], "ans": 2}, {"q": "Sincap ağzında ne taşıyordu?", "opts": ["Kocaman bir fındık", "Küçük bir yaprak", "Kuru bir dal"], "ans": 0}, {"q": "Sincap toprağı neden kazıyordu?", "opts": ["Oyun oynamak için", "Kış hazırlığı için yiyecek gizlemek için", "Su bulmak için"], "ans": 1}]}, {"title": "5. Mavi Bisiklet", "tag": "Kelime Ayırma", "spaced": "emre yaz tatilinde köydeki amcasının yanına gitti bahçenin köşesinde eski ama sağlam mavi bir bisiklet buldu amcası tekerlekleri şişirip zincirleri yağladı ertesi sabah emre köy yolunda pedal çevirmeye başladı tarlaların yanından geçerken traktör süren çiftçilere el salladı akşam olduğunda yorgun ama çok mutluydu", "questions": [{"q": "Emre yaz tatilinde kimin yanına gitti?", "opts": ["Dedesinin", "Amcasının", "Teyzesinin"], "ans": 1}, {"q": "Amcası bisikleti hazırlamak için ne yaptı?", "opts": ["Rengini boyadı", "Tekerlekleri şişirip zincirleri yağladı", "Yeni sepet taktı"], "ans": 1}, {"q": "Emre köy yolunda kimlere el salladı?", "opts": ["Traktör süren çiftçilere", "Koyun otlatan çobana", "Postacıya"], "ans": 0}]}, {"title": "6. Kitap Kurdu Selin", "tag": "Kelime Ayırma", "spaced": "selin her hafta sonu mahalle kütüphanesine uğrardı rafların arasında dolaşıp yeni macera kitapları seçerdi en çok da denizlerin altını anlatan resimli ansiklopedileri severdi okuduğu ilginç bilgileri küçük defterine not alırdı pazartesi günü sınıfta arkadaşlarına öğrendiği yeni şeyleri heyecanla anlatırdı", "questions": [{"q": "Selin hafta sonları nereye uğrardı?", "opts": ["Sinemaya", "Mahalle kütüphanesine", "Müzeye"], "ans": 1}, {"q": "En çok hangi tür ansiklopedileri severdi?", "opts": ["Uzayı anlatanları", "Denizlerin altını anlatanları", "Kuşları anlatanları"], "ans": 1}, {"q": "Okuduğu ilginç bilgileri nereye not alırdı?", "opts": ["Küçük defterine", "Tahtaya", "Duvara"], "ans": 0}]}, {"title": "7. Uçurtma Şenliği", "tag": "Kelime Ayırma", "spaced": "nisan ayının rüzgarlı bir pazar gününde çocuklar tepedeki geniş çayırda toplandı herkes kendi yaptığı rengarenk uçurtmayı gökyüzüne bırakmak için sabırsızlanıyordu can uzun kuyruklu kırmızı uçurtmasını rüzgara karşı tuttu ipi yavaşça saldıkça uçurtma bulutlara doğru yükseldi gökyüzü kısa sürede onlarca renkle süslendi", "questions": [{"q": "Çocuklar hangi ayda tepedeki çayırda toplandı?", "opts": ["Mart", "Nisan", "Mayıs"], "ans": 1}, {"q": "Can'ın uçurtmasının rengi neydi?", "opts": ["Mavi", "Sarı", "Kırmızı"], "ans": 2}, {"q": "Can ipi yavaşça saldıkça uçurtma nereye doğru yükseldi?", "opts": ["Bulutlara doğru", "Ağaçlara doğru", "Denize doğru"], "ans": 0}]}, {"title": "8. Yıldızlı Gece", "tag": "Kelime Ayırma", "spaced": "defne ağustos akşamlarında dedesiyle birlikte çatıya çıkıp gökyüzünü seyrederdi dedesi ona büyük ayı takım yıldızını parmağıyla gösterirdi şehir ışıklarından uzak oldukları için yıldızlar elmas gibi parlardı bazen gökyüzünden hızla kayan bir meteor görürlerdi defne büyüyünce uzay bilimci olmayı hayal ederdi", "questions": [{"q": "Defne gökyüzünü kimle birlikte seyrederdi?", "opts": ["Babasıyla", "Dedesiyle", "Öğretmeniyle"], "ans": 1}, {"q": "Dedesi ona hangi takım yıldızını gösterirdi?", "opts": ["Büyük Ayı", "Küçük Ayı", "Orion"], "ans": 0}, {"q": "Defne büyüyünce ne olmayı hayal ederdi?", "opts": ["Pilot", "Uzay bilimci", "Kaptan"], "ans": 1}]}, {"title": "9. Deniz Feneri", "tag": "Kelime Ayırma", "spaced": "kayalıkların ucunda duran beyaz deniz feneri geceleri gemilere yol gösterirdi fener bekçisi salih amca her akşam lambayı kontrol eder camları silerdi fırtınalı gecelerde dalgalar kayalara çarparken bile fenerin ışığı hiç sönmezdi balıkçı tekneleri bu güçlü ışığı görünce limana güvenle dönerdi", "questions": [{"q": "Deniz fenerinin rengi neydi?", "opts": ["Kırmızı", "Beyaz", "Sarı"], "ans": 1}, {"q": "Fener bekçisinin adı neydi?", "opts": ["Salih amca", "Hasan amca", "Kemal amca"], "ans": 0}, {"q": "Balıkçı tekneleri fenerin ışığını görünce nereye dönerdi?", "opts": ["Açık denize", "Limana", "Adalara"], "ans": 1}]}, {"title": "10. Sabırlı Ressam", "tag": "Kelime Ayırma", "spaced": "mert resim yapmayı çok severdi ancak boyaları sık sık birbirine karıştırırdı öğretmeni ona sabırla fırça kullanmayı öğretti önce açık renkleri sürüp kurumasını beklemesi gerektiğini söyledi mert bu kuralı uygulayınca tabloları çok daha net görünmeye başladı okul sergisinde yaptığı doğa resmi herkesin beğenisini kazandı", "questions": [{"q": "Mert resim yaparken hangi sorunu yaşardı?", "opts": ["Kalemleri kırılırdı", "Boyaları birbirine karıştırırdı", "Kağıdı yırtardı"], "ans": 1}, {"q": "Öğretmeni önce hangi renkleri sürmesini söyledi?", "opts": ["Koyu renkleri", "Açık renkleri", "Sadece siyahı"], "ans": 1}, {"q": "Mert'in okul sergisinde beğenilen resmi neydi?", "opts": ["Doğa resmi", "Araba resmi", "Gemi resmi"], "ans": 0}]}, {"title": "11. Kayıp Anahtar", "tag": "Kelime Ayırma", "spaced": "ali okuldan eve gelince çantasının cebinde evin anahtarını bulamadı önce bahçedeki bankın altına baktı sonra okula doğru geri yürüyüp yolu kontrol etti tam umudunu kesmişken apartman kapısının yanında parlayan gümüş anahtarı gördü meğer kapıdan çıkarken düşürmüş annesi de işten dönünce birlikte gülüştüler", "questions": [{"q": "Ali çantasının cebinde neyi bulamadı?", "opts": ["Defterini", "Evin anahtarını", "Suluk şişesini"], "ans": 1}, {"q": "Anahtar hangi renkte parlıyordu?", "opts": ["Altın", "Gümüş", "Bakır"], "ans": 1}, {"q": "Anahtar sonunda nerede bulundu?", "opts": ["Okul bahçesinde", "Apartman kapısının yanında", "Markette"], "ans": 1}]}, {"title": "12. Limonata Tezgahı", "tag": "Kelime Ayırma", "spaced": "sıcak bir temmuz gününde ela ve kardeşi bahçede küçük bir masa kurdular annelerinin yardımıyla taze limonları sıkıp soğuk suyla karıştırdılar üzerine birkaç nane yaprağı eklediler komşular serinlemek için sıraya girdi kazandıkları bozuk paraları sokak kedilerine mama almak için kumbaraya attılar", "questions": [{"q": "Ela ve kardeşi hangi ayda limonata tezgahı kurdular?", "opts": ["Haziran", "Temmuz", "Ağustos"], "ans": 1}, {"q": "Limonatanın üzerine ne yaprağı eklediler?", "opts": ["Maydanoz", "Nane", "Fesleğen"], "ans": 1}, {"q": "Kazandıkları parayla ne almayı planladılar?", "opts": ["Oyuncak araba", "Sokak kedilerine mama", "Dondurma"], "ans": 1}]}, {"title": "13. Müzik Kutusu", "tag": "Kelime Ayırma", "spaced": "tavan arasında eski eşyaları düzenleyen yiğit tozlu bir ahşap kutu buldu kapağını açınca içinden tatlı bir melodi yükseldi kutunun ortasında dönen minik bir balerin figürü vardı büyükannesi bu kutunun kendi çocukluğundan kaldığını anlattı yiğit o günden sonra her akşam uyumadan önce bu melodiyi dinledi", "questions": [{"q": "Yiğit ahşap kutuyu nerede buldu?", "opts": ["Bodrumda", "Tavan arasında", "Bahçede"], "ans": 1}, {"q": "Kutunun ortasında dönen figür neydi?", "opts": ["Minik bir balerin", "Küçük bir asker", "Altın bir kuş"], "ans": 0}, {"q": "Bu müzik kutusu kimin çocukluğundan kalmıştı?", "opts": ["Büyükbabasının", "Büyükannesinin", "Teyzesinin"], "ans": 1}]}, {"title": "14. Tohumların Yolculuğu", "tag": "Kelime Ayırma", "spaced": "fen dersinde öğrenciler küçük saksılara fasulye tohumu ekti her gün pencere kenarındaki saksılara birkaç damla su verdiler bir hafta sonra toprağın içinden ince yeşil filizler başını uzattı berk kendi bitkisinin boyunu cetvelle ölçüp defterine yazdı sınıfın içi yemyeşil küçük bir bahçeye dönüştü", "questions": [{"q": "Öğrenciler saksılara ne tohumu ekti?", "opts": ["Mercimek", "Fasulye", "Buğday"], "ans": 1}, {"q": "Filizler kaç gün sonra topraktan çıktı?", "opts": ["Bir hafta sonra", "İki gün sonra", "Bir ay sonra"], "ans": 0}, {"q": "Berk bitkisinin boyunu ne ile ölçtü?", "opts": ["İp ile", "Cetvelle", "Karışla"], "ans": 1}]}, {"title": "15. Kırmızı Balon", "tag": "Kelime Ayırma", "spaced": "bayram sabahı parkta gezen ömer elindeki parlak kırmızı balonu sıkıca tutuyordu bir an dikkatini uçan güvercinlere verince ip parmaklarının arasından kaydı balon rüzgarla yükselip büyük çınar ağacının dallarına takıldı park görevlisi uzun bir sopayla balonu dikkatlice kurtarıp ömere geri verdi", "questions": [{"q": "Ömer'in dikkati neye bakarken dağıldı?", "opts": ["Uçan güvercinlere", "Koşan köpeğe", "Dondurmacıya"], "ans": 0}, {"q": "Balon hangi ağacın dallarına takıldı?", "opts": ["Çam ağacının", "Çınar ağacının", "Söğüt ağacının"], "ans": 1}, {"q": "Balonu kim kurtardı?", "opts": ["Park görevlisi", "Polis memuru", "Abisi"], "ans": 0}]}, {"title": "16. Yağmur Sonrası", "tag": "Kelime Ayırma", "spaced": "öğleden sonra yağan şiddetli yağmur bir anda durdu bulutların arasından sızan güneş ışığıyla gökyüzünde yedi renkli bir gökkuşağı belirdi aslı ve arkadaşları balkona çıkıp renkleri tek tek saydı ıslak yaprakların üzerindeki su damlaları güneşle birlikte pırıl pırıl parladı sokaklar mis gibi toprak koktu", "questions": [{"q": "Gökkuşağı ne zaman belirdi?", "opts": ["Sabah erkenden", "Yağmur durup güneş çıkınca", "Gece yarısı"], "ans": 1}, {"q": "Aslı ve arkadaşları nereden baktılar?", "opts": ["Balkondan", "Bahçeden", "Çatıdan"], "ans": 0}, {"q": "Yağmurdan sonra sokaklar nasıl koktu?", "opts": ["Deniz gibi", "Çiçek gibi", "Mis gibi toprak"], "ans": 2}]}, {"title": "17. İnatçı Kedi Pamuk", "tag": "Kelime Ayırma", "spaced": "bembeyaz tüylü pamuk en çok koltuğun yumuşak minderinde uyumayı severdi ancak kapı çaldığı anda kulaklarını dikip koridora koşardı gelen misafirlerin ayakkabı bağcıklarıyla oynamak en büyük eğlencesiydi bazen de yuvarlanan yün yumağını kanepe altına kadar kovalardı evin neşesi olan pamuk herkesi güldürürdü", "questions": [{"q": "Pamuk en çok nerede uyumayı severdi?", "opts": ["Halının üstünde", "Koltuğun minderinde", "Pencere kenarında"], "ans": 1}, {"q": "Misafir gelince neyle oynardı?", "opts": ["Ayakkabı bağcıklarıyla", "Çantalarla", "Anahtarlarla"], "ans": 0}, {"q": "Yün yumağını nereye kadar kovalardı?", "opts": ["Mutfağa", "Kanepe altına", "Balkona"], "ans": 1}]}, {"title": "18. Bisiklet Yarışı", "tag": "Kelime Ayırma", "spaced": "mahalledeki çocuklar cumartesi günü okul bahçesinde güvenli bisiklet sürüşü etkinliği düzenledi herkes kaskını ve dizliklerini eksiksiz taktı çizilen parkurda kukaların arasından çarpmadan geçmeye çalıştılar kimse hız yapmak için acele etmedi kurallara uyan herkesin alkışlandığı harika bir gün oldu", "questions": [{"q": "Etkinlik hangi gün düzenlendi?", "opts": ["Pazar", "Cumartesi", "Cuma"], "ans": 1}, {"q": "Çocuklar güvenlik için neler taktı?", "opts": ["Şapka ve gözlük", "Kask ve dizlik", "Eldiven ve atkı"], "ans": 1}, {"q": "Parkurda neyin arasından çarpmadan geçtiler?", "opts": ["Ağaçların", "Kukaların", "Masaların"], "ans": 1}]}, {"title": "19. Kayıp Çorap", "tag": "Kelime Ayırma", "spaced": "sabah okula hazırlanırken efe çizgili çorabının tekini bir türlü bulamadı yatağın altına dolabın içine ve sepetlere baktı tam vazgeçmek üzereyken küçük köpeği boncuğun sepetinde mavi çizgili çorabı gördü boncuk çorabı yastık yapıp üzerine kıvrılmıştı efe gülerek temiz bir çift çorap giydi", "questions": [{"q": "Efe sabah neyin tekini bulamadı?", "opts": ["Eldiveninin", "Çizgili çorabının", "Ayakkabısının"], "ans": 1}, {"q": "Efe'nin köpeğinin adı neydi?", "opts": ["Karabaş", "Boncuk", "Paşa"], "ans": 1}, {"q": "Çorap nerede bulundu?", "opts": ["Köpeğin sepetinde", "Banyoda", "Balkonda"], "ans": 0}]}, {"title": "20. Akşam Yürüyüşü", "tag": "Kelime Ayırma", "spaced": "akşam yemeğinden sonra babasıyla sahile inen lale dalgaların sesini dinlemeyi çok severdi yürüyüş yolunun kenarındaki sokak lambaları suya altın rengi ışıklar düşürürdü dönüşte mısır satıcısından sıcak birer bardak mısır aldılar serin deniz esintisi eşliğinde eve kadar sohbet ederek yürüdüler", "questions": [{"q": "Lale akşam yemeğinden sonra kiminle sahile indi?", "opts": ["Annesiyle", "Babasıyla", "Abisiyle"], "ans": 1}, {"q": "Sokak lambaları suya hangi renkte ışık düşürürdü?", "opts": ["Gümüş", "Altın rengi", "Mavi"], "ans": 1}, {"q": "Dönüşte satıcıdan ne aldılar?", "opts": ["Dondurma", "Simit", "Sıcak mısır"], "ans": 2}]}, {"title": "21. Eski Saat", "tag": "Kelime Ayırma", "spaced": "dedemin duvarında asılı duran büyük guguklu saat her saat başı öterdi ahşap kapak açılır minik kuş dışarı çıkıp neşeyle seslenirdi torunlar saatin önünde toplanıp kuşun çıkacağı anı heyecanla beklerdi dedem saatin yayını her pazar günü özenle kurardı", "questions": [{"q": "Duvardaki saat ne tür bir saatti?", "opts": ["Dijital saat", "Guguklu saat", "Kum saati"], "ans": 1}, {"q": "Saat başı kapaktan ne çıkardı?", "opts": ["Minik kuş", "Küçük kedi", "Kelebek"], "ans": 0}, {"q": "Dedem saatin yayını hangi gün kurardı?", "opts": ["Cumartesi", "Pazar", "Pazartesi"], "ans": 1}]}, {"title": "22. Kuş Yuvası", "tag": "Kelime Ayırma", "spaced": "ilkbahar gelince iki küçük kırlangıç pencerenin üst köşesine çamurdan yuva yapmaya başladı gagalarıyla taşıdıkları kuru otları tek tek yerleştirdiler birkaç hafta sonra yuvadan minik cik sesleri duyulmaya başladı ev halkı kuşları ürkütmemek için pencereyi çok yavaş açıp kapattı", "questions": [{"q": "Pencerenin köşesine hangi kuşlar yuva yaptı?", "opts": ["Serçeler", "Kırlangıçlar", "Güvercinler"], "ans": 1}, {"q": "Yuva hangi malzemeden yapıldı?", "opts": ["Çamur ve kuru ot", "Kağıt ve yaprak", "Tahta ve ip"], "ans": 0}, {"q": "Ev halkı kuşları ürkütmemek için ne yaptı?", "opts": ["Pencereyi yavaş açıp kapattı", "Perdeleri kapattı", "Odayı boşalttı"], "ans": 0}]}, {"title": "23. Deniz Kabukları", "tag": "Kelime Ayırma", "spaced": "yaz tatilinde kumsalda yürüyen nil kıyıya vuran renkli deniz kabuklarını topladı her birinin şekli ve deseni birbirinden farklıydı eve dönünce kabukları güzelce yıkayıp şeffaf bir kavanoza yerleştirdi kulağına büyük bir kabuğu yaklaştırdığında sanki denizin uğultusunu duyuyordu", "questions": [{"q": "Nil kumsalda ne topladı?", "opts": ["Çakıl taşları", "Deniz kabukları", "Yosunlar"], "ans": 1}, {"q": "Topladıklarını yıkadıktan sonra nereye koydu?", "opts": ["Şeffaf bir kavanoza", "Karton kutuya", "Çantasına"], "ans": 0}, {"q": "Büyük kabuğu kulağına yaklaştırınca ne duydu?", "opts": ["Rüzgar sesi", "Denizin uğultusunu", "Kuş sesi"], "ans": 1}]}, {"title": "24. Kütüphane Günü", "tag": "Kelime Ayırma", "spaced": "cuma günleri sınıfça okuma saati yapılırdı herkes sevdiği bir kitabı sırasının üzerine çıkarırdı yirmi dakika boyunca sınıfta sadece sayfaların çevrilme sesi duyulurdu okuma bitince öğrenciler kitapta en sevdikleri bölümü kısaca özetlerdi bu saat haftanın en huzurlu zamanıydı", "questions": [{"q": "Okuma saati hangi gün yapılırdı?", "opts": ["Pazartesi", "Çarşamba", "Cuma"], "ans": 2}, {"q": "Sınıfta kaç dakika sessiz okuma yapılırdı?", "opts": ["On dakika", "Yirmi dakika", "Kırk dakika"], "ans": 1}, {"q": "Okuma bitince öğrenciler ne yapardı?", "opts": ["Resim çizerdi", "En sevdikleri bölümü özetlerdi", "Dışarı çıkardı"], "ans": 1}]}, {"title": "25. Karlı Sabah", "tag": "Kelime Ayırma", "spaced": "gece boyunca yağan kar sabah olunca tüm çatıları beyaz bir örtüyle kapladı tarık kalın montunu ve eldivenlerini giyip bahçeye çıktı ilk işi kuşlar için pencere önüne biraz ekmek kırıntısı bırakmak oldu ardından arkadaşlarıyla buluşup kar topu oynadılar", "questions": [{"q": "Sabah bahçeye çıkan çocuğun adı neydi?", "opts": ["Tarık", "Kerem", "Emre"], "ans": 0}, {"q": "Bahçeye çıkınca ilk işi ne oldu?", "opts": ["Kardan adam yapmak", "Kuşlara ekmek kırıntısı bırakmak", "Kızak kaymak"], "ans": 1}, {"q": "Ardından arkadaşlarıyla ne oynadılar?", "opts": ["Saklambaç", "Kar topu", "Körebe"], "ans": 1}]}, {"title": "26. Sabah Sporu", "tag": "Kelime Ayırma", "spaced": "her sabah uyandığımda pencereyi açıp temiz havayı içime çekerim beş dakika kollarımı ve bacaklarımı esnetirim bu kısa hareketler gün boyu kendimi zinde hissetmemi sağlar"}, {"title": "27. Renkli Kalemler", "tag": "Kelime Ayırma", "spaced": "masamın üzerindeki kalemlikte on iki farklı renkte boya kalemi duruyor en çok turuncu ve turkuaz renklerini kullanmayı seviyorum defterimin kenarlarına küçük yıldızlar çiziyorum"}, {"title": "28. Hızlı Tren", "tag": "Kelime Ayırma", "spaced": "ankara istanbul arasında çalışan yüksek hızlı tren dağların ve vadilerin içinden sessizce geçer yolcular geniş koltuklarda rahatça kitap okuyup çay içebilir"}, {"title": "29. Arıların Çalışması", "tag": "Kelime Ayırma", "spaced": "ilkbahar sabahlarında bal arıları çiçekten çiçeğe konarak nektar toplar topladıkları özleri kovana taşıyıp peteklerin içine doldururlar doğadaki bu düzen hepimizi şaşırtır"}, {"title": "30. Kamp Ateşi", "tag": "Kelime Ayırma", "spaced": "akşam serinliğinde orman kampında toplanan izciler yıldızların altında sohbet etti büyükler eski gezi anılarını anlattı herkes ertesi günkü yürüyüş için dinlenmeye çekildi"}, {"title": "31. Pazardan Alışveriş", "tag": "Kelime Ayırma", "spaced": "annemle birlikte bez çantamızı alıp semt pazarına gittik taze ıspanak havuç ve elma seçtik esnafla selamlaşıp filemizi doldurarak eve döndük"}, {"title": "32. Eski Fotoğraflar", "tag": "Kelime Ayırma", "spaced": "anneannem dolaptan kalın bir albüm çıkarıp eski siyah beyaz fotoğrafları gösterdi annemin çocukluk hallerini görünce çok şaşırdım ve bol bol güldüm"}, {"title": "33. Rüzgar Gülü", "tag": "Kelime Ayırma", "spaced": "karton kağıtlardan dört kanatlı renkli bir rüzgar gülü yaptık ortasına toplu iğneyle çubuk taktık balkona çıkarınca rüzgarla hızla dönmeye başladı"}, {"title": "34. Hayvan Barınağı", "tag": "Kelime Ayırma", "spaced": "hafta sonu sınıfça hayvan barınağını ziyaret ettik yanımızda getirdiğimiz kuru mamaları görevlilere teslim ettik sevimli yavruları uzaktan izleyip çok mutlu olduk"}, {"title": "35. Sıcak Çikolata", "tag": "Kelime Ayırma", "spaced": "soğuk kış akşamında dışarıdan eve girince annem bize tarçınlı sıcak süt hazırladı ellerimizi kupaya sarıp ısınırken pencereden yağan karı izledik"}, {"title": "36. Satranç Oyunu", "tag": "Kelime Ayırma", "spaced": "abim bana satranç taşlarının nasıl hareket ettiğini tek tek öğretti atın farklı zıplayışı çok hoşuma gitti her akşam bir oyun oynayarak strateji geliştiriyoruz"}, {"title": "37. Deniz Yıldızı", "tag": "Kelime Ayırma", "spaced": "berrak deniz suyunun dibinde turuncu bir deniz yıldızı gördük ona hiç dokunmadan su altından izledik deniz canlılarının kendi evlerinde özgürce yaşaması gerekir"}, {"title": "38. Doğum Günü Pastası", "tag": "Kelime Ayırma", "spaced": "kardeşimin doğum günü için çilekli ve muzlu bir pasta süsledik üzerine altı tane renkli mum yerleştirdik ışıkları kapatıp hep bir ağızdan şarkı söyledik"}, {"title": "39. Teleskopla Bakış", "tag": "Kelime Ayırma", "spaced": "bilim merkezindeki büyük teleskopla ay yüzeyindeki kraterleri yakından inceledik sanki uzay gemisiyle aya yaklaşmış gibi heyecanlandık"}, {"title": "40. Kağıttan Gemi", "tag": "Kelime Ayırma", "spaced": "eski gazete kağıtlarından katlayarak üç tane küçük gemi yaptık leğenin içine su doldurup gemileri yüzdürdük üfleyerek rüzgar çıkarıp yarış yaptık"}, {"title": "41. Çiftlik Ziyareti", "tag": "Kelime Ayırma", "spaced": "dedemin köyündeki çiftlikte sabah horoz sesiyle uyandık kümesten taze yumurta topladık buzağılara taze yonca verip temiz köy havasını soluduk"}, {"title": "42. Gökdelenler", "tag": "Kelime Ayırma", "spaced": "büyük şehirlerde yan yana yükselen cam binalar bulutlara dokunacakmış gibi görünür üst katlardan bakınca sokaktaki arabalar kibrit kutusu kadar küçük kalır"}, {"title": "43. Tiyatro Sahnesi", "tag": "Kelime Ayırma", "spaced": "cumartesi öğleden sonra çocuk tiyatrosuna gittik kırmızı kadife perdeler açılınca renkli kostümlü oyuncular sahneye çıktı oyun bitince dakikalarca alkışladık"}, {"title": "44. Geri Dönüşüm", "tag": "Kelime Ayırma", "spaced": "evimizde kağıt plastik ve cam atıkları ayrı kutularda biriktiriyoruz böylece doğamızı koruyor ve yeni ürünlerin üretilmesine katkı sağlıyoruz"}, {"title": "45. Dağ Yürüyüşü", "tag": "Kelime Ayırma", "spaced": "orman patikasında yürürken çam kozalakları ve rengarenk mantarlar gördük yanımızdaki dürbünle uzak tepelerdeki dağ keçilerini izledik"}, {"title": "46. Origami Kuş", "tag": "Kelime Ayırma", "spaced": "kare şeklindeki sarı kağıdı köşelerinden katlayarak zarif bir turna kuşu yaptım kanatlarını hafifçe açınca masanın üzerinde uçacakmış gibi durdu"}, {"title": "47. Müze Gezisi", "tag": "Kelime Ayırma", "spaced": "tarih müzesinde binlerce yıl öncesinden kalma toprak testileri ve paraları inceledik rehberimizin anlattığı hikayeler geçmişi gözümüzde canlandırdı"}, {"title": "48. Büyüteçle Keşif", "tag": "Kelime Ayırma", "spaced": "bahçedeki bir yaprağın damarlarını büyüteçle yakından inceledim çıplak gözle görünmeyen ince çizgiler adeta küçük bir yol haritası gibiydi"}, {"title": "49. Yağmur Botları", "tag": "Kelime Ayırma", "spaced": "sarı yağmur botlarımı giyip su birikintilerinin üzerinden zıplamak çok eğlenceli eve dönünce botlarımı kapının önüne koyup temizliyorum"}, {"title": "50. Güzel Bir Rüya", "tag": "Kelime Ayırma", "spaced": "gece rüyamda bulutların üzerinde uçan kanatlı bir bisiklete bindim aşağıda masmavi denizler ve yeşil ormanlar uzanıyordu sabah gülümseyerek uyandım"}];
 
-    const DUAL_STORIES = [
-      {
-        title: '1. Park ve Kedi',
-        tag: 'Çift Hikâye',
-        storyA: 'Ece sabah erkenden uyandı. Kahvaltısını yaptıktan sonra çantasını hazırladı. Parka gidip arkadaşlarıyla buluştu. Birlikte oyun oynadılar. Yorulunca ağacın altında dinlendiler. Ece eve dönerken arkadaşlarına el salladı. Bugün gerçekten çok eğlenmişti.',
-        storyB: 'Deniz bahçede küçük bir kedi gördü. Kedi ağacın yanında sessizce bekliyordu. Deniz ona bir kap su getirdi. Kedinin karnı acıkmıştı. Biraz mama verdi. Kedi sevinçle kuyruğunu salladı. Deniz mutlu oldu.'
-      },
-      {
-        title: '2. Pazar ve Kütüphane',
-        tag: 'Çift Hikâye',
-        storyA: 'Ahmet annesiyle semt pazarına gitti. Taze elma ve portakal seçtiler. Tezgahların arasında renkli sebzelere baktılar. Eve dönünce meyveleri güzelce yıkadılar. Akşam sofrada taze salata yediler.',
-        storyB: 'Elif okul çıkışı kütüphaneye uğradı. Sessiz masalardan birine oturdu. Raftan resimli bir uzay kitabı aldı. Gezegenlerin isimlerini dikkatlice defterine yazdı. Eve giderken kitabı çantasına koydu.'
-      },
-      {
-        title: '3. Yağmur ve Güneş',
-        tag: 'Çift Hikâye',
-        storyA: 'Sabah gökyüzü gri bulutlarla kaplandı. Yağmur damlaları pencere camına vurdu. Arda sarı yağmurluğunu giyip dışarı çıktı. Su birikintilerinin üzerinden dikkatlice atladı. Eve gelince sıcak çorba içti.',
-        storyB: 'Öğleden sonra güneş parlak yüzünü gösterdi. Çiçekler bahçede yeniden başını kaldırdı. Renkli kelebekler papatyaların üzerine kondu. Kuşlar ağaç dallarında neşeyle öttü. Doğa taze bir nefes aldı.'
-      },
-      {
-        title: '4. Fırın ve Marangoz',
-        tag: 'Çift Hikâye',
-        storyA: 'Fırıncı usta hamuru tezgaha koydu. Susamlı simitleri tepsiye özenle dizdi. Sıcak fırının kapağını yavaşça açtı. Çıtır simitler kısa sürede altın rengini aldı. Çocuklar kokuyu alıp dükkana koştu.',
-        storyB: 'Marangoz dede tahtayı zımpara ile düzeltti. Küçük bir kuş yuvası yapmak istiyordu. Parçaları çiviyle sağlam şekilde birleştirdi. Çatısını mavi boyayla güzelce boyadı. Yuvayı bahçedeki çam ağacına astı.'
-      },
-      {
-        title: '5. Tren ve Vapur',
-        tag: 'Çift Hikâye',
-        storyA: 'Kırmızı tren istasyondan yavaşça hareket etti. Yolcular pencereden yeşil tepeleri seyretti. Tünellerden geçerken ışıklar yanıp söndü. Çocuklar camdan dışarı el salladı. Tren akşam üstü şehre vardı.',
-        storyB: 'Beyaz vapur iskeleden usulca ayrıldı. Martılar geminin peşinden kanat çırptı. Yolcular çaylarını içip denizi izledi. Rüzgar saçları hafifçe savurdu. Vapur karşı kıyıya güvenle yanaştı.'
-      },
-      {
-        title: '6. Futbol ve Yüzme',
-        tag: 'Çift Hikâye',
-        storyA: 'Can okul bahçesinde arkadaşlarıyla maç yaptı. Topu ayağıyla hızlıca sürdü. Kaleye doğru güzel bir pas verdi. Takımı son dakikada gol attı. Herkes sevinçle birbirini alkışladı.',
-        storyB: 'Defne yazın yüzme kursuna başladı. Öğretmeni ona nefes almayı öğretti. Kulaç atarak havuzun sonuna ulaştı. Su üzerinde durmayı hemen başardı. Akşam madalyasını gururla gösterdi.'
-      },
-      {
-        title: '7. Piknik ve Kamp',
-        tag: 'Çift Hikâye',
-        storyA: 'Ailemiz pazar günü göl kenarına gitti. Çimlerin üzerine büyük bir örtü serdik. Termostan sıcak çayları doldurduk. Öğleden sonra hep birlikte ip atladık. Çöplerimizi toplayıp eve döndük.',
-        storyB: 'İzciler ormanın düzlüğüne çadırlarını kurdu. Akşam olunca küçük bir ateş yaktılar. Yıldızların altında güzel şarkılar söylediler. Sabah kuş sesleriyle erkenden uyandılar. Doğada harika bir gün geçirdiler.'
-      },
-      {
-        title: '8. Resim ve Müzik',
-        tag: 'Çift Hikâye',
-        storyA: 'Zeynep kağıdın üzerine büyük bir dağ çizdi. Fırçasını mavi ve yeşil boyaya batırdı. Gökyüzüne beyaz bulutlar ekledi. Resmini kurusun diye masaya bıraktı. Öğretmeni tablosunu çok beğendi.',
-        storyB: 'Burak odasında gitarını eline aldı. Notalara bakarak tellere yavaşça dokundu. Güzel bir melodi odayı doldurdu. Kardeşi müziğin ritmiyle dans etti. Birlikte çok keyifli vakit geçirdiler.'
-      },
-      {
-        title: '9. Bahçe ve Mutfak',
-        tag: 'Çift Hikâye',
-        storyA: 'Dedem bahçedeki toprağı kürekle yumuşattı. Küçük çukurlara domates fidelerini dikti. Hortumla tüm bitkilere bolca su verdi. Birkaç hafta sonra kırmızı domatesler büyüdü. Sepetleri taze ürünlerle doldurduk.',
-        storyB: 'Annem mutfakta elmalı kurabiye pişirdi. Tarçın kokusu bütün evi sardı. Tepsiden çıkan kurabiyeleri tabağa dizdik. Üzerlerine pudra şekeri serptik. Komşularımıza da ikram ettik.'
-      },
-      {
-        title: '10. Kış ve İlkbahar',
-        tag: 'Çift Hikâye',
-        storyA: 'Gece yağan kar yolları bembeyaz örttü. Çocuklar kalın atkılarını takıp sokağa çıktı. Havuç burunlu koca bir kardan adam yaptılar. Kartopu oynayıp yanakları kızarana kadar güldüler. Eve girince ellerini ısıttılar.',
-        storyB: 'Mart gelince karlar yavaş yavaş eridi. Ağaçların dallarında pembe tomurcuklar belirdi. Leylekler uzun yolculuktan yuvalarına döndü. Çimenler yeniden yeşermeye başladı. Herkes baharın gelişini kutladı.'
-      }
-    ];
+    const DUAL_STORIES = [{"title": "1. Park ve Kedi", "tag": "Çift Hikâye", "storyA": "Ece sabah erkenden uyandı. Kahvaltısını yaptıktan sonra çantasını hazırladı. Parka gidip arkadaşlarıyla buluştu. Birlikte oyun oynadılar. Yorulunca ağacın altında dinlendiler. Ece eve dönerken arkadaşlarına el salladı. Bugün gerçekten çok eğlenmişti.", "storyB": "Deniz bahçede küçük bir kedi gördü. Kedi ağacın yanında sessizce bekliyordu. Deniz ona bir kap su getirdi. Kedinin karnı acıkmıştı. Biraz mama verdi. Kedi sevinçle kuyruğunu salladı. Deniz mutlu oldu.", "questions": [{"q": "1. Hikâyede Ece yorulunca nerede dinlendi?", "opts": ["Bankta", "Ağacın altında", "Evde"], "ans": 1}, {"q": "2. Hikâyede Deniz kediye ne getirdi?", "opts": ["Bir kap su ve mama", "Süt ve peynir", "Oyuncak top"], "ans": 0}, {"q": "Kedi karnı doyunca ne yaptı?", "opts": ["Uykuya daldı", "Sevinçle kuyruğunu salladı", "Kaçıp gitti"], "ans": 1}]}, {"title": "2. Pazar ve Kütüphane", "tag": "Çift Hikâye", "storyA": "Ahmet annesiyle semt pazarına gitti. Taze elma ve portakal seçtiler. Tezgahların arasında renkli sebzelere baktılar. Eve dönünce meyveleri güzelce yıkadılar. Akşam sofrada taze salata yediler.", "storyB": "Elif okul çıkışı kütüphaneye uğradı. Sessiz masalardan birine oturdu. Raftan resimli bir uzay kitabı aldı. Gezegenlerin isimlerini dikkatlice defterine yazdı. Eve giderken kitabı çantasına koydu.", "questions": [{"q": "1. Hikâyede Ahmet pazardan hangi meyveleri seçti?", "opts": ["Muz ve çilek", "Elma ve portakal", "Armut ve üzüm"], "ans": 1}, {"q": "2. Hikâyede Elif raftan ne kitabı aldı?", "opts": ["Resimli uzay kitabı", "Masal kitabı", "Tarih kitabı"], "ans": 0}, {"q": "Elif defterine ne yazdı?", "opts": ["Şiir", "Gezegenlerin isimlerini", "Alışveriş listesi"], "ans": 1}]}, {"title": "3. Yağmur ve Güneş", "tag": "Çift Hikâye", "storyA": "Sabah gökyüzü gri bulutlarla kaplandı. Yağmur damlaları pencere camına vurdu. Arda sarı yağmurluğunu giyip dışarı çıktı. Su birikintilerinin üzerinden dikkatlice atladı. Eve gelince sıcak çorba içti.", "storyB": "Öğleden sonra güneş parlak yüzünü gösterdi. Çiçekler bahçede yeniden başını kaldırdı. Renkli kelebekler papatyaların üzerine kondu. Kuşlar ağaç dallarında neşeyle öttü. Doğa taze bir nefes aldı.", "questions": [{"q": "1. Hikâyede Arda dışarı çıkarken ne giydi?", "opts": ["Kırmızı mont", "Sarı yağmurluk", "Mavi kazak"], "ans": 1}, {"q": "Arda eve gelince ne içti?", "opts": ["Sıcak çorba", "Meyve suyu", "Süt"], "ans": 0}, {"q": "2. Hikâyede kelebekler neyin üzerine kondu?", "opts": ["Güllerin", "Papatyaların", "Lalelerin"], "ans": 1}]}, {"title": "4. Fırın ve Marangoz", "tag": "Çift Hikâye", "storyA": "Fırıncı usta hamuru tezgaha koydu. Susamlı simitleri tepsiye özenle dizdi. Sıcak fırının kapağını yavaşça açtı. Çıtır simitler kısa sürede altın rengini aldı. Çocuklar kokuyu alıp dükkana koştu.", "storyB": "Marangoz dede tahtayı zımpara ile düzeltti. Küçük bir kuş yuvası yapmak istiyordu. Parçaları çiviyle sağlam şekilde birleştirdi. Çatısını mavi boyayla güzelce boyadı. Yuvayı bahçedeki çam ağacına astı.", "questions": [{"q": "1. Hikâyede fırıncı usta tepsiye ne dizdi?", "opts": ["Poğaça", "Susamlı simit", "Kurabiye"], "ans": 1}, {"q": "2. Hikâyede marangoz dede ne yapıyordu?", "opts": ["Masa", "Küçük bir kuş yuvası", "Sandalye"], "ans": 1}, {"q": "Marangoz dede yuvanın çatısını hangi renge boyadı?", "opts": ["Kırmızı", "Yeşil", "Mavi"], "ans": 2}]}, {"title": "5. Tren ve Vapur", "tag": "Çift Hikâye", "storyA": "Kırmızı tren istasyondan yavaşça hareket etti. Yolcular pencereden yeşil tepeleri seyretti. Tünellerden geçerken ışıklar yanıp söndü. Çocuklar camdan dışarı el salladı. Tren akşam üstü şehre vardı.", "storyB": "Beyaz vapur iskeleden usulca ayrıldı. Martılar geminin peşinden kanat çırptı. Yolcular çaylarını içip denizi izledi. Rüzgar saçları hafifçe savurdu. Vapur karşı kıyıya güvenle yanaştı.", "questions": [{"q": "1. Hikâyede trenin rengi neydi?", "opts": ["Mavi", "Kırmızı", "Sarı"], "ans": 1}, {"q": "2. Hikâyede beyaz vapurun peşinden ne uçtu?", "opts": ["Martılar", "Kırlangıçlar", "Güvercinler"], "ans": 0}, {"q": "Vapur yolcuları denizi izlerken ne içti?", "opts": ["Kahve", "Çay", "Limonata"], "ans": 1}]}, {"title": "6. Futbol ve Yüzme", "tag": "Çift Hikâye", "storyA": "Can okul bahçesinde arkadaşlarıyla maç yaptı. Topu ayağıyla hızlıca sürdü. Kaleye doğru güzel bir pas verdi. Takımı son dakikada gol attı. Herkes sevinçle birbirini alkışladı.", "storyB": "Defne yazın yüzme kursuna başladı. Öğretmeni ona nefes almayı öğretti. Kulaç atarak havuzun sonuna ulaştı. Su üzerinde durmayı hemen başardı. Akşam madalyasını gururla gösterdi.", "questions": [{"q": "1. Hikâyede Can maçı nerede yaptı?", "opts": ["Halı sahada", "Okul bahçesinde", "Parkta"], "ans": 1}, {"q": "2. Hikâyede Defne yazın hangi kursa başladı?", "opts": ["Tenis", "Yüzme", "Basketbol"], "ans": 1}, {"q": "Defne akşam neyini gururla gösterdi?", "opts": ["Kupasını", "Madalyasını", "Sertifikasını"], "ans": 1}]}, {"title": "7. Piknik ve Kamp", "tag": "Çift Hikâye", "storyA": "Ailemiz pazar günü göl kenarına gitti. Çimlerin üzerine büyük bir örtü serdik. Termostan sıcak çayları doldurduk. Öğleden sonra hep birlikte ip atladık. Çöplerimizi toplayıp eve döndük.", "storyB": "İzciler ormanın düzlüğüne çadırlarını kurdu. Akşam olunca küçük bir ateş yaktılar. Yıldızların altında güzel şarkılar söylediler. Sabah kuş sesleriyle erkenden uyandılar. Doğada harika bir gün geçirdiler.", "questions": [{"q": "1. Hikâyede aile piknik için nereye gitti?", "opts": ["Deniz kıyısına", "Göl kenarına", "Dağ tepesine"], "ans": 1}, {"q": "Öğleden sonra piknikte ne oynadılar?", "opts": ["İp atladılar", "Voleybol", "Saklambaç"], "ans": 0}, {"q": "2. Hikâyede izciler sabah ne sesleriyle uyandı?", "opts": ["Rüzgar", "Kuş sesleriyle", "Düdük"], "ans": 1}]}, {"title": "8. Resim ve Müzik", "tag": "Çift Hikâye", "storyA": "Zeynep kağıdın üzerine büyük bir dağ çizdi. Fırçasını mavi ve yeşil boyaya batırdı. Gökyüzüne beyaz bulutlar ekledi. Resmini kurusun diye masaya bıraktı. Öğretmeni tablosunu çok beğendi.", "storyB": "Burak odasında gitarını eline aldı. Notalara bakarak tellere yavaşça dokundu. Güzel bir melodi odayı doldurdu. Kardeşi müziğin ritmiyle dans etti. Birlikte çok keyifli vakit geçirdiler.", "questions": [{"q": "1. Hikâyede Zeynep kağıda ne çizdi?", "opts": ["Deniz", "Büyük bir dağ", "Ev"], "ans": 1}, {"q": "2. Hikâyede Burak hangi müzik aletini çaldı?", "opts": ["Piyano", "Flüt", "Gitar"], "ans": 2}, {"q": "Burak'ın kardeşi müzik çalarken ne yaptı?", "opts": ["Şarkı söyledi", "Dans etti", "Uyudu"], "ans": 1}]}, {"title": "9. Bahçe ve Mutfak", "tag": "Çift Hikâye", "storyA": "Dedem bahçedeki toprağı kürekle yumuşattı. Küçük çukurlara domates fidelerini dikti. Hortumla tüm bitkilere bolca su verdi. Birkaç hafta sonra kırmızı domatesler büyüdü. Sepetleri taze ürünlerle doldurduk.", "storyB": "Annem mutfakta elmalı kurabiye pişirdi. Tarçın kokusu bütün evi sardı. Tepsiden çıkan kurabiyeleri tabağa dizdik. Üzerlerine pudra şekeri serptik. Komşularımıza da ikram ettik.", "questions": [{"q": "1. Hikâyede dedem toprağa ne fidesi dikti?", "opts": ["Biber", "Domates", "Çilek"], "ans": 1}, {"q": "2. Hikâyede annem ne tür kurabiye pişirdi?", "opts": ["Çikolatalı", "Elmalı", "Fındıklı"], "ans": 1}, {"q": "Kurabiyelerin üzerine ne serptiler?", "opts": ["Hindistan cevizi", "Pudra şekeri", "Susam"], "ans": 1}]}, {"title": "10. Kış ve İlkbahar", "tag": "Çift Hikâye", "storyA": "Gece yağan kar yolları bembeyaz örttü. Çocuklar kalın atkılarını takıp sokağa çıktı. Havuç burunlu koca bir kardan adam yaptılar. Kartopu oynayıp yanakları kızarana kadar güldüler. Eve girince ellerini ısıttılar.", "storyB": "Mart gelince karlar yavaş yavaş eridi. Ağaçların dallarında pembe tomurcuklar belirdi. Leylekler uzun yolculuktan yuvalarına döndü. Çimenler yeniden yeşermeye başladı. Herkes baharın gelişini kutladı.", "questions": [{"q": "1. Hikâyede çocuklar kardan adamın burnunu neyden yaptı?", "opts": ["Taş", "Havuç", "Dal"], "ans": 1}, {"q": "2. Hikâyede hangi ayda karlar erimeye başladı?", "opts": ["Şubat", "Mart", "Nisan"], "ans": 1}, {"q": "Uzun yolculuktan yuvalarına kimler döndü?", "opts": ["Leylekler", "Ördekler", "Martılar"], "ans": 0}]}, {"title": "11. Uzay ve Denizaltı", "tag": "Çift Hikâye", "storyA": "Astronot Mert gümüş renkli roketine bindi. Geri sayım bitince roket gökyüzüne fırladı. Pencereden mavi gezegenimiz Dünya'yı izledi. Yıldızların arasında süzülmek çok heyecanlıydı. Uzay istasyonuna güvenle ulaştı.", "storyB": "Kaptan Selin sarı denizaltının dümenini tuttu. Derin mavi suların altına doğru dalış yaptı. Mercanların arasında renkli balıklar yüzüyordu. Büyük bir deniz kaplumbağası yanlarından geçti. Selin harika fotoğraflar çekti.", "questions": [{"q": "1. Hikâyede Astronot Mert pencereden neyi izledi?", "opts": ["Ay'ı", "Dünya'yı", "Güneş'i"], "ans": 1}, {"q": "2. Hikâyede Kaptan Selin'in denizaltısı ne renkti?", "opts": ["Mavi", "Sarı", "Kırmızı"], "ans": 1}, {"q": "Denizaltının yanından hangi büyük canlı geçti?", "opts": ["Köpekbalığı", "Deniz kaplumbağası", "Balina"], "ans": 1}]}, {"title": "12. Kütüphane ve Müze", "tag": "Çift Hikâye", "storyA": "Kerem okul kütüphanesinde nöbetçi öğrenciydi. İade edilen kitapları raflara düzenle yerleştirdi. Arkadaşlarına aradıkları romanları bulmakta yardım etti. Sessizliği korumak için fısıldayarak konuştu. Öğretmeni ona teşekkür etti.", "storyB": "Zeynep hafta sonu oyuncak müzesini gezdi. Vitrinlerde yüz yıllık tahta arabalar duruyordu. Minik porselen bebekler ve kurşun askerler gördü. En çok eski tren maketini beğendi. Çıkışta hatıra bileti sakladı.", "questions": [{"q": "1. Hikâyede Kerem nerede nöbetçi öğrenciydi?", "opts": ["Kantin", "Kütüphane", "Bahçe"], "ans": 1}, {"q": "2. Hikâyede Zeynep hangi müzeyi gezdi?", "opts": ["Bilim müzesi", "Oyuncak müzesi", "Resim müzesi"], "ans": 1}, {"q": "Zeynep en çok neyi beğendi?", "opts": ["Eski tren maketini", "Porselen bebekleri", "Tahta atı"], "ans": 0}]}, {"title": "13. Arı ve Karınca", "tag": "Çift Hikâye", "storyA": "Küçük bal arısı sabah erkenden kovandan uçtu. Tarladaki sarı ayçiçeklerinin üzerine kondu. Topladığı çiçek özlerini ayaklarına doldurdu. Akşam olmadan tüm arkadaşlarıyla kovana döndü. Birlikte altın renkli bal yaptılar.", "storyB": "Çalışkan karınca yol kenarında bir buğday tanesi buldu. Tane kendisinden büyüktü ama yılmadı. İki arkadaşı yardıma koşup birlikte taşıdılar. Yuvalarının kapısına kadar güvenle getirdiler. Kışlık erzaklarını depoya koydular.", "questions": [{"q": "1. Hikâyede bal arısı hangi çiçeklerin üzerine kondu?", "opts": ["Papatyaların", "Ayçiçeklerinin", "Güllerin"], "ans": 1}, {"q": "2. Hikâyede karınca yol kenarında ne buldu?", "opts": ["Buğday tanesi", "Şeker parçası", "Ekmek kırıntısı"], "ans": 0}, {"q": "Karıncaya kimler yardım etti?", "opts": ["İki arkadaşı", "Büyük bir böcek", "Çekirge"], "ans": 0}]}, {"title": "14. Bisiklet ve Kaykay", "tag": "Çift Hikâye", "storyA": "Emir mavi bisikletini garajdan çıkardı. Kaskını takıp parkın bisiklet yoluna girdi. Ağaçların gölgesinde keyifle pedal çevirdi. Yokuş çıkarken vites küçültmeyi unutmadı. Susayınca çeşmede mola verdi.", "storyB": "Sude yeni kaykayını ilk kez deniyordu. Dizliklerini ve bilekliklerini sıkıca bağladı. Düz zeminde dengesini kurmayı çabuk öğrendi. Yavaşça ilerleyip dönüş yapmayı başardı. Kardeşi ona alkış tuttu.", "questions": [{"q": "1. Hikâyede Emir yokuş çıkarken ne yaptı?", "opts": ["Bisikletten indi", "Vites küçülttü", "Hızlandı"], "ans": 1}, {"q": "2. Hikâyede Sude ilk kez neyi deniyordu?", "opts": ["Pateni", "Kaykayı", "Scooteri"], "ans": 1}, {"q": "Sude'ye kim alkış tuttu?", "opts": ["Annesi", "Kardeşi", "Arkadaşı"], "ans": 1}]}, {"title": "15. Pastane ve Manav", "tag": "Çift Hikâye", "storyA": "Pastacı teyze vitrine çilekli tartlar yerleştirdi. Sıcak keklerin üzerine beyaz krema sürdü. Dükkandan içeri mis gibi vanilya kokusu yayıldı. Öğrenciler okul çıkışında poğaça almak için uğradı. Herkes güleryüzle karşılandı.", "storyB": "Manav Hasan amca kasaları sabah özenle dizdi. Kırmızı domatesler ve yeşil biberler parlıyordu. Müşteriler taze şeftalileri kese kağıdına doldurdu. Hasan amca çocuklara birer küçük erik ikram etti. Pazar yeri çok canlıydı.", "questions": [{"q": "1. Hikâyede pastanede ne kokusu yayılıyordu?", "opts": ["Çikolata", "Vanilya", "Kahve"], "ans": 1}, {"q": "2. Hikâyede Manav Hasan amca çocuklara ne ikram etti?", "opts": ["Elma", "Küçük erik", "Kiraz"], "ans": 1}, {"q": "Müşteriler şeftalileri nereye doldurdu?", "opts": ["Kese kağıdına", "Kutuya", "Sepete"], "ans": 0}]}, {"title": "16. Uçurtma ve Kağıt Uçak", "tag": "Çift Hikâye", "storyA": "Can rüzgarlı tepede rengarenk uçurtmasını uçurdu. Kuyruğundaki kurdeleler havada dalgalandı. İpi uzattıkça uçurtma küçücük bir nokta gibi kaldı. Kuşlar uçurtmanın etrafında süzüldü. Akşama kadar gökyüzünü izlediler.", "storyB": "Mina renkli kağıttan keskin burunlu bir uçak katladı. Kanatlarına küçük yıldız çizimleri ekledi. Bahçede elinden bırakınca uçak uzağa süzüldü. Rüzgarla birlikte çimlerin üzerine yumuşakça indi. Arkadaşlarıyla mesafe yarışı yaptılar.", "questions": [{"q": "1. Hikâyede Can uçurtmasını nerede uçurdu?", "opts": ["Sahilde", "Rüzgarlı tepede", "Okul bahçesinde"], "ans": 1}, {"q": "2. Hikâyede Mina kağıt uçağın kanatlarına ne çizdi?", "opts": ["Kalp", "Küçük yıldız", "Çiçek"], "ans": 1}, {"q": "Mina arkadaşlarıyla ne yarışı yaptı?", "opts": ["Koşu", "Mesafe yarışı", "Boyama"], "ans": 1}]}, {"title": "17. Çiftlik ve Orman", "tag": "Çift Hikâye", "storyA": "Çiftlikte sabah horozların ötüşüyle başladı. İnekler yeşil çayırda otlamaya çıktı. Tavuklar kümesin önünde yemlerini yedi. Çiftçi traktörle tarlaya gübre taşıdı. Öğlene doğru her iş tamamlandı.", "storyB": "Ormanda yüksek çam ağaçları gökyüzüne uzanıyordu. Bir geyik dere kenarından temiz su içti. Sincaplar dallar arasında ceviz taşıdı. Yaprakların hışırtısı huzurlu bir müzik gibiydi. Orman tüm canlılara yuva oluyordu.", "questions": [{"q": "1. Hikâyede çiftçi traktörle tarlaya ne taşıdı?", "opts": ["Saman", "Gübre", "Su"], "ans": 1}, {"q": "2. Hikâyede geyik nereden su içti?", "opts": ["Gölden", "Dere kenarından", "Havuzdan"], "ans": 1}, {"q": "Sincaplar dallar arasında ne taşıdı?", "opts": ["Fındık", "Ceviz", "Kozalak"], "ans": 1}]}, {"title": "18. Gitar ve Piyano", "tag": "Çift Hikâye", "storyA": "Ozan her akşam gitarıyla yeni bir akor çalışırdı. Parmakları tellerin üzerinde hızla hareket etmeye başladı. Okul korosu için neşeli bir marş çaldı. Arkadaşları ona alkışla ritim tuttu. Konser günü büyük başarı kazandılar.", "storyB": "Selin siyah beyaz piyano tuşlarına nazikçe bastı. Nota defterindeki melodiyi hatasız seslendirdi. Öğretmeni onun ritim duygusunu çok beğendi. Yıl sonu gösterisinde solo parça çalacaktı. Ailesi onu gururla dinledi.", "questions": [{"q": "1. Hikâyede Ozan okul korosu için ne çaldı?", "opts": ["Ninni", "Neşeli bir marş", "Halk türküsü"], "ans": 1}, {"q": "2. Hikâyede Selin piyanonun neresine nazikçe bastı?", "opts": ["Pedalına", "Siyah beyaz tuşlarına", "Kapağına"], "ans": 1}, {"q": "Selin yıl sonu gösterisinde ne çalacaktı?", "opts": ["Düet", "Solo parça", "Koro"], "ans": 1}]}, {"title": "19. Yağmurluk ve Şapka", "tag": "Çift Hikâye", "storyA": "Bulutlar kararınca Ece çantasından mor yağmurluğunu çıkardı. Su geçirmez botlarını giyip okula yürüdü. Yağmur şemsiyesinin üzerinde tıpır tıpır ses çıkardı. Sınıfa ıslanmadan kuru şekilde ulaştı. Arkadaşlarına gülümsedi.", "storyB": "Güneşli yaz gününde Arda hasır şapkasını taktı. Gözlerini korumak için güneş gözlüğünü unutmadı. Sahilde gölge şemsiyenin altında kitabını okudu. Arada serinlemek için ayağını suya soktu. Tatilin tadını doyasıya çıkardı.", "questions": [{"q": "1. Hikâyede Ece'nin yağmurluğu ne renkti?", "opts": ["Sarı", "Mor", "Yeşil"], "ans": 1}, {"q": "2. Hikâyede Arda güneşli günde nasıl bir şapka taktı?", "opts": ["Kasket", "Hasır şapka", "Bere"], "ans": 1}, {"q": "Arda gölge şemsiyenin altında ne yaptı?", "opts": ["Uyudu", "Kitabını okudu", "Resim yaptı"], "ans": 1}]}, {"title": "20. Doğum Günü ve Mezuniyet", "tag": "Çift Hikâye", "storyA": "Yusuf'un sekizinci yaş günü için salon süslendi. Tavana renkli balonlar ve kağıt fenerler asıldı. Arkadaşları hediyelerini masaya bıraktı. Mumları üfleyince herkes alkışladı. Birlikte pasta yiyip oyun oynadılar.", "storyB": "Dördüncü sınıf öğrencileri mezuniyet töreni için toplandı. Sahneye çıkıp yıl boyunca öğrendiklerini sergilediler. Öğretmenleri her öğrenciye başarı belgesi verdi. Aileler hatıra fotoğrafları çekti. Yeni okula geçmenin heyecanını yaşadılar.", "questions": [{"q": "1. Hikâyede Yusuf kaçıncı yaş gününü kutladı?", "opts": ["Yedinci", "Sekizinci", "Dokuzuncu"], "ans": 1}, {"q": "2. Hikâyede kaçıncı sınıf öğrencileri mezuniyet töreni yaptı?", "opts": ["Üçüncü sınıf", "Dördüncü sınıf", "Beşinci sınıf"], "ans": 1}, {"q": "Öğretmenleri öğrencilere ne verdi?", "opts": ["Kitap", "Başarı belgesi", "Madalya"], "ans": 1}]}, {"title": "21. Balıkçı ve Dağcı", "tag": "Çift Hikâye", "storyA": "Balıkçı Ali sabah gün doğmadan teknesiyle açıldı. Ağlarını mavi sulara dikkatlice bıraktı. Öğlene doğru ağları çekince gümüş balıkları gördü. Küçük balıkları büyüsünler diye denize geri saldı. Limana bereketle döndü.", "storyB": "Dağcı Murat sırt çantasını ve batonlarını hazırladı. Taşlı patikadan yukarı doğru adım adım tırmandı. Zirveye yaklaştıkça hava serinledi. Tepeye ulaşınca tüm vadi ayaklarının altındaydı. Temiz havayı derin derin içine çekti.", "questions": [{"q": "1. Hikâyede Balıkçı Ali küçük balıkları ne yaptı?", "opts": ["Kovaya koydu", "Denize geri saldı", "Kedilere verdi"], "ans": 1}, {"q": "2. Hikâyede Dağcı Murat yanına neleri aldı?", "opts": ["Sırt çantası ve batonları", "Çadır ve olta", "Bisiklet ve kask"], "ans": 0}, {"q": "Zirveye ulaşınca ayaklarının altında ne vardı?", "opts": ["Büyük deniz", "Tüm vadi", "Orman kulübesi"], "ans": 1}]}, {"title": "22. Saatçi ve Terzi", "tag": "Çift Hikâye", "storyA": "Saatçi amca gözüne büyütecini takıp masaya oturdu. Bozulan eski cep saatinin çarklarını inceledi. İnce cımbızla yerinden çıkan vidayı sıktı. Saatin tik tak sesi yeniden duyulmaya başladı. Müşteri çok mutlu oldu.", "storyB": "Terzi teyze mavi kumaşı mezura ile ölçtü. Keskin makasıyla kalıba göre özenle kesti. Dikiş makinesinin pedalına basarak kenarları birleştirdi. Önüne parlak düğmeler dikti. Güzel bir okul önlüğü ortaya çıktı.", "questions": [{"q": "1. Hikâyede saatçi amca gözüne ne taktı?", "opts": ["Güneş gözlüğü", "Büyüteç", "Maske"], "ans": 1}, {"q": "2. Hikâyede terzi teyze kumaşı ne ile ölçtü?", "opts": ["Cetvel", "Mezura", "Karış"], "ans": 1}, {"q": "Terzi teyzenin diktiği kıyafet neydi?", "opts": ["Pelerin", "Okul önlüğü", "Ceket"], "ans": 1}]}, {"title": "23. Kedi ve Köpek", "tag": "Çift Hikâye", "storyA": "Tekir kedi güneşli pencere pervazında uyukluyordu. Dışarıdan geçen bir serçeyi görünce doğruldu. Camın ardından merakla kuşu izledi. Kuş uçup gidince tekrar yumağına sarıldı. Öğlen uykusuna kaldığı yerden devam etti.", "storyB": "Golden cinsi köpek parkta sahibinin attığı topu yakaladı. Topu ağzıyla getirip sahibinin önüne bıraktı. Kuyruğunu hızlıca sallayarak yeniden atmasını bekledi. Çimenlerin üzerinde koşmaktan hiç yorulmadı. Akşam suyunu içip dinlendi.", "questions": [{"q": "1. Hikâyede tekir kedi dışarıda hangi kuşu gördü?", "opts": ["Güvercin", "Serçe", "Karga"], "ans": 1}, {"q": "2. Hikâyede köpek parkta neyi yakaladı?", "opts": ["Frizbiyi", "Sahibinin attığı topu", "Dalı"], "ans": 1}, {"q": "Köpek yeniden atmasını beklerken ne yaptı?", "opts": ["Havladı", "Kuyruğunu salladı", "Oturdu"], "ans": 1}]}, {"title": "24. Çöl ve Kutup", "tag": "Çift Hikâye", "storyA": "Sıcak çölde develer kervan halinde ilerliyordu. Altın sarısı kum tepeleri rüzgarla şekil değiştiriyordu. Gezginler vahanın gölgesindeki hurma ağaçlarının altında dinlendi. Serin sudan içip mataralarını doldurdular. Gün batımında yıldızları seyrettiler.", "storyB": "Buzlarla kaplı kutupta beyaz ayılar yürüyordu. Penguenler buz kütlesinin üzerinden soğuk suya atladı. Güneş gökyüzünde alçaktan parlıyordu. Araştırmacılar sıcak çadırlarında gözlem notları aldı. Buzulların sesi uzaklardan duyuluyordu.", "questions": [{"q": "1. Hikâyede gezginler hangi ağaçların altında dinlendi?", "opts": ["Zeytin", "Hurma", "Çam"], "ans": 1}, {"q": "2. Hikâyede penguenler nereden suya atladı?", "opts": ["İskeleden", "Buz kütlesinin üzerinden", "Kayalıktan"], "ans": 1}, {"q": "Araştırmacılar çadırlarında ne yaptı?", "opts": ["Gözlem notları aldı", "Yemek pişirdi", "Film izledi"], "ans": 0}]}, {"title": "25. Sabah ve Akşam", "tag": "Çift Hikâye", "storyA": "Güneş doğarken şehir yavaşça uyanmaya başladı. Fırınlardan taze ekmek kokuları yükseldi. İnsanlar işlerine ve okullarına gitmek için yola çıktı. Kuşlar caddelerdeki ağaçlarda cıvıldadı. Yeni bir gün enerjiyle başladı.", "storyB": "Akşam olunca gökyüzü turuncu ve mora boyandı. Evlerin pencerelerinde sıcak ışıklar yandı. Aileler akşam yemeği için sofranın etrafında toplandı. Sokaklar günün yorgunluğunu atıp sessizleşti. Gece huzurla şehrin üzerine indi.", "questions": [{"q": "1. Hikâyede sabah fırınlardan ne kokusu yükseldi?", "opts": ["Börek", "Taze ekmek", "Simit"], "ans": 1}, {"q": "2. Hikâyede akşam gökyüzü hangi renklere boyandı?", "opts": ["Mavi ve beyaz", "Turuncu ve mor", "Sarı ve yeşil"], "ans": 1}, {"q": "Aileler nerede toplandı?", "opts": ["Parkta", "Sofranın etrafında", "Balkonda"], "ans": 1}]}, {"title": "26. Şemsiye ve Güneş Gözlüğü", "tag": "Çift Hikâye", "storyA": "Dışarıda sağanak yağmur yağıyordu. Hakan renkli şemsiyesini açıp hızlı adımlarla durağa yürüdü. Otobüs gelince şemsiyesini kapatıp içeri bindi.", "storyB": "Öğle vakti güneş tepeye çıktı. Lale parlak ışıktan korunmak için gözlüğünü taktı. Parktaki gölgelikte oturup soğuk suyunu yudumladı."}, {"title": "27. Keman ve Davul", "tag": "Çift Hikâye", "storyA": "Elif kemanın yayını tellerin üzerinde ustaca gezdirdi. Salondan yumuşak ve duygusal bir melodi yükseldi. Herkes nefesini tutarak dinledi.", "storyB": "Bando takımı okul bahçesinde yürüyüşe geçti. Davulcu ritmik vuruşlarla tüm çocukları coşturdu. Bayram töreni büyük bir neşeyle kutlandı."}, {"title": "28. Dondurma ve Sıcak Çay", "tag": "Çift Hikâye", "storyA": "Temmuz sıcağında Ece iki top vişneli dondurma aldı. Külah erimeden hızlıca yemeye başladı. Serinleyince oyun parkına geri döndü.", "storyB": "Yağmurlu akşamda dedem demlikten taze çay doldurdu. İnce belli bardak buğulanırken balkonda yağmuru seyretti. Yanında gevrek bisküvi yedi."}, {"title": "29. Mektup ve Telefon", "tag": "Çift Hikâye", "storyA": "Ninem uzaklardaki torununa kağıda uzun bir mektup yazdı. Zarfın üzerine renkli bir pul yapıştırdı. Postaneye gidip kutuya bıraktı.", "storyB": "Babam akşam işten çıkınca görüntülü arama yaptı. Ekranda birbirimize el sallayıp günümüzü anlattık. Sesini duymak bizi çok sevindirdi."}, {"title": "30. Orman ve Şehir", "tag": "Çift Hikâye", "storyA": "Yüksek ağaçların arasında kuş sesleri yankılanıyordu. Dere suyu taşların üzerinden şırıldayarak akıyordu. Doğa sessiz ve çok temizdi.", "storyB": "Caddede tramvaylar zillerini çalarak ilerliyordu. Mağazaların ışıklı vitrinleri akşamı aydınlatıyordu. Şehir her saat hareketli ve canlıydı."}, {"title": "31. Kalem ve Silgi", "tag": "Çift Hikâye", "storyA": "Ucu yeni açılmış kurşun kalem defterin sayfalarında hızla kaydı. Güzel cümleler satırların arasına özenle yazıldı. Sayfa tertemiz göründü.", "storyB": "Küçük beyaz silgi yanlış yazılan harfi nazikçe sildi. Kağıdı yırtmadan düzeltme yapmaya yardım etti. Çalışma yeniden kusursuz hale geldi."}, {"title": "32. Gemi ve Uçak", "tag": "Çift Hikâye", "storyA": "Dev yük gemisi limandan ayrılarak açık denizlere açıldı. Kaptan pusulaya bakarak rotayı belirledi. Dalgaları yararak limana doğru yol aldı.", "storyB": "Yolcu uçağı pistte hızlanıp bulutların üzerine yükseldi. Aşağıda şehirler minik bir harita gibi kaldı. Bir saat sonra başka şehre indi."}, {"title": "33. Kaplumbağa ve Tavşan", "tag": "Çift Hikâye", "storyA": "Yeşil kaplumbağa ağır ama kararlı adımlarla yolda ilerledi. Yorulsa da hiç durmadan hedefe doğru yürüdü. Sonunda yarışı sabrıyla kazandı.", "storyB": "Beyaz tavşan zıplayarak çabucak öne geçti. Güzel havuçları görünce mola verip dinlendi. Uyuyakalınca yarışı geriden izlemek zorunda kaldı."}, {"title": "34. Bahar ve Sonbahar", "tag": "Çift Hikâye", "storyA": "Meyve ağaçları bembeyaz çiçeklerle donandı. Arılar vızıldayarak bahçeyi şenlendirdi. Kuşlar yeni yuvalarını kurmak için dal taşıdı.", "storyB": "Ağaç yaprakları sararıp turuncuya döndü. Rüzgar esince yapraklar halı gibi toprağı örttü. Okullar açılıp yeni eğitim yılı başladı."}, {"title": "35. Çadır ve Ev", "tag": "Çift Hikâye", "storyA": "İki kardeş bahçeye mavi bir oyun çadırı kurdu. İçine yastıklar ve fenerler yerleştirdiler. Akşama kadar çadırda hikaye okudular.", "storyB": "Ailemiz sıcak oturma odasında bir araya geldi. Halının üzerinde kutu oyunları oynadık. Birlikte kahkahalar atıp çay içtik."}, {"title": "36. Gözlük ve Dürbün", "tag": "Çift Hikâye", "storyA": "Dedem gazete okurken okuma gözlüğünü burnunun ucuna taktı. Küçük harfleri net şekilde görüp haberleri okudu.", "storyB": "Kuzey tepeden bakarken dürbününü gökyüzüne çevirdi. Uzaktaki kartalın kanat çırpışını yakından izledi."}, {"title": "37. Fırça ve Tarak", "tag": "Çift Hikâye", "storyA": "Ressam geniş fırçasıyla tuvale mavi gökyüzü boyadı. Renkleri karıştırıp canlı tonlar elde etti.", "storyB": "Ela sabah banyoda uzun saçlarını tarakla özenle taradı. Saçlarına renkli bir toka takıp okula hazırlandı."}, {"title": "38. Anahtar ve Kilit", "tag": "Çift Hikâye", "storyA": "Sarı pirinç anahtar kapının deliğine tam oturdu. İki tur çevrilince kapı sessizce açıldı.", "storyB": "Bisikletin çelik kilidi direğe sağlamca bağlandı. Şifresi karıştırılıp bisiklet güvende bırakıldı."}, {"title": "39. Çorba ve Pilav", "tag": "Çift Hikâye", "storyA": "Mercimek çorbası tencerede ağır ağır kaynadı. Üzerine nane eklenip sıcak kaselere dolduruldu.", "storyB": "Tereyağlı pirinç pilavı tane tane pişti. Yanında taze yoğurtla birlikte sofraya getirildi."}, {"title": "40. Balon ve Top", "tag": "Çift Hikâye", "storyA": "Hafif uçan balon tavana doğru süzülüp kaldı. İpinden çekilince yavaşça çocuğun eline indi.", "storyB": "Deri futbol topu çim sahada hızla yuvarlandı. Kalecinin uzandığı köşeden ağlarla buluştu."}, {"title": "41. Saat ve Takvim", "tag": "Çift Hikâye", "storyA": "Duvar saatinin yelkovanı on ikiyi gösterince zil çaldı. Öğrenciler teneffüs için bahçeye çıktı.", "storyB": "Masanın üzerindeki takvimden bir yaprak daha koparıldı. Tatil gününe sadece üç gün kaldığı görüldü."}, {"title": "42. Elma ve Armut", "tag": "Çift Hikâye", "storyA": "Amasya elması kıpkırmızı kabuğuyla çok tatlıydı. Yıkandıktan sonra dilimlenip tabağa kondu.", "storyB": "Sarı sulu armut dalından taze koparıldı. Yumuşacık tadıyla çocukların favori meyvesi oldu."}, {"title": "43. Yıldız ve Ay", "tag": "Çift Hikâye", "storyA": "Açık gecede binlerce yıldız gökyüzünü süsledi. Parlaklıklarıyla karanlık geceye ışık verdiler.", "storyB": "Dolunay gümüş bir tepsi gibi tepede parladı. Denizin üzerine uzun bir yakamoz bıraktı."}, {"title": "44. Süt ve Bal", "tag": "Çift Hikâye", "storyA": "Ilık süt bardağa dökülüp kahvaltı masasına kondu. Kemikleri güçlendiren en sağlıklı içecekti.", "storyB": "Çiçek balı tahta kaşıkla ekmeğin üzerine sürüldü. Doğal lezzetiyle sabah kahvaltısını tatlandırdı."}, {"title": "45. Köprü ve Tünel", "tag": "Çift Hikâye", "storyA": "Asma köprü boğazın iki yakasını birbirine bağladı. Üzerinden geçen arabalar manzarayı izledi.", "storyB": "Dağın altından açılan uzun tünel yolu kısalttı. İçerideki sarı ışıklar sürücülere yol gösterdi."}, {"title": "46. Karınca ve Kelebek", "tag": "Çift Hikâye", "storyA": "Karınca yaz boyunca hiç durmadan yiyecek taşıdı. Kış geldiğinde sıcak yuvasında rahat etti.", "storyB": "Renkli kelebek çiçek bahçesinde dans ederek uçtu. Kanatlarındaki desenler güneşle parladı."}, {"title": "47. Defter ve Kitap", "tag": "Çift Hikâye", "storyA": "Çizgili defterin sayfaları yeni bilgilerle doldu. Düzenli yazılan notlar tekrar ederken çok işe yaradı.", "storyB": "Macera kitabının her sayfası yeni bir sürpriz sundu. Okuyan çocuk kahramanla birlikte gezdi."}, {"title": "48. Rüzgar ve Dalga", "tag": "Çift Hikâye", "storyA": "Kuzeyden esen serin rüzgar yel değirmenlerini döndürdü. Ağaç yapraklarını hafifçe salladı.", "storyB": "Mavi dalgalar kumsala vurup köpükler çıkardı. Kıyıdaki küçük taşları yuvarlayıp parlattı."}, {"title": "49. Havuç ve Marul", "tag": "Çift Hikâye", "storyA": "Turuncu havuçlar rendelenip salatanın üzerine eklendi. Göz sağlığı için çok faydalı bir sebzeydi.", "storyB": "Kıvırcık marul yaprakları soğuk suda yıkandı. Çıtır çıtır sesiyle sofraya tazelik getirdi."}, {"title": "50. Başarı ve Mutluluk", "tag": "Çift Hikâye", "storyA": "Düzenli çalışan öğrenci her gün bir adım ilerledi. Okuma hızının arttığını görünce kendine güveni geldi.", "storyB": "Paylaşmayı bilen çocuk arkadaşlarının kalbini kazandı. Birlikte geçirilen zaman herkesi mutlu etti."}];
 
     const THEMES = {
       white: { bg: '#FFFFFF', fg: '#1E293B', rulerBg: 'rgba(250, 204, 21, 0.24)', rulerBorder: 'rgba(202, 138, 4, 0.45)', syl0: '#1d4ed8', syl1: '#b45309' },
@@ -986,7 +892,9 @@
       mode: 'normal', // 'normal' | 'unspaced' | 'dual'
       unspacedShowSpaces: false,
       dualFilter: 'all', // 'all' | 'A' | 'B'
-      dualData: null
+      dualData: null,
+      activeQuestions: null,
+      quizAnswers: {},
     };
 
     let state = loadState();
@@ -1485,6 +1393,8 @@
             state.mode = 'unspaced';
             state.unspacedShowSpaces = false;
             state.dualData = null;
+            state.activeQuestions = chosen.questions || null;
+            state.quizAnswers = {};
             state.text = chosen.spaced;
             textInput.value = state.text;
             state.isLibraryOpen = false;
@@ -1497,6 +1407,8 @@
             state.mode = 'dual';
             state.dualFilter = 'all';
             state.dualData = { storyA: chosen.storyA, storyB: chosen.storyB };
+            state.activeQuestions = chosen.questions || null;
+            state.quizAnswers = {};
             state.text = chosen.storyA + '\n\n' + chosen.storyB;
             textInput.value = state.text;
             state.isLibraryOpen = false;
@@ -1508,6 +1420,8 @@
             if (!chosen) return;
             state.mode = 'normal';
             state.dualData = null;
+            state.activeQuestions = chosen.questions || null;
+            state.quizAnswers = {};
             state.text = chosen.text;
             textInput.value = state.text;
             state.isLibraryOpen = false;
@@ -1519,9 +1433,72 @@
       });
     }
 
+
+    function renderQuizBox(container, questions, answersMap, onSelect) {
+      if (!container) return;
+      if (!questions || !questions.length) {
+        container.classList.add('hidden');
+        container.innerHTML = '';
+        return;
+      }
+      container.classList.remove('hidden');
+      const total = questions.length;
+      let correctCnt = 0;
+      let answeredCnt = 0;
+      questions.forEach((q, qi) => {
+        if (answersMap[qi] !== undefined) {
+          answeredCnt++;
+          if (answersMap[qi] === q.ans) correctCnt++;
+        }
+      });
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2.5 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">📖</span>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Okuduğunu Anlama Soruları</h3>
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${answeredCnt === total && correctCnt === total ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-50 text-blue-700'}">
+            Doğru: ${correctCnt} / ${total}
+          </span>
+        </div>
+        <div class="space-y-4">
+          ${questions.map((q, qi) => {
+            const picked = answersMap[qi];
+            return `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <div class="text-sm font-bold text-slate-800 mb-2.5">${qi + 1}. ${escapeHtml(q.q)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                ${q.opts.map((opt, oi) => {
+                  const isSel = picked === oi;
+                  const isOk = oi === q.ans;
+                  let cls = 'bg-white border-slate-200 text-slate-700 hover:border-blue-400 hover:bg-blue-50/40';
+                  if (picked !== undefined) {
+                    if (isOk) cls = 'bg-emerald-50 border-emerald-500 text-emerald-800 font-bold';
+                    else if (isSel) cls = 'bg-red-50 border-red-500 text-red-800';
+                  }
+                  return `<button type="button" data-qidx="${qi}" data-oidx="${oi}" class="text-left px-3 py-2 text-xs sm:text-sm rounded-lg border-2 transition ${cls}">${escapeHtml(opt)}</button>`;
+                }).join('')}
+              </div>
+            </div>`;
+          }).join('')}
+        </div>`;
+      container.querySelectorAll('[data-qidx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qi = Number(btn.dataset.qidx);
+          const oi = Number(btn.dataset.oidx);
+          onSelect(qi, oi);
+        });
+      });
+    }
+
     function renderAll() {
       applyStyles();
       renderText();
+      const rqc = document.getElementById('readingQuizCard');
+      renderQuizBox(rqc, state.activeQuestions, state.quizAnswers || {}, (qi, oi) => {
+        if (!state.quizAnswers) state.quizAnswers = {};
+        state.quizAnswers[qi] = oi;
+        renderAll();
+      });
       saveState();
     }
 
@@ -4820,11 +4797,17 @@
       fontSize: 72,
       active: false,
       showingWord: false,
+      writeMode: false,
       correctCount: 0,
       replayCount: 0,
       timers: []
     };
 
+    const tachWriteModeCheck = document.getElementById('tachWriteModeCheck');
+    const tachWriteBox = document.getElementById('tachWriteBox');
+    const tachWriteInput = document.getElementById('tachWriteInput');
+    const tachWriteCheckBtn = document.getElementById('tachWriteCheckBtn');
+    const tachWriteFeedback = document.getElementById('tachWriteFeedback');
     const tachSetBtns = document.getElementById('tachSetBtns');
     const tachCustomBox = document.getElementById('tachCustomBox');
     const tachCustomInput = document.getElementById('tachCustomInput');
@@ -4889,6 +4872,8 @@
     }
 
     function resetTachStageIdle() {
+      if (tachWriteBox) tachWriteBox.classList.add('hidden');
+      if (tachWriteFeedback) tachWriteFeedback.classList.add('hidden');
       clearTachTimers();
       tachState.active = false;
       tachState.showingWord = false;
@@ -4945,7 +4930,12 @@
           tachWordEl.className = 'font-medium text-slate-300';
           tachWordEl.textContent = tachState.mode === 'manual' ? 'Kelimeyi okuyun — Sonraki için dokunun veya Space tuşuna basın' : '...';
 
-          if (tachState.mode === 'auto') {
+          if (tachState.writeMode) {
+            tachWriteBox.classList.remove('hidden');
+            tachWriteFeedback.classList.add('hidden');
+            tachWriteInput.value = '';
+            tachWriteInput.focus();
+          } else if (tachState.mode === 'auto') {
             const t3 = setTimeout(() => {
               tachState.correctCount++;
               tachState.idx++;
@@ -5017,6 +5007,44 @@
       renderTachUI();
     });
 
+        function checkTachWrittenWord() {
+      if (!tachState.active || tachState.showingWord) return;
+      const expected = (tachState.words[tachState.idx] || '').trim();
+      const got = (tachWriteInput.value || '').trim();
+      if (!got) return;
+      const ok = got.toLocaleLowerCase('tr-TR') === expected.toLocaleLowerCase('tr-TR');
+      tachWriteFeedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-amber-50', 'text-amber-800', 'border-amber-200');
+      if (ok) {
+        tachWriteFeedback.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+        tachWriteFeedback.textContent = `Harika! "${expected}" doğru yazıldı.`;
+        renderTachUI();
+        const tNext = setTimeout(() => {
+          tachWriteBox.classList.add('hidden');
+          tachState.correctCount++;
+          tachState.idx++;
+          flashCurrentWord();
+        }, 700);
+        tachState.timers.push(tNext);
+      } else {
+        tachWriteFeedback.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
+        tachWriteFeedback.textContent = `Yazdığın: "${got}" · Doğrusu: "${expected}"`;
+        tachState.replayCount++;
+        renderTachUI();
+      }
+    }
+
+    tachWriteModeCheck.addEventListener('change', e => {
+      tachState.writeMode = e.target.checked;
+      if (!tachState.writeMode) tachWriteBox.classList.add('hidden');
+    });
+    tachWriteCheckBtn.addEventListener('click', checkTachWrittenWord);
+    tachWriteInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        checkTachWrittenWord();
+      }
+    });
+
     tachFlashRange.addEventListener('input', e => {
       tachState.flashMs = Number(e.target.value);
       renderTachUI();
@@ -5078,6 +5106,8 @@
       dualStories: null,
       dualTrack: 'A',
       dualPos: 0,
+      activeQuestions: null,
+      quizAnswers: {},
       running: false,
       timerId: null
     };
@@ -5251,6 +5281,12 @@
       if (activeSpan && shadowState.running) {
         activeSpan.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       }
+          const sqc = document.getElementById('shadowQuizCard');
+      renderQuizBox(sqc, shadowState.activeQuestions, shadowState.quizAnswers || {}, (qi, oi) => {
+        if (!shadowState.quizAnswers) shadowState.quizAnswers = {};
+        shadowState.quizAnswers[qi] = oi;
+        renderShadowUI();
+      });
     }
 
     function scheduleShadowStep() {
@@ -5419,6 +5455,9 @@
       } else {
         setShadowText(state.text);
       }
+      shadowState.activeQuestions = state.activeQuestions || null;
+      shadowState.quizAnswers = {};
+      renderShadowUI();
     });
     function populateShadowSelect() {
       const gradeLabels = { '1': '1. Sınıf (Ses Grupları)', '2': '2. Sınıf Metinleri', '3': '3. Sınıf Metinleri', '4': '4. Sınıf Metinleri' };
@@ -5438,9 +5477,16 @@
         opts += '</optgroup>';
       });
       if (typeof DUAL_STORIES !== 'undefined' && DUAL_STORIES.length) {
-        opts += '<optgroup label="Çift Hikâye (10)">';
+        opts += `<optgroup label="Çift Hikâye (${DUAL_STORIES.length})">`;
         DUAL_STORIES.forEach((d, idx) => {
           opts += `<option value="dual:${idx}">${escapeHtml(d.title)}</option>`;
+        });
+        opts += '</optgroup>';
+      }
+      if (typeof UNSPACED_TEXTS !== 'undefined' && UNSPACED_TEXTS.length) {
+        opts += `<optgroup label="Kelime Ayırma (${UNSPACED_TEXTS.length})">`;
+        UNSPACED_TEXTS.forEach((u, idx) => {
+          opts += `<option value="unspaced:${idx}">${escapeHtml(u.title)}</option>`;
         });
         opts += '</optgroup>';
       }
@@ -5457,10 +5503,25 @@
       } else if (val.startsWith('grade:')) {
         const [, g, idxStr] = val.split(':');
         const item = (GRADE_TEXTS[g] || [])[Number(idxStr)];
-        if (item) setShadowText(item.text);
+        if (item) {
+          shadowState.activeQuestions = item.questions || null;
+          shadowState.quizAnswers = {};
+          setShadowText(item.text);
+        }
       } else if (val.startsWith('dual:')) {
         const d = DUAL_STORIES[Number(val.split(':')[1])];
-        if (d) setShadowDualStory(d.storyA, d.storyB);
+        if (d) {
+          shadowState.activeQuestions = d.questions || null;
+          shadowState.quizAnswers = {};
+          setShadowDualStory(d.storyA, d.storyB);
+        }
+      } else if (val.startsWith('unspaced:')) {
+        const u = UNSPACED_TEXTS[Number(val.split(':')[1])];
+        if (u) {
+          shadowState.activeQuestions = u.questions || null;
+          shadowState.quizAnswers = {};
+          setShadowText(u.spaced);
+        }
       }
     });
     shadowEditToggleBtn.addEventListener('click', () => {
