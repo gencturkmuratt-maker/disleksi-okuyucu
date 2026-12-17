@@ -446,6 +446,85 @@
     #attentionSection > div {
       border-radius: 1.65rem !important;
     }
+
+    /* === Reading Modes & Synchronized Read-Aloud Assistants === */
+    .ro-sent {
+      border-radius: 0.45rem;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+      padding: 0 2px;
+    }
+    .ro-line-track .ro-sent:hover {
+      background-color: rgba(240, 165, 0, 0.14);
+    }
+    .ro-sync-sent {
+      background-color: rgba(240, 165, 0, 0.22) !important;
+      box-shadow: 0 0 0 3px rgba(240, 165, 0, 0.18);
+    }
+    .ro-word {
+      border-radius: 0.35rem;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+      cursor: pointer;
+    }
+    .ro-word-track .ro-word:hover {
+      background-color: rgba(31, 138, 140, 0.18);
+    }
+    .ro-sync-word {
+      background-color: #F0A500 !important;
+      color: #1C2B2B !important;
+      padding: 0 3px;
+      border-radius: 0.35rem;
+      box-shadow: 0 2px 8px rgba(240, 165, 0, 0.4);
+    }
+    .ro-syl-unit {
+      border-radius: 0.25rem;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .ro-sync-syl {
+      background-color: #E05A3A !important;
+      color: #FFFFFF !important;
+      padding: 0 2px;
+      border-radius: 0.25rem;
+      box-shadow: 0 1px 6px rgba(224, 90, 58, 0.45);
+    }
+    /* Similar letter pair distinction (b-d, p-b, m-n, o-ö, u-ü, s-ş, c-ç) */
+    .ro-sim-b { color: #1d4ed8; border-bottom: 2.5px solid #1d4ed8; padding: 0 0.5px; }
+    .ro-sim-d { color: #dc2626; border-bottom: 2.5px dashed #dc2626; padding: 0 0.5px; }
+    .ro-sim-p { color: #047857; border-bottom: 2.5px dotted #047857; padding: 0 0.5px; }
+    .ro-sim-m { color: #7e22ce; border-bottom: 2.5px solid #7e22ce; padding: 0 0.5px; }
+    .ro-sim-n { color: #b45309; border-bottom: 2.5px dashed #b45309; padding: 0 0.5px; }
+    .ro-sim-dot { color: #be185d; font-weight: 700; }
+    /* Punctuation pause visual dot */
+    .ro-pause-badge {
+      display: inline-block;
+      font-size: 0.65em;
+      color: #E05A3A;
+      vertical-align: super;
+      margin-left: 1px;
+      margin-right: 2px;
+      font-weight: 800;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    /* Focus Window Scrim Bands */
+    .ro-focus-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      background: rgba(14, 28, 28, 0.58);
+      backdrop-filter: blur(1.5px);
+      pointer-events: none;
+      z-index: 9;
+      transition: top 0.08s linear, height 0.08s linear;
+    }
+    .ro-mode-btn {
+      transition: all 0.16s ease;
+    }
+    .ro-mode-btn.ro-mode-active {
+      background-color: #0E4D4E !important;
+      color: #FFFDF9 !important;
+      border-color: #0E4D4E !important;
+      box-shadow: 0 2px 8px rgba(14, 77, 78, 0.22);
+    }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
@@ -655,6 +734,59 @@
           </div>
           <input id="bionicToggle" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
         </label>
+
+        <div class="pt-1.5 border-t border-slate-200/80">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-teal-800 mb-1.5">Yeni Okuma Yardımcıları</span>
+          <div class="space-y-2">
+            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/80 cursor-pointer transition">
+              <div>
+                <div class="text-sm font-medium text-slate-800">Odaklanma Penceresi</div>
+                <div class="text-xs text-slate-500">Sadece okunan bandı aydınlık bırakır</div>
+              </div>
+              <input id="focusWindowToggle" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" />
+            </label>
+
+            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/80 cursor-pointer transition">
+              <div>
+                <div class="text-sm font-medium text-slate-800">Kelime Kelime Takip</div>
+                <div class="text-xs text-slate-500">Üzerinde durulan ve okunan kelimeyi vurgular</div>
+              </div>
+              <input id="wordTrackToggle" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" />
+            </label>
+
+            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/80 cursor-pointer transition">
+              <div>
+                <div class="text-sm font-medium text-slate-800">Satır Takip Vurgusu</div>
+                <div class="text-xs text-slate-500">Okunan satırın arka planını belirginleştirir</div>
+              </div>
+              <input id="lineTrackToggle" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" />
+            </label>
+
+            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/80 cursor-pointer transition">
+              <div>
+                <div class="text-sm font-medium text-slate-800">Hece Birleştirme</div>
+                <div class="text-xs text-slate-500">Önce heceleri ayrı, sonra kelimeyi bütün gösterir</div>
+              </div>
+              <input id="sylBlendToggle" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" />
+            </label>
+
+            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/80 cursor-pointer transition">
+              <div>
+                <div class="text-sm font-medium text-slate-800">Benzer Harfleri Ayırt Etme</div>
+                <div class="text-xs text-slate-500">b-d, p-b, m-n, ö-ü-ş-ç alt çizgi &amp; renk</div>
+              </div>
+              <input id="similarLettersToggle" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" />
+            </label>
+
+            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/80 cursor-pointer transition">
+              <div>
+                <div class="text-sm font-medium text-slate-800">Noktalama İşaretlerinde Duraklama</div>
+                <div class="text-xs text-slate-500">., , ve ? işaretlerinde sesli okumayı duraklatır</div>
+              </div>
+              <input id="punctPauseToggle" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" checked />
+            </label>
+          </div>
+        </div>
       </div>
 
       <!-- Text-to-Speech -->
@@ -742,7 +874,42 @@
       </div>
 
       <!-- Reader Surface -->
+            <!-- Okuma Modları & Eş Zamanlı Sesli Takip Çubuğu -->
+      <div id="readerSyncBar" class="mb-3 bg-white rounded-2xl border border-slate-200 shadow-sm px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">Okuma Modu:</span>
+          <button type="button" data-read-mode="normal" class="ro-mode-btn ro-mode-active px-2.5 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-slate-50 text-slate-700">Normal</button>
+          <button type="button" data-read-mode="syllable" class="ro-mode-btn px-2.5 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-slate-50 text-slate-700">Başlangıç · Hece Hece</button>
+          <button type="button" data-read-mode="word" class="ro-mode-btn px-2.5 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-slate-50 text-slate-700">Gelişen · Kelime Kelime</button>
+          <button type="button" data-read-mode="sentence" class="ro-mode-btn px-2.5 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-slate-50 text-slate-700">Akıcı · Cümle Cümle</button>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="syncPlayBtn" type="button" class="px-3.5 py-1.5 text-xs font-bold rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">
+            🔊 Eş Zamanlı Oku
+          </button>
+          <button id="syncPauseBtn" type="button" class="hidden px-3 py-1.5 text-xs font-bold rounded-full bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition">
+            ⏸ Duraklat
+          </button>
+          <button id="syncStopBtn" type="button" class="hidden px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
+            ⏹ Durdur
+          </button>
+        </div>
+      </div>
+
+      <!-- Hece Birleştirme Mini Sahnesi -->
+      <div id="syllableBlendBar" class="hidden mb-3 rounded-2xl border-2 border-amber-300 bg-amber-50/90 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Hece Birleştirme:</span>
+          <div id="syllableBlendDisplay" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-wide flex items-center gap-1.5 flex-wrap"></div>
+        </div>
+        <button id="syllableBlendReplayBtn" type="button" class="px-3 py-1 text-xs font-bold rounded-full bg-white border border-amber-300 text-amber-800 hover:bg-amber-100 transition">
+          ↻ Tekrar Birleştir
+        </button>
+      </div>
+
       <div id="readerContainer" class="reader-surface relative rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-10 min-h-[460px] overflow-hidden select-text">
+        <div id="focusScrimTop" class="ro-focus-scrim hidden" style="top:0; height:0;"></div>
+        <div id="focusScrimBottom" class="ro-focus-scrim hidden" style="top:0; height:0;"></div>
         <div id="readingRuler" class="reading-ruler hidden flex items-center justify-end pr-2" style="top: 40px; height: 42px;">
           <button id="rulerHandle" type="button" aria-label="Cetveli sürükle" class="pointer-events-auto touch-none select-none w-8 h-7 rounded-full bg-amber-500/90 text-white shadow flex items-center justify-center text-xs font-bold cursor-ns-resize">
             ⇅
@@ -5964,6 +6131,347 @@
       state.activeSection = 'shadowing';
       renderAll();
     });
+
+    // =========================
+    // READING MODES & SYNCHRONIZED READ-ALOUD ENGINE
+    // =========================
+    const roAssist = {
+      readMode: 'normal', // 'normal' | 'syllable' | 'word' | 'sentence'
+      focusWindow: false,
+      wordTrack: false,
+      lineTrack: false,
+      sylBlend: false,
+      similarLetters: false,
+      punctPause: true,
+      playing: false,
+      paused: false,
+      currentIdx: 0,
+      units: [],
+      timerId: null,
+      blendTimers: [],
+      lastBlendWord: ''
+    };
+
+    const focusWindowToggle = document.getElementById('focusWindowToggle');
+    const wordTrackToggle = document.getElementById('wordTrackToggle');
+    const lineTrackToggle = document.getElementById('lineTrackToggle');
+    const sylBlendToggle = document.getElementById('sylBlendToggle');
+    const similarLettersToggle = document.getElementById('similarLettersToggle');
+    const punctPauseToggle = document.getElementById('punctPauseToggle');
+    const syncPlayBtn = document.getElementById('syncPlayBtn');
+    const syncPauseBtn = document.getElementById('syncPauseBtn');
+    const syncStopBtn = document.getElementById('syncStopBtn');
+    const focusScrimTop = document.getElementById('focusScrimTop');
+    const focusScrimBottom = document.getElementById('focusScrimBottom');
+    const syllableBlendBar = document.getElementById('syllableBlendBar');
+    const syllableBlendDisplay = document.getElementById('syllableBlendDisplay');
+    const syllableBlendReplayBtn = document.getElementById('syllableBlendReplayBtn');
+
+    function applySimilarLetterStyling(htmlStr) {
+      if (!roAssist.similarLetters) return htmlStr;
+      // Only transform text nodes outside HTML tags
+      return htmlStr.split(/(<[^>]+>)/g).map(part => {
+        if (part.startsWith('<')) return part;
+        return part.replace(/[bBdDpPmMnNöÖüÜşŞçÇ]/g, ch => {
+          const low = ch.toLocaleLowerCase('tr-TR');
+          if (low === 'b') return `<span class="ro-sim-b">${ch}</span>`;
+          if (low === 'd') return `<span class="ro-sim-d">${ch}</span>`;
+          if (low === 'p') return `<span class="ro-sim-p">${ch}</span>`;
+          if (low === 'm') return `<span class="ro-sim-m">${ch}</span>`;
+          if (low === 'n') return `<span class="ro-sim-n">${ch}</span>`;
+          return `<span class="ro-sim-dot">${ch}</span>`;
+        });
+      }).join('');
+    }
+
+    function clearRoHighlights() {
+      readerContent.querySelectorAll('.ro-sync-word,.ro-sync-sent,.ro-sync-syl').forEach(el => {
+        el.classList.remove('ro-sync-word', 'ro-sync-sent', 'ro-sync-syl');
+      });
+    }
+
+    function showSyllableBlend(rawWord) {
+      const clean = (rawWord || '').replace(/[.,!?;:"'()\[\]{}«»“”‘’]/g, '').trim();
+      if (!clean) return;
+      roAssist.lastBlendWord = clean;
+      roAssist.blendTimers.forEach(t => clearTimeout(t));
+      roAssist.blendTimers = [];
+      if (!roAssist.sylBlend) return;
+      syllableBlendBar.classList.remove('hidden');
+      const syls = (typeof syllabifyTurkish === 'function') ? syllabifyTurkish(clean) : [clean];
+      if (!syls || syls.length <= 1) {
+        syllableBlendDisplay.innerHTML = `<span class="px-3 py-1 rounded-xl bg-white border border-amber-200 text-teal-900">${escapeHtml(clean)}</span>`;
+        return;
+      }
+      // Step 1: separated colored syllables
+      const colors = ['text-teal-800 bg-teal-50 border-teal-200', 'text-orange-700 bg-orange-50 border-orange-200'];
+      syllableBlendDisplay.innerHTML = syls.map((s, i) =>
+        `<span class="px-2.5 py-0.5 rounded-xl border ${colors[i % 2]}">${escapeHtml(s)}</span>`
+      ).join('<span class="text-amber-500 font-black">·</span>');
+      // Step 2: blend smoothly into whole word
+      const t = setTimeout(() => {
+        syllableBlendDisplay.innerHTML = `
+          <span class="text-sm text-slate-500 font-semibold">${syls.map(escapeHtml).join('·')}</span>
+          <span class="text-amber-600 font-black mx-1">→</span>
+          <span class="px-3.5 py-1 rounded-xl bg-teal-800 text-white shadow-sm">${escapeHtml(clean)}</span>`;
+      }, 750);
+      roAssist.blendTimers.push(t);
+    }
+
+    function updateFocusWindowAtY(clientY) {
+      if (!roAssist.focusWindow || !readerContent.parentElement) {
+        focusScrimTop.classList.add('hidden');
+        focusScrimBottom.classList.add('hidden');
+        return;
+      }
+      const box = readerContent.parentElement;
+      const rect = box.getBoundingClientRect();
+      const relY = Math.max(30, Math.min(rect.height - 30, clientY - rect.top));
+      const bandHalf = Math.max(26, (state.fontSize || 20) * 1.45);
+      const topH = Math.max(0, relY - bandHalf);
+      const botTop = Math.min(rect.height, relY + bandHalf);
+      focusScrimTop.classList.remove('hidden');
+      focusScrimBottom.classList.remove('hidden');
+      focusScrimTop.style.top = '0px';
+      focusScrimTop.style.height = `${topH}px`;
+      focusScrimBottom.style.top = `${botTop}px`;
+      focusScrimBottom.style.height = `${Math.max(0, rect.height - botTop)}px`;
+    }
+
+    function centerFocusOnElement(el) {
+      if (!roAssist.focusWindow || !el) return;
+      const r = el.getBoundingClientRect();
+      updateFocusWindowAtY(r.top + r.height / 2);
+    }
+
+    function enhanceReaderWithAssistants() {
+      // Only wrap standard reading mode (do not disrupt unspaced/dual special layouts)
+      if (state.mode === 'unspaced' || state.mode === 'dual') return;
+
+      readerContent.classList.toggle('ro-word-track', roAssist.wordTrack);
+      readerContent.classList.toggle('ro-line-track', roAssist.lineTrack);
+
+      let wordCounter = 0;
+      let sentCounter = 0;
+      let sylCounter = 0;
+      const paragraphs = readerContent.querySelectorAll('p');
+      paragraphs.forEach(p => {
+        const plain = p.textContent || '';
+        if (!plain.trim()) return;
+        // Split into sentences preserving punctuation
+        const sents = plain.match(/[^.!?]+[.!?]*\s*/g) || [plain];
+        const htmlSents = sents.map(sentRaw => {
+          const sIdx = sentCounter++;
+          const tokens = sentRaw.split(/(\s+)/);
+          const inner = tokens.map(tok => {
+            if (/^\s+$/.test(tok) || !tok) return tok;
+            const wIdx = wordCounter++;
+            const cleanWord = tok.replace(/[.,!?;:"'()\[\]{}«»“”‘’]/g, '');
+            const hasPause = roAssist.punctPause && /[.,!?;:]$/.test(tok);
+            let wordInner;
+            if (roAssist.readMode === 'syllable' && cleanWord && typeof syllabifyTurkish === 'function') {
+              const syls = syllabifyTurkish(cleanWord);
+              const leadPunct = (tok.match(/^[("'«“‘]+/) || [''])[0];
+              const trailPunct = (tok.match(/[.,!?;:)"'»”’]+$/) || [''])[0];
+              const sylHtml = syls.map((s, si) => {
+                const sColor = state.syllables ? ` syl-${si % 2}` : '';
+                const sHtml = applySimilarLetterStyling(escapeHtml(s));
+                return `<span class="ro-syl-unit${sColor}" data-ro-syl="${sylCounter++}" data-ro-text="${escapeHtml(s)}">${sHtml}</span>`;
+              }).join('');
+              wordInner = `${escapeHtml(leadPunct)}${sylHtml}${escapeHtml(trailPunct)}`;
+            } else {
+              wordInner = applySimilarLetterStyling(formatWord(tok));
+            }
+            const pauseBadge = hasPause ? `<span class="ro-pause-badge" title="Duraklama">${/[.!?]$/.test(tok) ? '❚❚' : '•'}</span>` : '';
+            return `<span class="ro-word" data-ro-word="${wIdx}" data-ro-raw="${escapeHtml(tok)}">${wordInner}</span>${pauseBadge}`;
+          }).join('');
+          return `<span class="ro-sent" data-ro-sent="${sIdx}" data-ro-text="${escapeHtml(sentRaw.trim())}">${inner}</span>`;
+        }).join('');
+        p.innerHTML = htmlSents;
+      });
+
+      // Click any word to start blend / jump synchronized reading
+      readerContent.querySelectorAll('.ro-word').forEach(el => {
+        el.addEventListener('click', () => {
+          const raw = el.dataset.roRaw || el.textContent;
+          if (roAssist.sylBlend) showSyllableBlend(raw);
+          clearRoHighlights();
+          el.classList.add('ro-sync-word');
+          const sentEl = el.closest('.ro-sent');
+          if (sentEl && roAssist.lineTrack) sentEl.classList.add('ro-sync-sent');
+          centerFocusOnElement(el);
+          if (roAssist.playing) {
+            roAssist.currentIdx = Number(el.dataset.roWord) || 0;
+            playCurrentSyncUnit();
+          }
+        });
+      });
+
+      if (roAssist.focusWindow) {
+        const box = readerContent.parentElement;
+        if (box) {
+          const r = box.getBoundingClientRect();
+          updateFocusWindowAtY(r.top + 80);
+        }
+      } else {
+        focusScrimTop.classList.add('hidden');
+        focusScrimBottom.classList.add('hidden');
+      }
+      syllableBlendBar.classList.toggle('hidden', !roAssist.sylBlend);
+    }
+
+    function collectSyncUnits() {
+      if (roAssist.readMode === 'syllable') {
+        return [...readerContent.querySelectorAll('.ro-syl-unit')].map(el => ({
+          el, text: el.dataset.roText || el.textContent, kind: 'syl', pauseMs: 120
+        }));
+      }
+      if (roAssist.readMode === 'sentence') {
+        return [...readerContent.querySelectorAll('.ro-sent')].map(el => ({
+          el, text: el.dataset.roText || el.textContent, kind: 'sent', pauseMs: roAssist.punctPause ? 550 : 120
+        }));
+      }
+      return [...readerContent.querySelectorAll('.ro-word')].map(el => {
+        const raw = el.dataset.roRaw || el.textContent;
+        let pauseMs = 90;
+        if (roAssist.punctPause) {
+          if (/[.!?]$/.test(raw)) pauseMs = 650;
+          else if (/[,;:]$/.test(raw)) pauseMs = 320;
+        }
+        return { el, text: raw, kind: 'word', pauseMs };
+      });
+    }
+
+    function syncControlUi() {
+      syncPlayBtn.classList.toggle('hidden', roAssist.playing && !roAssist.paused);
+      syncPauseBtn.classList.toggle('hidden', !roAssist.playing || roAssist.paused);
+      syncStopBtn.classList.toggle('hidden', !roAssist.playing);
+    }
+
+    function stopSyncRead() {
+      roAssist.playing = false;
+      roAssist.paused = false;
+      roAssist.currentIdx = 0;
+      if (roAssist.timerId) { clearTimeout(roAssist.timerId); roAssist.timerId = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      clearRoHighlights();
+      syncControlUi();
+    }
+
+    function playCurrentSyncUnit() {
+      if (!roAssist.playing || roAssist.paused) return;
+      if (roAssist.timerId) { clearTimeout(roAssist.timerId); roAssist.timerId = null; }
+      const u = roAssist.units[roAssist.currentIdx];
+      if (!u) { stopSyncRead(); return; }
+
+      clearRoHighlights();
+      if (u.kind === 'syl') {
+        u.el.classList.add('ro-sync-syl');
+        const w = u.el.closest('.ro-word');
+        if (w) {
+          w.classList.add('ro-sync-word');
+          if (roAssist.sylBlend) showSyllableBlend(w.dataset.roRaw || w.textContent);
+        }
+      } else if (u.kind === 'sent') {
+        u.el.classList.add('ro-sync-sent');
+      } else {
+        u.el.classList.add('ro-sync-word');
+        if (roAssist.sylBlend) showSyllableBlend(u.text);
+      }
+      const sentEl = u.el.closest('.ro-sent');
+      if (sentEl && (roAssist.lineTrack || u.kind === 'sent')) sentEl.classList.add('ro-sync-sent');
+      u.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      centerFocusOnElement(u.el);
+
+      const rate = Number(speechRate?.value || 0.85);
+      const advance = () => {
+        if (!roAssist.playing || roAssist.paused) return;
+        roAssist.currentIdx += 1;
+        roAssist.timerId = setTimeout(playCurrentSyncUnit, u.pauseMs);
+      };
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(u.text);
+        utt.lang = 'tr-TR';
+        utt.rate = u.kind === 'syl' ? Math.max(0.65, rate * 0.9) : rate;
+        let done = false;
+        const finish = () => { if (done) return; done = true; advance(); };
+        utt.onend = finish;
+        utt.onerror = finish;
+        // Safety fallback timer in case WebView misses onend
+        const estMs = Math.max(450, u.text.length * 140 / Math.max(0.5, rate)) + 900;
+        roAssist.timerId = setTimeout(finish, estMs);
+        window.speechSynthesis.speak(utt);
+      } else {
+        roAssist.timerId = setTimeout(advance, Math.max(350, 650 / Math.max(0.5, rate)));
+      }
+    }
+
+    // Bind Okuma Modları pills
+    document.querySelectorAll('.ro-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopSyncRead();
+        roAssist.readMode = btn.dataset.readMode;
+        document.querySelectorAll('.ro-mode-btn').forEach(b => {
+          b.classList.toggle('ro-mode-active', b === btn);
+        });
+        renderText();
+      });
+    });
+
+    // Bind new Reading Assistant toggles
+    focusWindowToggle?.addEventListener('change', e => { roAssist.focusWindow = e.target.checked; enhanceReaderWithAssistants(); });
+    wordTrackToggle?.addEventListener('change', e => { roAssist.wordTrack = e.target.checked; renderText(); });
+    lineTrackToggle?.addEventListener('change', e => { roAssist.lineTrack = e.target.checked; renderText(); });
+    sylBlendToggle?.addEventListener('change', e => {
+      roAssist.sylBlend = e.target.checked;
+      syllableBlendBar.classList.toggle('hidden', !roAssist.sylBlend);
+      if (roAssist.sylBlend && !roAssist.lastBlendWord) {
+        const firstW = readerContent.querySelector('.ro-word');
+        if (firstW) showSyllableBlend(firstW.dataset.roRaw || firstW.textContent);
+      }
+    });
+    similarLettersToggle?.addEventListener('change', e => { roAssist.similarLetters = e.target.checked; renderText(); });
+    punctPauseToggle?.addEventListener('change', e => { roAssist.punctPause = e.target.checked; renderText(); });
+    syllableBlendReplayBtn?.addEventListener('click', () => { if (roAssist.lastBlendWord) showSyllableBlend(roAssist.lastBlendWord); });
+
+    // Track pointer for Focus Window
+    readerContent.parentElement?.addEventListener('mousemove', e => { if (roAssist.focusWindow) updateFocusWindowAtY(e.clientY); });
+    readerContent.parentElement?.addEventListener('touchmove', e => {
+      if (roAssist.focusWindow && e.touches[0]) updateFocusWindowAtY(e.touches[0].clientY);
+    }, { passive: true });
+
+    // Bind Synchronized Read-Aloud Controls
+    syncPlayBtn?.addEventListener('click', () => {
+      if (roAssist.paused && roAssist.playing) {
+        roAssist.paused = false;
+        syncControlUi();
+        playCurrentSyncUnit();
+        return;
+      }
+      roAssist.units = collectSyncUnits();
+      if (!roAssist.units.length) return;
+      roAssist.playing = true;
+      roAssist.paused = false;
+      if (roAssist.currentIdx >= roAssist.units.length) roAssist.currentIdx = 0;
+      syncControlUi();
+      playCurrentSyncUnit();
+    });
+    syncPauseBtn?.addEventListener('click', () => {
+      roAssist.paused = true;
+      if (roAssist.timerId) { clearTimeout(roAssist.timerId); roAssist.timerId = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      syncControlUi();
+    });
+    syncStopBtn?.addEventListener('click', stopSyncRead);
+
+    // Hook enhanceReaderWithAssistants into renderText cleanly
+    const _origRenderText = renderText;
+    renderText = function() {
+      _origRenderText();
+      enhanceReaderWithAssistants();
+    };
 
     // Init
     textInput.value = state.text;
