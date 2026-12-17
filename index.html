@@ -610,8 +610,59 @@
       z-index: 80 !important;
       background: #0E4D4E !important;
     }
+
+    /* === Bigger Takistoskop & Bellek Fullscreen Scaling (Tablet/Smartboard Ready) === */
+    #tachStageCard:fullscreen #tachDisplayBox,
+    #tachStageCard.stage-fs-active #tachDisplayBox {
+      min-height: 62vh !important;
+      margin: 1rem 0 !important;
+      border-radius: 2rem !important;
+      border-width: 3px !important;
+      padding: 1.5rem !important;
+    }
+    #tachStageCard:fullscreen #tachStatsText,
+    #tachStageCard.stage-fs-active #tachStatsText {
+      font-size: 1rem !important;
+      font-weight: 700 !important;
+    }
+    /* Fix small option images in Bellek Görsel Sıra & Tanıma fullscreen (photo 2) */
+    #attentionStageCard:fullscreen #latStage [data-bopt],
+    #attentionStageCard.stage-fs-active #latStage [data-bopt] {
+      padding: 1rem 1.5rem !important;
+      border-width: 3px !important;
+      border-radius: 1.5rem !important;
+      gap: 1.25rem !important;
+    }
+    #attentionStageCard:fullscreen #latStage [data-bopt] > span,
+    #attentionStageCard.stage-fs-active #latStage [data-bopt] > span {
+      width: 3.5rem !important;
+      height: 3.5rem !important;
+      font-size: 1.5rem !important;
+    }
+    #attentionStageCard:fullscreen #latStage [data-bopt] > div,
+    #attentionStageCard.stage-fs-active #latStage [data-bopt] > div {
+      justify-content: center !important;
+      gap: 1.25rem !important;
+    }
+    #attentionStageCard:fullscreen #latStage [data-bopt] img,
+    #attentionStageCard.stage-fs-active #latStage [data-bopt] img {
+      width: 8rem !important;
+      height: 8rem !important;
+      padding: 0.35rem !important;
+    }
+    #attentionStageCard:fullscreen #latStage [data-gcell] img,
+    #attentionStageCard.stage-fs-active #latStage [data-gcell] img {
+      width: 100% !important;
+      height: 100% !important;
+      max-height: 11rem !important;
+    }
+    #attentionStageCard:fullscreen #latStage .flex.flex-col.gap-2\.5.w-full,
+    #attentionStageCard.stage-fs-active #latStage .flex.flex-col.gap-2\.5.w-full {
+      gap: 1rem !important;
+    }
   </style>
-</head>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&family=Quicksand:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
   <!-- Top Bar -->
@@ -712,6 +763,11 @@
       <div>
         <label for="fontSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Yazı Tipi</label>
         <select id="fontSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="'Andika', sans-serif">Andika (İlkokul · Tam Türkçe)</option>
+          <option value="'Nunito', sans-serif">Nunito (Yuvarlak · Tam Türkçe)</option>
+          <option value="'Quicksand', sans-serif">Quicksand (Yumuşak · Tam Türkçe)</option>
+          <option value="'Open Sans', sans-serif">Open Sans (Net · Tam Türkçe)</option>
+          <option value="'Source Sans 3', sans-serif">Source Sans 3 (Eğitim · Tam Türkçe)</option>
           <option value="'Lexend', sans-serif">Lexend (Okuma Odaklı)</option>
           <option value="'OpenDyslexic', sans-serif">OpenDyslexic (Disleksi Yazı Tipi)</option>
           <option value="'Atkinson Hyperlegible', sans-serif">Atkinson Hyperlegible (Yüksek Ayırt Edicilik)</option>
@@ -1118,6 +1174,9 @@
           <button id="latCheckBtn" type="button" class="px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">
             Kontrol Et
           </button>
+          <button id="latPrevBtn" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
+            ← Önceki
+          </button>
           <button id="latNextBtn" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-xl bg-slate-800 hover:bg-slate-700 text-white transition">
             Sonraki →
           </button>
@@ -1220,7 +1279,7 @@
             <span>Yazı Boyutu</span>
             <span id="tachSizeVal" class="font-bold text-blue-600">72 px</span>
           </div>
-          <input id="tachSizeRange" type="range" min="36" max="260" step="4" value="72" class="w-full cursor-pointer" />
+          <input id="tachSizeRange" type="range" min="36" max="320" step="4" value="72" class="w-full cursor-pointer" />
           <div class="flex flex-wrap gap-1.5 mt-2">
             <button type="button" data-tach-size="72" class="tach-size-preset px-2 py-0.5 text-[11px] font-semibold rounded-full border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 transition">72 px</button>
             <button type="button" data-tach-size="112" class="tach-size-preset px-2 py-0.5 text-[11px] font-semibold rounded-full border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 transition">112 px</button>
@@ -1256,13 +1315,16 @@
       </div>
 
       <!-- Write Recall Box (shown when Okuduğunu Yazma Modu is active) -->
-      <div id="tachWriteBox" class="hidden mb-5 w-full max-w-md mx-auto flex flex-col items-center gap-2.5">
+      <div id="tachWriteBox" class="hidden mb-5 w-full max-w-xl mx-auto flex flex-col items-center gap-3">
         <div class="flex w-full gap-2">
-          <input id="tachWriteInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gördüğün kelimeyi yaz..." class="flex-1 px-4 py-2.5 text-base font-bold rounded-xl border-2 border-purple-300 focus:border-purple-600 outline-none bg-white text-slate-900" />
+          <input id="tachWriteInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gördüğün kelimeyi yaz..." class="flex-1 px-5 py-3 text-xl sm:text-2xl font-bold rounded-2xl border-2 border-purple-300 focus:border-purple-600 outline-none bg-white text-slate-900" />
           <button id="tachWriteCheckBtn" type="button" class="px-4 py-2.5 text-sm font-bold rounded-xl bg-purple-600 hover:bg-purple-700 text-white shadow-sm transition">Kontrol Et</button>
         </div>
         <div id="tachWriteFeedback" class="hidden w-full text-center text-sm font-semibold px-3 py-2 rounded-xl border"></div>
       </div>
+
+      <!-- Bottom Live Counter Strip -->
+      <div id="tachBottomStats" class="mb-4 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm"></div>
 
       <!-- Action Buttons -->
       <div class="flex flex-wrap items-center justify-center gap-2.5">
@@ -5520,6 +5582,24 @@
       renderAttention();
     });
 
+    document.getElementById('latPrevBtn')?.addEventListener('click', () => {
+      const wrap = (i, n) => (i - 1 + n) % Math.max(1, n);
+      if (attState.area === 'lateral') attState.latIdx = wrap(attState.latIdx, LAT_DATA[attState.latCat].length);
+      else if (attState.area === 'logic') attState.logicIdx = wrap(attState.logicIdx, LOGIC_EXERCISES.length);
+      else if (attState.area === 'sequence') attState.seqIdx = wrap(attState.seqIdx, SEQ_EXERCISES.length);
+      else if (attState.area === 'spatial') attState.spatialIdx = wrap(attState.spatialIdx, SPATIAL_EXERCISES.length);
+      else if (attState.area === 'ran') { stopRanTimer(); attState.ranIdx = wrap(attState.ranIdx, RAN_DATA[attState.ranCat].length); attState.ranElapsedMs = 0; attState.ranFocusRow = null; }
+      else if (attState.area === 'wordsearch') attState.wsIdx = wrap(attState.wsIdx, WS_EXERCISES.length);
+      else if (attState.area === 'seating') { const list = SEATING_DATA.filter(s => s.level === attState.seatingLevel); attState.seatingIdx = wrap(attState.seatingIdx, list.length); attState.seatingShowHints = false; }
+      else if (attState.area === 'missing') { attState.missingIdx = wrap(attState.missingIdx, MISSING_DATA.length); attState.missingTileIdx = 0; }
+      else if (attState.area === 'bellek') { const cur = BELLEK_CATS.find(c => c.key === attState.bellekCat) || BELLEK_CATS[0]; attState.bellekIdx = wrap(attState.bellekIdx, cur.ids.length); }
+      else if (attState.area === 'detail') { const cur = DETAIL_DATA[attState.detailMode] || []; attState.detailIdx = wrap(attState.detailIdx, cur.length); }
+      else if (attState.area === 'linecopy') { attState.lineIdx = wrap(attState.lineIdx, LINE_COPY_DATA.length); }
+      else if (attState.area === 'visseq') { const cur = VISSEQ_DATA[attState.visseqLevel] || []; attState.visseqIdx = wrap(attState.visseqIdx, cur.length); }
+      resetLatSelections();
+      renderAttention();
+    });
+
     latNextBtn.addEventListener('click', () => {
       if (attState.area === 'lateral') attState.latIdx = (attState.latIdx + 1) % LAT_DATA[attState.latCat].length;
       else if (attState.area === 'logic') attState.logicIdx = (attState.logicIdx + 1) % LOGIC_EXERCISES.length;
@@ -5611,6 +5691,9 @@
       showingWord: false,
       writeMode: false,
       correctCount: 0,
+      wrongCount: 0,
+      writeCorrect: 0,
+      writeWrong: 0,
       replayCount: 0,
       timers: []
     };
@@ -5683,7 +5766,17 @@
       tachModeAutoBtn.className = `py-1.5 text-xs font-semibold rounded-xl border transition ${!isMan ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}`;
 
       tachProgressBadge.textContent = `${Math.min(tachState.idx + (tachState.active ? 1 : 0), tachState.words.length)} / ${tachState.words.length}`;
-      tachStatsText.textContent = `Doğru: ${tachState.correctCount} · Tekrar: ${tachState.replayCount}`;
+      const readDone = Math.min(tachState.words.length, tachState.idx + (tachState.active ? 1 : 0));
+      const statsStr = `Okunan: ${readDone}/${tachState.words.length} · Doğru: ${tachState.correctCount} · Yanlış: ${tachState.wrongCount} · Tekrar: ${tachState.replayCount}`;
+      tachStatsText.textContent = statsStr;
+      const _tbs = document.getElementById('tachBottomStats');
+      if (_tbs) {
+        _tbs.innerHTML = `
+          <span class="px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 font-bold">📖 Okunan: ${readDone} / ${tachState.words.length}</span>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">✅ Doğru: ${tachState.correctCount}</span>
+          <span class="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 font-bold">❌ Yanlış: ${tachState.wrongCount}</span>
+          <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-bold">↻ Tekrar: ${tachState.replayCount}</span>`;
+      }
     }
 
     function resetTachStageIdle() {
@@ -5804,6 +5897,9 @@
     tachResetBtn.addEventListener('click', () => {
       tachState.idx = 0;
       tachState.correctCount = 0;
+      tachState.wrongCount = 0;
+      tachState.writeCorrect = 0;
+      tachState.writeWrong = 0;
       tachState.replayCount = 0;
       tachStartBtn.textContent = '▶ Başlat';
       resetTachStageIdle();
@@ -5817,6 +5913,9 @@
       }
       tachState.idx = 0;
       tachState.correctCount = 0;
+      tachState.wrongCount = 0;
+      tachState.writeCorrect = 0;
+      tachState.writeWrong = 0;
       tachState.replayCount = 0;
       resetTachStageIdle();
       renderTachUI();
@@ -5841,6 +5940,9 @@
         }, 700);
         tachState.timers.push(tNext);
       } else {
+        tachState.wrongCount++;
+        tachState.writeWrong++;
+        renderTachUI();
         tachWriteFeedback.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
         tachWriteFeedback.textContent = `Yazdığın: "${got}" · Doğrusu: "${expected}"`;
         tachState.replayCount++;
@@ -5879,7 +5981,7 @@
       renderTachUI();
     });
     document.getElementById('tachFontUpBtn')?.addEventListener('click', () => {
-      tachState.fontSize = Math.min(260, tachState.fontSize + 16);
+      tachState.fontSize = Math.min(320, tachState.fontSize + 20);
       renderTachUI();
     });
     
