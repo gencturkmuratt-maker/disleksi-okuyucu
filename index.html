@@ -130,58 +130,392 @@
       flex-direction: column;
       justify-content: center;
     }
+
+    /* === RahatOku Modern Forest Teal & Warm Cream Theme === */
+    :root {
+      --brand-deep: #0E4D4E;
+      --brand-deep-hover: #0A3A3B;
+      --brand-teal: #1F8A8C;
+      --brand-teal-soft: #E6F3F2;
+      --brand-teal-border: #B5D9D7;
+      --brand-cream: #F7F3EA;
+      --brand-surface: #FFFDF9;
+      --brand-surface-alt: #F2ECE0;
+      --brand-border: #E2D9C8;
+      --brand-ink: #1C2B2B;
+      --brand-muted: #5B6B6B;
+      --brand-coral: #E05A3A;
+      --brand-coral-soft: #FCECE7;
+      --brand-amber: #F0A500;
+      --brand-amber-soft: #FEF5DF;
+    }
+
+    body {
+      background-color: var(--brand-cream) !important;
+      color: var(--brand-ink) !important;
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(31, 138, 140, 0.08) 0%, transparent 32%),
+        radial-gradient(circle at 92% 18%, rgba(240, 165, 0, 0.09) 0%, transparent 28%),
+        radial-gradient(circle at 85% 88%, rgba(224, 90, 58, 0.06) 0%, transparent 30%);
+      background-attachment: fixed;
+    }
+
+    /* Header Banner */
+    #topHeader {
+      background: linear-gradient(135deg, #0E4D4E 0%, #125E5F 60%, #0C4344 100%) !important;
+      border-bottom: 3px solid var(--brand-amber) !important;
+      box-shadow: 0 6px 20px rgba(14, 77, 78, 0.16);
+    }
+    #topHeader .ro-brand-title {
+      color: #FFFDF9 !important;
+      letter-spacing: -0.02em;
+    }
+    #topHeader .ro-brand-sub {
+      color: rgba(247, 243, 234, 0.78) !important;
+    }
+    #topHeader .ro-credit-label {
+      color: rgba(240, 165, 0, 0.9) !important;
+    }
+    #topHeader .ro-credit-name {
+      color: #FFFDF9 !important;
+    }
+    #topHeader .ro-nav-shell {
+      background: rgba(255, 255, 255, 0.12) !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      backdrop-filter: blur(8px);
+    }
+    #topHeader .ro-nav-shell button {
+      border-radius: 0.65rem;
+    }
+    #topHeader .ro-nav-shell button.text-slate-600 {
+      color: rgba(255, 253, 249, 0.88) !important;
+    }
+    #topHeader .ro-nav-shell button.text-slate-600:hover {
+      color: #FFFFFF !important;
+      background: rgba(255, 255, 255, 0.14) !important;
+    }
+    #topHeader .ro-nav-shell button.bg-white {
+      background: var(--brand-surface) !important;
+      color: var(--brand-deep) !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14) !important;
+    }
+    #topHeader #toggleLibraryBtn,
+    #topHeader #toggleEditBtn {
+      background: rgba(255, 253, 249, 0.14) !important;
+      border-color: rgba(255, 253, 249, 0.3) !important;
+      color: #FFFDF9 !important;
+    }
+    #topHeader #toggleLibraryBtn:hover,
+    #topHeader #toggleEditBtn:hover {
+      background: rgba(255, 253, 249, 0.24) !important;
+    }
+    #topHeader #toggleLibraryBtn.bg-blue-50,
+    #topHeader #toggleLibraryBtn.text-blue-700 {
+      background: var(--brand-amber) !important;
+      border-color: var(--brand-amber) !important;
+      color: #1C2B2B !important;
+      font-weight: 700;
+    }
+    #topHeader #fullscreenBtn {
+      background: var(--brand-coral) !important;
+      border-color: var(--brand-coral) !important;
+      color: #FFFFFF !important;
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(224, 90, 58, 0.3);
+    }
+    #topHeader #fullscreenBtn:hover {
+      background: #C94C2E !important;
+      border-color: #C94C2E !important;
+    }
+    #topHeader #resetBtn {
+      color: rgba(247, 243, 234, 0.85) !important;
+    }
+    #topHeader #resetBtn:hover {
+      background: rgba(255, 255, 255, 0.14) !important;
+      color: #FFFFFF !important;
+    }
+    #topHeader #toggleControlsBtn {
+      background: var(--brand-amber) !important;
+      color: #1C2B2B !important;
+      font-weight: 700;
+    }
+
+    /* Cards & Warm Stone Surfaces */
+    main .bg-white {
+      background-color: var(--brand-surface) !important;
+    }
+    main .border-slate-200 {
+      border-color: var(--brand-border) !important;
+    }
+    main .border-slate-300 {
+      border-color: #D5CAB5 !important;
+    }
+    main .bg-slate-50 {
+      background-color: #F4EFE4 !important;
+    }
+    main .bg-slate-100 {
+      background-color: #EBE4D5 !important;
+    }
+    main .text-slate-900,
+    main .text-slate-800 {
+      color: var(--brand-ink) !important;
+    }
+    main .text-slate-600,
+    main .text-slate-500 {
+      color: var(--brand-muted) !important;
+    }
+    main .shadow-sm {
+      box-shadow: 0 4px 16px rgba(14, 77, 78, 0.06), 0 1px 2px rgba(28, 43, 43, 0.04) !important;
+    }
+
+    /* Primary & Accent Semantic Remap (Blue -> Deep Forest Teal) */
+    .bg-blue-600 {
+      background-color: var(--brand-deep) !important;
+    }
+    .hover\:bg-blue-700:hover,
+    .bg-blue-700 {
+      background-color: var(--brand-deep-hover) !important;
+    }
+    .bg-blue-50 {
+      background-color: var(--brand-teal-soft) !important;
+    }
+    .hover\:bg-blue-100:hover,
+    .bg-blue-100 {
+      background-color: #D4EAE8 !important;
+    }
+    .text-blue-700,
+    .text-blue-800 {
+      color: var(--brand-deep) !important;
+    }
+    .text-blue-600 {
+      color: var(--brand-teal) !important;
+    }
+    .border-blue-200,
+    .border-blue-300 {
+      border-color: var(--brand-teal-border) !important;
+    }
+    .border-blue-500,
+    .border-blue-600 {
+      border-color: var(--brand-deep) !important;
+    }
+    .focus\:ring-blue-500:focus,
+    .focus\:border-blue-500:focus {
+      --tw-ring-color: rgba(31, 138, 140, 0.45) !important;
+      border-color: var(--brand-teal) !important;
+    }
+    .ring-blue-500 {
+      --tw-ring-color: var(--brand-teal) !important;
+    }
+
+    /* Warm Accent for Sliders & Lateralization */
+    input[type="range"] {
+      accent-color: var(--brand-teal) !important;
+    }
+    .lat-selected .lat-ring {
+      border-color: var(--brand-coral) !important;
+      background-color: rgba(224, 90, 58, 0.08) !important;
+    }
+
+    /* Toast */
+    #toast {
+      background-color: var(--brand-deep) !important;
+      border: 1px solid rgba(240, 165, 0, 0.45);
+      color: #FFFDF9 !important;
+    }
+
+    /* Rounded Pill Polish & Smooth Hover */
+    main button,
+    main select,
+    main textarea,
+    main input[type="text"],
+    main input[type="number"] {
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
+    }
+
+    /* Fullscreen Surfaces */
+    #tachStageCard:fullscreen, #tachStageCard.stage-fs-active {
+      background: var(--brand-cream) !important;
+    }
+    #shadowStageCard:fullscreen, #shadowStageCard.stage-fs-active {
+      background: var(--brand-cream) !important;
+    }
+
+    /* Brand Accent on Quiz Cards */
+    #readingQuizCard, #shadowQuizCard {
+      border-color: var(--brand-teal-border) !important;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F4FAF9 100%) !important;
+    }
+
+    /* === Modern Layout, Reversed Reading-First Order & Sculpted Shapes === */
+    #topHeader {
+      border-bottom: none !important;
+      box-shadow: 0 10px 28px rgba(14, 77, 78, 0.18) !important;
+    }
+    .ro-subbar {
+      background: rgba(9, 54, 55, 0.55);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid rgba(240, 165, 0, 0.65);
+    }
+    #topHeader .ro-nav-shell button {
+      border-radius: 9999px !important;
+    }
+    #topHeader #toggleLibraryBtn,
+    #topHeader #toggleEditBtn {
+      border-radius: 9999px !important;
+    }
+
+    /* Main workspace: generous spacing & reading-first ordering on desktop */
+    #mainWorkspace {
+      max-width: 84rem !important;
+      gap: 1.5rem !important;
+      padding-top: 1.5rem !important;
+      padding-bottom: 2.5rem !important;
+    }
+    @media (min-width: 1024px) {
+      #readerSection {
+        order: 1 !important;
+      }
+      #controlsPanel {
+        order: 2 !important;
+        position: sticky !important;
+        top: 112px !important;
+        max-height: calc(100vh - 128px) !important;
+        overflow-y: auto !important;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(31, 138, 140, 0.35) transparent;
+      }
+      #controlsPanel::-webkit-scrollbar {
+        width: 6px;
+      }
+      #controlsPanel::-webkit-scrollbar-thumb {
+        background-color: rgba(31, 138, 140, 0.35);
+        border-radius: 9999px;
+      }
+    }
+
+    /* Soft, organic sculpted card corners */
+    #controlsPanel,
+    #readerCard,
+    #gradeLibraryPanel,
+    #editPanel,
+    #readingQuizCard,
+    #shadowQuizCard,
+    #tachStageCard,
+    #shadowStageCard {
+      border-radius: 1.65rem !important;
+      box-shadow: 0 10px 30px rgba(14, 77, 78, 0.07), 0 2px 6px rgba(28, 43, 43, 0.04) !important;
+    }
+
+    /* Book-page spine accent on the primary reader surface */
+    #readerCard {
+      border-left: 6px solid var(--brand-teal) !important;
+      overflow: hidden;
+    }
+
+    /* Subtle elevated accent rail on right-side settings panel */
+    #controlsPanel {
+      border-top: 4px solid var(--brand-amber) !important;
+      padding: 1.25rem !important;
+    }
+
+    /* Clean inner wells for control groups inside the right rail */
+    #controlsPanel > div:not(:empty) {
+      background-color: #F7F2E8;
+      border: 1px solid #EAE2D3;
+      border-radius: 1.15rem;
+      padding: 0.85rem;
+    }
+
+    /* Pill shape for compact badges, grade tabs & sample buttons */
+    .sample-btn,
+    .grade-tab,
+    .att-area-btn {
+      border-radius: 9999px !important;
+    }
+
+    /* Subtle lift on interactive primary cards & buttons */
+    main button.bg-blue-600:hover,
+    #topHeader #fullscreenBtn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Compact floating corner radius for non-reading standalone modules */
+    #tachSection > div,
+    #shadowSection > div,
+    #attentionSection > div {
+      border-radius: 1.65rem !important;
+    }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
   <!-- Top Bar -->
-  <header id="topHeader" class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
-          Aa
+  <header id="topHeader" class="sticky top-0 z-30">
+    <!-- Tier 1: Brand + Centered Floating Pill Navigation + CTA -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-white/15 border border-amber-400/60 flex items-center justify-center shadow-sm">
+          <svg viewBox="0 0 36 28" class="w-7 h-5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 6C14 3.5 8 3 3 4.5V22.5C8 21 14 21.5 18 24V6Z" fill="#F0A500"/>
+            <path d="M18 6C22 3.5 28 3 33 4.5V22.5C28 21 22 21.5 18 24V6Z" fill="#E05A3A"/>
+            <path d="M18 6V24" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
+          </svg>
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">RahatOku — Akıcı Okuma Alanı</h1>
-          <p class="text-xs text-slate-500 hidden sm:block">Her düzeyde okuyucu için özelleştirilebilir, odaklı okuma deneyimi</p>
+          <h1 class="ro-brand-title text-lg font-extrabold leading-none tracking-tight">RahatOku</h1>
+          <p class="ro-brand-sub text-[11px] mt-0.5 hidden sm:block">Akıcı Okuma &amp; Dikkat Platformu</p>
         </div>
       </div>
 
-      <div class="hidden md:flex flex-col items-center justify-center text-center px-3">
-        <span class="text-[10px] uppercase tracking-[0.22em] text-slate-400 font-semibold leading-none">Hazırlayan</span>
-        <span class="text-lg font-semibold italic text-slate-700 leading-tight mt-0.5" style="font-family: 'Playfair Display', Georgia, serif;">Murat Gençtürk</span>
-      </div>
+      <!-- Center Floating Pill Dock -->
+      <nav aria-label="Ana Modüller" class="ro-nav-shell order-3 lg:order-2 w-full lg:w-auto flex items-center justify-center gap-1 rounded-full p-1">
+        <button id="navReadingBtn" type="button" class="flex-1 lg:flex-none px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full bg-white text-blue-700 shadow-sm transition whitespace-nowrap">
+          📖 Okuma
+        </button>
+        <button id="navTachBtn" type="button" class="flex-1 lg:flex-none px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full text-slate-600 hover:text-slate-900 transition whitespace-nowrap">
+          ⚡ Takistoskop
+        </button>
+        <button id="navShadowBtn" type="button" class="flex-1 lg:flex-none px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full text-slate-600 hover:text-slate-900 transition whitespace-nowrap">
+          👁️ Gölgeleme
+        </button>
+        <button id="navAttentionBtn" type="button" class="flex-1 lg:flex-none px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full text-slate-600 hover:text-slate-900 transition whitespace-nowrap">
+          🧠 Dikkat &amp; Algı
+        </button>
+      </nav>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-          <button id="navReadingBtn" type="button" class="px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-semibold rounded-lg bg-white text-blue-700 shadow-sm transition">
-            Okuma
+      <!-- Right: Author Pill + Fullscreen CTA -->
+      <div class="order-2 lg:order-3 flex items-center gap-2 shrink-0">
+        <div class="hidden xl:flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15">
+          <span class="ro-credit-label text-[9px] uppercase tracking-[0.18em] font-semibold">Hazırlayan</span>
+          <span class="ro-credit-name text-xs font-semibold italic" style="font-family: 'Playfair Display', Georgia, serif;">Murat Gençtürk</span>
+        </div>
+        <button id="fullscreenBtn" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full border transition whitespace-nowrap">
+          ⛶ Tam Ekran
+        </button>
+      </div>
+    </div>
+
+    <!-- Tier 2: Sleek Quick Action Strip -->
+    <div class="ro-subbar border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="toggleLibraryBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-full border transition">
+            📚 Çalışma Metinleri
           </button>
-          <button id="navTachBtn" type="button" class="px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
-            Takistoskop
-          </button>
-          <button id="navShadowBtn" type="button" class="px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
-            Gölgeleme
-          </button>
-          <button id="navAttentionBtn" type="button" class="px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
-            Dikkat &amp; Algı
+          <button id="toggleEditBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-full border transition">
+            ✏️ Metni Düzenle
           </button>
         </div>
-        <button id="toggleLibraryBtn" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
-          Çalışma Metinleri
-        </button>
-        <button id="toggleEditBtn" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
-          Metni Düzenle
-        </button>
-        <button id="fullscreenBtn" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 transition">
-          Tam Ekran
-        </button>
-        <button id="toggleControlsBtn" type="button" class="lg:hidden px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
-          Ayarlar
-        </button>
-        <button id="resetBtn" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100 transition">
-          Sıfırla
-        </button>
+        <div class="flex items-center gap-2">
+          <span class="xl:hidden text-[11px] text-amber-200/90 italic font-medium hidden sm:inline" style="font-family: 'Playfair Display', Georgia, serif;">Hazırlayan: Murat Gençtürk</span>
+          <button id="toggleControlsBtn" type="button" class="lg:hidden px-3 py-1 text-xs font-semibold rounded-full transition">
+            ⚙️ Ayarlar
+          </button>
+          <button id="resetBtn" type="button" class="px-3 py-1 text-xs font-medium rounded-full transition">
+            ↺ Sıfırla
+          </button>
+        </div>
       </div>
     </div>
   </header>
