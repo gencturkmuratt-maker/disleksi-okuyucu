@@ -2688,7 +2688,7 @@
       bellekPhase: 'stim',
       bellekTimerSec: 0,
       bellekTimerId: null,
-      bellekGridSel: new Set(),
+      bellekGridSel: [],
       bellekInputs: {},
       bellekVerbalIdx: 0,
       bellekScore: { ok: 0, err: 0 },
@@ -2734,7 +2734,7 @@
       if (attState.bellekTimerId) { clearTimeout(attState.bellekTimerId); attState.bellekTimerId = null; }
       if (attState.bellekRanTimerId) { clearInterval(attState.bellekRanTimerId); attState.bellekRanTimerId = null; }
       attState.bellekPhase = 'stim';
-      attState.bellekGridSel = new Set();
+      attState.bellekGridSel = [];
       attState.bellekInputs = {};
       attState.bellekVerbalIdx = 0;
       attState.bellekScore = { ok: 0, err: 0 };
@@ -3273,6 +3273,7 @@
     }
 
     function renderBellek() {
+      if (!Array.isArray(attState.bellekGridSel)) attState.bellekGridSel = [];
       const curCat = BELLEK_CATS.find(c => c.key === attState.bellekCat) || BELLEK_CATS[0];
       const exId = curCat.ids[attState.bellekIdx] || curCat.ids[0];
       const vis = BELLEK_VIS[exId];
@@ -3294,7 +3295,7 @@
             attState.bellekTimerSec = Number(b.dataset.btimer);
             if (attState.bellekTimerId) { clearTimeout(attState.bellekTimerId); attState.bellekTimerId = null; }
             if (attState.bellekTimerSec > 0 && attState.bellekPhase === 'stim') {
-              attState.bellekTimerId = setTimeout(() => { attState.bellekPhase = 'test'; renderAttention(); }, attState.bellekTimerSec * 1000);
+              attState.bellekTimerId = setTimeout(() => { attState.bellekPhase = 'test'; attState.bellekTimerId = null; renderAttention(); }, attState.bellekTimerSec * 1000);
             }
             renderAttention();
           });
@@ -3423,9 +3424,14 @@
             const gridColsCls = vis.cols === 2 ? 'grid-cols-2 max-w-xs' : 'grid-cols-3 max-w-md';
             latStage.innerHTML = `
               <div class="flex flex-col items-center gap-4 w-full">
-                <button id="bellekPeekBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600">
-                  👁️ Önceki Görselleri Gör
-                </button>
+                <div class="flex items-center gap-2 flex-wrap justify-center">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">
+                    Seçilen: ${attState.bellekGridSel.length} / ${vis.targets.length}
+                  </span>
+                  <button id="bellekPeekBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600">
+                    👁️ Önceki Görselleri Gör
+                  </button>
+                </div>
                 <div class="grid ${gridColsCls} gap-3 w-full">
                   ${vis.gridKeys.map((k, idx) => {
                     const sel = attState.bellekGridSel.includes(idx);
