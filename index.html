@@ -700,17 +700,174 @@
       font-size: 1.5rem !important;
       padding: 1.25rem !important;
     }
+
+    /* === Modern Home Hub (Option 2: Card Discovery + Focus Screen) === */
+    #roHomeHub {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(14, 77, 78, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(240, 165, 0, 0.14) 0%, transparent 32%),
+        radial-gradient(circle at 82% 85%, rgba(224, 90, 58, 0.10) 0%, transparent 34%),
+        #F7F3EA;
+    }
+    .ro-hub-card {
+      background: #FFFDF9;
+      border: 2px solid #E4DCCB;
+      border-radius: 2rem;
+      box-shadow: 0 10px 30px rgba(14, 77, 78, 0.06), 0 2px 6px rgba(28, 43, 43, 0.03);
+      transition: transform 0.2s cubic-bezier(.2,.8,.2,1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .ro-hub-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(14, 77, 78, 0.13);
+    }
+    .ro-hub-card:active {
+      transform: translateY(-1px) scale(0.99);
+    }
   </style>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&family=Quicksand:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
   </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+  <!-- Modern Home Hub (Card Discovery View) -->
+  <div id="roHomeHub" class="flex flex-col justify-between px-4 sm:px-8 py-8 sm:py-12">
+    <div class="max-w-5xl w-full mx-auto">
+      <!-- Hub Top Brand Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-[#0E4D4E] border-2 border-amber-400/80 flex items-center justify-center shadow-md">
+            <svg viewBox="0 0 36 28" class="w-8 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18 6C14 3.5 8 3 3 4.5V22.5C8 21 14 21.5 18 24V6Z" fill="#F0A500"/>
+              <path d="M18 6C22 3.5 28 3 33 4.5V22.5C28 21 22 21.5 18 24V6Z" fill="#E05A3A"/>
+              <path d="M18 6V24" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0E4D4E] leading-none tracking-tight">RahatOku</h1>
+            <p class="text-xs sm:text-sm text-[#5B6B6B] mt-1 font-medium">Disleksi Dostu Akıcı Okuma &amp; Dikkat Platformu</p>
+          </div>
+        </div>
+        <div class="flex flex-col items-center justify-center px-4 py-1.5 rounded-2xl bg-white/80 border border-[#E2D9C8] shadow-sm text-center">
+          <span class="text-[9px] uppercase tracking-[0.22em] font-bold text-[#E05A3A] leading-none">Hazırlayan</span>
+          <span class="text-sm font-semibold italic text-[#0E4D4E] mt-0.5" style="font-family: 'Playfair Display', Georgia, serif;">Murat Gençtürk</span>
+        </div>
+      </div>
+
+      <!-- Hero Copy -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-4 py-1 rounded-full bg-[#E6F3F2] border border-[#B5D9D7] text-[#0E4D4E] text-xs font-bold tracking-wide mb-3">
+          Hangi çalışmayla başlamak istersin?
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1C2B2B] leading-tight tracking-tight">
+          Her çocuk rahat ve akıcı okuyabilir
+        </h2>
+        <p class="text-sm sm:text-base text-[#5B6B6B] mt-3 leading-relaxed">
+          Öğrencinin seviyesine uygun bir modül seçin; odak ekranında dikkat dağıtmadan, tam ekran ve büyük puntolarla çalışın.
+        </p>
+      </div>
+
+      <!-- 4 Main Module Cards (2x2) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <button type="button" data-hub-go="reading" class="ro-hub-card text-left p-6 sm:p-7 flex flex-col gap-4 group hover:border-[#1F8A8C] cursor-pointer">
+          <div class="flex items-center justify-between">
+            <div class="w-14 h-14 rounded-2xl bg-[#E6F3F2] text-[#0E4D4E] flex items-center justify-center text-3xl shadow-sm group-hover:scale-110 transition">📖</div>
+            <span class="px-3 py-1 rounded-full bg-[#E6F3F2] text-[#0E4D4E] text-xs font-bold">250+ Metin</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-extrabold text-[#0E4D4E] mb-1.5">Okuma Stüdyosu</h3>
+            <p class="text-sm text-[#5B6B6B] leading-relaxed">
+              Hece hece, kelime kelime ve cümle cümle modlar; eş zamanlı Türkçe sesli takip, hece birleştirme, 1.–4. sınıf metinleri, Kelime Ayırma ve Çift Hikâye.
+            </p>
+          </div>
+          <div class="mt-auto pt-2 flex items-center gap-1.5 text-sm font-bold text-[#1F8A8C]">
+            <span>Çalışmaya Başla</span>
+            <span class="group-hover:translate-x-1 transition">→</span>
+          </div>
+        </button>
+
+        <button type="button" data-hub-go="tach" class="ro-hub-card text-left p-6 sm:p-7 flex flex-col gap-4 group hover:border-[#F0A500] cursor-pointer">
+          <div class="flex items-center justify-between">
+            <div class="w-14 h-14 rounded-2xl bg-[#FEF5DF] text-[#B45309] flex items-center justify-center text-3xl shadow-sm group-hover:scale-110 transition">⚡</div>
+            <span class="px-3 py-1 rounded-full bg-[#FEF5DF] text-[#B45309] text-xs font-bold">1–9 Harf · 12 sn</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-extrabold text-[#0E4D4E] mb-1.5">Takistoskop</h3>
+            <p class="text-sm text-[#5B6B6B] leading-relaxed">
+              Hızlı görsel algı ve kelime tanıma. 1–9 harf/ses seçici, okuduğunu yazma modu, canlı doğru/yanlış sayacı ve tam ekranda 320 px dev punto.
+            </p>
+          </div>
+          <div class="mt-auto pt-2 flex items-center gap-1.5 text-sm font-bold text-[#D97706]">
+            <span>Çalışmaya Başla</span>
+            <span class="group-hover:translate-x-1 transition">→</span>
+          </div>
+        </button>
+
+        <button type="button" data-hub-go="shadow" class="ro-hub-card text-left p-6 sm:p-7 flex flex-col gap-4 group hover:border-[#E05A3A] cursor-pointer">
+          <div class="flex items-center justify-between">
+            <div class="w-14 h-14 rounded-2xl bg-[#FCECE7] text-[#E05A3A] flex items-center justify-center text-3xl shadow-sm group-hover:scale-110 transition">👁️</div>
+            <span class="px-3 py-1 rounded-full bg-[#FCECE7] text-[#E05A3A] text-xs font-bold">10–450 K/dk</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-extrabold text-[#0E4D4E] mb-1.5">Gölgeleme</h3>
+            <p class="text-sm text-[#5B6B6B] leading-relaxed">
+              Akıcı okuma ritmi ve göz takibi. Çok yavaş hız seçenekleri, çift hikâyede sadece okunanı gizleme modu ve anlama soruları.
+            </p>
+          </div>
+          <div class="mt-auto pt-2 flex items-center gap-1.5 text-sm font-bold text-[#E05A3A]">
+            <span>Çalışmaya Başla</span>
+            <span class="group-hover:translate-x-1 transition">→</span>
+          </div>
+        </button>
+
+        <button type="button" data-hub-go="attention" class="ro-hub-card text-left p-6 sm:p-7 flex flex-col gap-4 group hover:border-[#0E4D4E] cursor-pointer">
+          <div class="flex items-center justify-between">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-3xl shadow-sm group-hover:scale-110 transition">🧠</div>
+            <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">16+ Modül · 500+ Etkinlik</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-extrabold text-[#0E4D4E] mb-1.5">Dikkat &amp; Algı</h3>
+            <p class="text-sm text-[#5B6B6B] leading-relaxed">
+              Lateralleşme (önden &amp; arkası dönük), Bellek, Ayrıntıyı Algılama, Görsel Hafıza, Mekânsal Algı, Harfleri Tanılama, Topu Takip Et, Yol Takibi ve daha fazlası.
+            </p>
+          </div>
+          <div class="mt-auto pt-2 flex items-center gap-1.5 text-sm font-bold text-[#0E4D4E]">
+            <span>Çalışmaya Başla</span>
+            <span class="group-hover:translate-x-1 transition">→</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Compact Stats Footer Strip -->
+      <div class="mt-8 grid grid-cols-3 gap-3 max-w-2xl mx-auto text-center">
+        <div class="rounded-2xl bg-white/75 border border-[#E2D9C8] py-3 px-2">
+          <div class="text-lg sm:text-xl font-extrabold text-[#0E4D4E]">250+</div>
+          <div class="text-[11px] font-semibold text-[#5B6B6B]">Okuma Metni</div>
+        </div>
+        <div class="rounded-2xl bg-white/75 border border-[#E2D9C8] py-3 px-2">
+          <div class="text-lg sm:text-xl font-extrabold text-[#E05A3A]">500+</div>
+          <div class="text-[11px] font-semibold text-[#5B6B6B]">Dikkat Etkinliği</div>
+        </div>
+        <div class="rounded-2xl bg-white/75 border border-[#E2D9C8] py-3 px-2">
+          <div class="text-lg sm:text-xl font-extrabold text-[#1F8A8C]">%100</div>
+          <div class="text-[11px] font-semibold text-[#5B6B6B]">Ücretsiz &amp; Çevrimdışı</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl w-full mx-auto text-center mt-8 text-xs text-[#5B6B6B]/80">
+      RahatOku · Açık Kaynak Eğitim Platformu · rahatoku.com.tr
+    </div>
+  </div>
+
 
   <!-- Top Bar -->
-  <header id="topHeader" class="sticky top-0 z-30">
+  <header id="topHeader" class="hidden sticky top-0 z-30">
     <!-- Tier 1: Brand + Centered Floating Pill Navigation + CTA -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand -->
-      <div class="flex items-center gap-3 shrink-0">
+      <!-- Back to Home + Brand -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="roGoHomeBtn" type="button" title="Ana Sayfaya Dön" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition whitespace-nowrap">
+          ← Ana Sayfa
+        </button>
         <div class="w-10 h-10 rounded-2xl bg-white/15 border border-amber-400/60 flex items-center justify-center shadow-sm">
           <svg viewBox="0 0 36 28" class="w-7 h-5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M18 6C14 3.5 8 3 3 4.5V22.5C8 21 14 21.5 18 24V6Z" fill="#F0A500"/>
@@ -778,7 +935,7 @@
   <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg max-w-xs"></div>
 
   <!-- Main Workspace -->
-  <main id="mainWorkspace" class="max-w-7xl w-full mx-auto px-4 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+  <main id="mainWorkspace" class="hidden max-w-7xl w-full mx-auto px-4 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
     <!-- Left Controls Panel -->
     <aside id="controlsPanel" class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-5">
@@ -1881,10 +2038,16 @@
           document.getElementById('libraryBox')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
         const stepUnspaced = (delta) => {
-          const curIdx = UNSPACED_TEXTS.findIndex(u => u.text === state.text || (state.activeTextTitle && u.title === state.activeTextTitle));
+          const curNoSpace = (state.text || '').replace(/\s+/g, '');
+          const curIdx = UNSPACED_TEXTS.findIndex(u => {
+            const s = (u.spaced || u.text || '');
+            return (state.activeTextTitle && u.title === state.activeTextTitle) ||
+                   s === state.text ||
+                   s.replace(/\s+/g, '') === curNoSpace;
+          });
           const nextIdx = ((curIdx >= 0 ? curIdx : 0) + delta + UNSPACED_TEXTS.length) % UNSPACED_TEXTS.length;
           const item = UNSPACED_TEXTS[nextIdx];
-          state.text = item.text;
+          state.text = item.spaced || item.text || '';
           state.activeTextTitle = item.title;
           state.activeQuestions = item.questions || null;
           state.quizAnswers = {};
@@ -1895,6 +2058,14 @@
         document.getElementById('exPrevTextBtn')?.addEventListener('click', () => stepUnspaced(-1));
         document.getElementById('exNextTextBtn')?.addEventListener('click', () => stepUnspaced(1));
         document.getElementById('toggleSpacesBtn').addEventListener('click', () => {
+          if (!state.unspacedShowSpaces && !/\s/.test((state.text || '').trim())) {
+            const curNoSpace = (state.text || '').replace(/\s+/g, '');
+            const matched = UNSPACED_TEXTS.find(u => (u.spaced || u.text || '').replace(/\s+/g, '') === curNoSpace);
+            if (matched && matched.spaced) {
+              state.text = matched.spaced;
+              textInput.value = state.text;
+            }
+          }
           state.unspacedShowSpaces = !state.unspacedShowSpaces;
           renderAll();
         });
@@ -8524,6 +8695,39 @@
         renderAttention();
       });
     }
+
+    // =========================
+    // HOME HUB <-> FOCUS WORKSPACE NAVIGATION
+    // =========================
+    const roHomeHub = document.getElementById('roHomeHub');
+    const roGoHomeBtn = document.getElementById('roGoHomeBtn');
+
+    function showHomeHub() {
+      if (typeof stopSyncRead === 'function') stopSyncRead();
+      if (typeof clearTachTimers === 'function') clearTachTimers();
+      if (typeof stopShadowTimer === 'function') stopShadowTimer();
+      if (typeof stopRanTimer === 'function') stopRanTimer();
+      roHomeHub?.classList.remove('hidden');
+      topHeader?.classList.add('hidden');
+      mainWorkspace?.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openFocusModule(mod) {
+      roHomeHub?.classList.add('hidden');
+      topHeader?.classList.remove('hidden');
+      mainWorkspace?.classList.remove('hidden');
+      if (mod === 'reading') navReadingBtn?.click();
+      else if (mod === 'tach') navTachBtn?.click();
+      else if (mod === 'shadow') navShadowBtn?.click();
+      else if (mod === 'attention') navAttentionBtn?.click();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    roGoHomeBtn?.addEventListener('click', showHomeHub);
+    document.querySelectorAll('[data-hub-go]').forEach(card => {
+      card.addEventListener('click', () => openFocusModule(card.dataset.hubGo));
+    });
 
     // Init
     textInput.value = state.text;
