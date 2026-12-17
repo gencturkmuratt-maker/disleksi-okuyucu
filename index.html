@@ -647,7 +647,7 @@
             <label for="fontSizeRange">Yazı Boyutu</label>
             <span id="fontSizeVal" class="text-blue-600 font-semibold">22 px</span>
           </div>
-          <input id="fontSizeRange" type="range" min="16" max="64" step="1" value="22" class="w-full cursor-pointer" />
+          <input id="fontSizeRange" type="range" min="16" max="120" step="1" value="22" class="w-full cursor-pointer" />
         </div>
 
         <div>
@@ -758,10 +758,18 @@
 
             <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/80 cursor-pointer transition">
               <div>
-                <div class="text-sm font-medium text-slate-800">Satır Takip Vurgusu</div>
-                <div class="text-xs text-slate-500">Okunan satırın arka planını belirginleştirir</div>
+                <div class="text-sm font-medium text-slate-800">Cümle Takip Vurgusu</div>
+                <div class="text-xs text-slate-500">Okunan cümlenin arka planını belirginleştirir</div>
               </div>
               <input id="lineTrackToggle" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" />
+            </label>
+
+            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/80 cursor-pointer transition">
+              <div>
+                <div class="text-sm font-medium text-slate-800">Satır Takip Vurgusu</div>
+                <div class="text-xs text-slate-500">Sadece o anki tek satırı şerit hâlinde vurgular</div>
+              </div>
+              <input id="realLineTrackToggle" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" />
             </label>
 
             <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/80 cursor-pointer transition">
@@ -893,6 +901,9 @@
             <button id="syncPrevStepBtn" type="button" title="Önceki hece / kelime / cümle" class="px-2.5 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-slate-200 transition">◀</button>
             <button id="syncNextStepBtn" type="button" title="Sonraki hece / kelime / cümle" class="px-2.5 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-slate-200 border-l border-slate-200 transition">İlerle ▶</button>
           </div>
+          <select id="syncVoiceSelect" title="Okuma sesi seç" class="max-w-[170px] px-2 py-1 text-[11px] font-semibold rounded-full border border-slate-200 bg-white text-slate-700 outline-none">
+            <option value="">Otomatik Türkçe Ses</option>
+          </select>
           <button id="syncTestBtn" type="button" title="Sesi test et" class="px-2.5 py-1.5 text-xs font-semibold rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition">
             🔔 Ses Test
           </button>
@@ -923,6 +934,7 @@
         </button>
         <div id="focusScrimTop" class="ro-focus-scrim hidden" style="top:0; height:0;"></div>
         <div id="focusScrimBottom" class="ro-focus-scrim hidden" style="top:0; height:0;"></div>
+        <div id="roRealLineBand" class="hidden pointer-events-none absolute left-0 right-0 z-[5] transition-all duration-75" style="top:0; height:38px; background: rgba(31, 138, 140, 0.14); border-top: 2px solid rgba(31, 138, 140, 0.45); border-bottom: 2px solid rgba(31, 138, 140, 0.45);"></div>
         <div id="readingRuler" class="reading-ruler hidden flex items-center justify-end pr-2" style="top: 40px; height: 42px;">
           <button id="rulerHandle" type="button" aria-label="Cetveli sürükle" class="pointer-events-auto touch-none select-none w-8 h-7 rounded-full bg-amber-500/90 text-white shadow flex items-center justify-center text-xs font-bold cursor-ns-resize">
             ⇅
@@ -2113,11 +2125,11 @@
     fullscreenBtn.addEventListener('click', enterFullscreen);
     exitFullscreenBtn.addEventListener('click', exitFullscreen);
     fsFontDownBtn.addEventListener('click', () => {
-      state.fontSize = Math.max(16, state.fontSize - 2);
+      state.fontSize = Math.max(16, state.fontSize - 6);
       renderAll();
     });
     fsFontUpBtn.addEventListener('click', () => {
-      state.fontSize = Math.min(34, state.fontSize + 2);
+      state.fontSize = Math.min(120, state.fontSize + 6);
       renderAll();
     });
 
@@ -6153,6 +6165,7 @@
       focusWindow: false,
       wordTrack: false,
       lineTrack: false,
+      realLineTrack: false,
       sylBlend: false,
       similarLetters: false,
       punctPause: false,
@@ -6251,10 +6264,28 @@
       focusScrimBottom.style.height = `${Math.max(0, rect.height - botTop)}px`;
     }
 
+    const realLineTrackToggle = document.getElementById('realLineTrackToggle');
+    const roRealLineBand = document.getElementById('roRealLineBand');
+
+    function updateRealLineBandAtY(clientY, customH = null) {
+      if (!roAssist.realLineTrack || !roRealLineBand || !readerContent.parentElement) {
+        roRealLineBand?.classList.add('hidden');
+        return;
+      }
+      const box = readerContent.parentElement;
+      const rect = box.getBoundingClientRect();
+      const h = customH ? Math.max(24, customH + 8) : Math.max(30, (state.fontSize || 22) * (state.lineHeight || 1.7));
+      const relTop = Math.max(0, Math.min(rect.height - h, clientY - rect.top - h / 2));
+      roRealLineBand.classList.remove('hidden');
+      roRealLineBand.style.top = `${relTop}px`;
+      roRealLineBand.style.height = `${h}px`;
+    }
+
     function centerFocusOnElement(el) {
-      if (!roAssist.focusWindow || !el) return;
+      if (!el) return;
       const r = el.getBoundingClientRect();
-      updateFocusWindowAtY(r.top + r.height / 2);
+      if (roAssist.focusWindow) updateFocusWindowAtY(r.top + r.height / 2);
+      if (roAssist.realLineTrack) updateRealLineBandAtY(r.top + r.height / 2, r.height);
     }
 
     function enhanceReaderWithAssistants() {
@@ -6398,10 +6429,28 @@
     }
 
     const syncStatusText = document.getElementById('syncStatusText');
+    const syncVoiceSelect = document.getElementById('syncVoiceSelect');
     let roVoices = [];
+    function scoreTrVoice(v) {
+      const n = (v.name || '').toLowerCase();
+      const l = (v.lang || '').toLowerCase();
+      if (!l.startsWith('tr') && !/turk/.test(n)) return -1;
+      let s = 1;
+      if (/natural|neural|online|wavenet|emel|ahmet|google/.test(n)) s += 10;
+      if (l === 'tr-tr') s += 3;
+      if (!v.localService) s += 2;
+      return s;
+    }
     function refreshRoVoices() {
       if (!('speechSynthesis' in window)) return;
       roVoices = window.speechSynthesis.getVoices() || [];
+      if (syncVoiceSelect) {
+        const prev = syncVoiceSelect.value;
+        const trList = roVoices.filter(v => scoreTrVoice(v) >= 0).sort((a, b) => scoreTrVoice(b) - scoreTrVoice(a));
+        syncVoiceSelect.innerHTML = `<option value="">En Net Türkçe Ses (Oto)</option>` +
+          trList.map(v => `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name.replace(/Microsoft |Google /g, ''))}</option>`).join('');
+        if (prev && trList.some(v => v.name === prev)) syncVoiceSelect.value = prev;
+      }
     }
     if ('speechSynthesis' in window) {
       refreshRoVoices();
@@ -6409,9 +6458,13 @@
     }
     function pickTurkishVoice() {
       if (!roVoices.length && 'speechSynthesis' in window) refreshRoVoices();
-      return roVoices.find(v => (v.lang || '').toLowerCase().startsWith('tr'))
-          || roVoices.find(v => /turk/i.test(v.name || ''))
-          || null;
+      const chosenName = syncVoiceSelect?.value || '';
+      if (chosenName) {
+        const found = roVoices.find(v => v.name === chosenName);
+        if (found) return found;
+      }
+      const trList = roVoices.filter(v => scoreTrVoice(v) >= 0).sort((a, b) => scoreTrVoice(b) - scoreTrVoice(a));
+      return trList[0] || null;
     }
     function setSyncStatus(msg, isWarn = false) {
       if (!syncStatusText) return;
@@ -6470,7 +6523,8 @@
             const utt = new SpeechSynthesisUtterance(speakText);
             if (trVoice) utt.voice = trVoice;
             utt.lang = 'tr-TR';
-            utt.volume = 1;
+            utt.volume = 1.0;
+            utt.pitch = 1.0;
             utt.rate = u.kind === 'syl' ? Math.max(0.65, rate * 0.9) : rate;
             let done = false;
             const finish = () => { if (done) return; done = true; advance(); };
@@ -6508,6 +6562,14 @@
     focusWindowToggle?.addEventListener('change', e => { roAssist.focusWindow = e.target.checked; enhanceReaderWithAssistants(); });
     wordTrackToggle?.addEventListener('change', e => { roAssist.wordTrack = e.target.checked; renderText(); });
     lineTrackToggle?.addEventListener('change', e => { roAssist.lineTrack = e.target.checked; renderText(); });
+    realLineTrackToggle?.addEventListener('change', e => {
+      roAssist.realLineTrack = e.target.checked;
+      if (!roAssist.realLineTrack) roRealLineBand?.classList.add('hidden');
+      else {
+        const box = readerContent.parentElement;
+        if (box) updateRealLineBandAtY(box.getBoundingClientRect().top + 90);
+      }
+    });
     sylBlendToggle?.addEventListener('change', e => {
       roAssist.sylBlend = e.target.checked;
       syllableBlendBar.classList.toggle('hidden', !roAssist.sylBlend);
@@ -6521,7 +6583,7 @@
     syllableBlendReplayBtn?.addEventListener('click', () => { if (roAssist.lastBlendWord) showSyllableBlend(roAssist.lastBlendWord); });
 
     // Track pointer for Focus Window
-    readerContent.parentElement?.addEventListener('mousemove', e => { if (roAssist.focusWindow) updateFocusWindowAtY(e.clientY); });
+    readerContent.parentElement?.addEventListener('mousemove', e => { if (roAssist.focusWindow) updateFocusWindowAtY(e.clientY); if (roAssist.realLineTrack) updateRealLineBandAtY(e.clientY); });
     readerContent.parentElement?.addEventListener('touchmove', e => {
       if (roAssist.focusWindow && e.touches[0]) updateFocusWindowAtY(e.touches[0].clientY);
     }, { passive: true });
