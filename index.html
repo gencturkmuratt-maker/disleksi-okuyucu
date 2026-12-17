@@ -917,13 +917,13 @@
         </div>
       </div>
 
-      <!-- Hece Birleştirme Mini Sahnesi -->
-      <div id="syllableBlendBar" class="hidden mb-3 rounded-2xl border-2 border-amber-300 bg-amber-50/90 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Hece Birleştirme:</span>
-          <div id="syllableBlendDisplay" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-wide flex items-center gap-1.5 flex-wrap"></div>
+      <!-- Hece Birleştirme Sahnesi -->
+      <div id="syllableBlendBar" class="hidden mb-4 rounded-3xl border-2 border-amber-300 bg-amber-50/95 px-5 py-4 flex flex-wrap items-center justify-between gap-4 shadow-md">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900 bg-amber-200/70 px-3 py-1 rounded-full">Hece Birleştirme</span>
+          <div id="syllableBlendDisplay" class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-wide flex items-center gap-2 flex-wrap leading-none"></div>
         </div>
-        <button id="syllableBlendReplayBtn" type="button" class="px-3 py-1 text-xs font-bold rounded-full bg-white border border-amber-300 text-amber-800 hover:bg-amber-100 transition">
+        <button id="syllableBlendReplayBtn" type="button" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-full bg-white border-2 border-amber-300 text-amber-900 hover:bg-amber-100 shadow-sm transition">
           ↻ Tekrar Birleştir
         </button>
       </div>
@@ -6229,18 +6229,27 @@
         syllableBlendDisplay.innerHTML = `<span class="px-3 py-1 rounded-xl bg-white border border-amber-200 text-teal-900">${escapeHtml(clean)}</span>`;
         return;
       }
-      // Step 1: separated colored syllables
-      const colors = ['text-teal-800 bg-teal-50 border-teal-200', 'text-orange-700 bg-orange-50 border-orange-200'];
-      syllableBlendDisplay.innerHTML = syls.map((s, i) =>
-        `<span class="px-2.5 py-0.5 rounded-xl border ${colors[i % 2]}">${escapeHtml(s)}</span>`
-      ).join('<span class="text-amber-500 font-black">·</span>');
-      // Step 2: blend smoothly into whole word
+      // Step 1: big separated colored syllables
+      const pillColors = [
+        'text-teal-900 bg-teal-100 border-teal-400',
+        'text-orange-800 bg-orange-100 border-orange-400'
+      ];
+      const textColors = ['text-teal-800', 'text-orange-600'];
+      const pillsHtml = syls.map((s, i) =>
+        `<span class="px-4 py-1.5 rounded-2xl border-2 shadow-sm ${pillColors[i % 2]}">${escapeHtml(s)}</span>`
+      ).join('<span class="text-amber-500 font-black text-3xl">·</span>');
+      syllableBlendDisplay.innerHTML = pillsHtml;
+
+      // Step 2: keep separated syllables BIG and COLORFUL + show joined word BIG and COLORFUL too
+      const joinedColoredHtml = syls.map((s, i) =>
+        `<span class="${textColors[i % 2]}">${escapeHtml(s)}</span>`
+      ).join('');
       const t = setTimeout(() => {
         syllableBlendDisplay.innerHTML = `
-          <span class="text-sm text-slate-500 font-semibold">${syls.map(escapeHtml).join('·')}</span>
-          <span class="text-amber-600 font-black mx-1">→</span>
-          <span class="px-3.5 py-1 rounded-xl bg-teal-800 text-white shadow-sm">${escapeHtml(clean)}</span>`;
-      }, 750);
+          <div class="flex items-center gap-2 flex-wrap">${pillsHtml}</div>
+          <span class="text-amber-600 font-black text-3xl sm:text-4xl mx-1">→</span>
+          <span class="px-5 py-1.5 rounded-2xl bg-white border-2 border-teal-500 shadow-sm tracking-normal">${joinedColoredHtml}</span>`;
+      }, 1800);
       roAssist.blendTimers.push(t);
     }
 
