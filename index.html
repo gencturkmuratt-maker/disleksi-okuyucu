@@ -217,12 +217,12 @@
       color: #1C2B2B !important;
       font-weight: 700;
     }
-    #topHeader #fullscreenBtn {
+    #fullscreenBtn {
       background: var(--brand-coral) !important;
-      border-color: var(--brand-coral) !important;
+      border-color: rgba(255, 255, 255, 0.5) !important;
       color: #FFFFFF !important;
       font-weight: 600;
-      box-shadow: 0 2px 10px rgba(224, 90, 58, 0.3);
+      box-shadow: 0 4px 14px rgba(224, 90, 58, 0.32);
     }
     #topHeader #fullscreenBtn:hover {
       background: #C94C2E !important;
@@ -570,9 +570,7 @@
           <span class="ro-credit-label text-[9px] uppercase tracking-[0.22em] font-semibold leading-none">Hazırlayan</span>
           <span class="ro-credit-name text-[13px] font-semibold italic leading-snug mt-0.5 whitespace-nowrap" style="font-family: 'Playfair Display', Georgia, serif;">Murat Gençtürk</span>
         </div>
-        <button id="fullscreenBtn" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full border transition whitespace-nowrap">
-          ⛶ Tam Ekran
-        </button>
+
       </div>
     </div>
 
@@ -887,6 +885,9 @@
           <button id="syncPlayBtn" type="button" class="px-3.5 py-1.5 text-xs font-bold rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">
             🔊 Eş Zamanlı Oku
           </button>
+          <button id="syncTestBtn" type="button" title="Sesi test et" class="px-2.5 py-1.5 text-xs font-semibold rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition">
+            🔔 Ses Test
+          </button>
           <button id="syncPauseBtn" type="button" class="hidden px-3 py-1.5 text-xs font-bold rounded-full bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition">
             ⏸ Duraklat
           </button>
@@ -908,7 +909,10 @@
         </button>
       </div>
 
-      <div id="readerContainer" class="reader-surface relative rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-10 min-h-[460px] overflow-hidden select-text">
+      <div id="readerContainer" class="reader-surface relative rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-10 pt-14 sm:pt-12 min-h-[460px] overflow-hidden select-text">
+        <button id="fullscreenBtn" type="button" title="Tam Ekran Okuma" class="absolute top-3.5 right-3.5 z-20 px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full bg-[#E05A3A] hover:bg-[#C94C2E] text-white shadow-md border border-white/40 transition whitespace-nowrap">
+          ⛶ Tam Ekran
+        </button>
         <div id="focusScrimTop" class="ro-focus-scrim hidden" style="top:0; height:0;"></div>
         <div id="focusScrimBottom" class="ro-focus-scrim hidden" style="top:0; height:0;"></div>
         <div id="readingRuler" class="reading-ruler hidden flex items-center justify-end pr-2" style="top: 40px; height: 42px;">
@@ -6512,6 +6516,30 @@
       syncControlUi();
     });
     syncStopBtn?.addEventListener('click', stopSyncRead);
+    document.getElementById('syncTestBtn')?.addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) {
+        setSyncStatus('Tarayıcınız sesli okumayı desteklemiyor.', true);
+        return;
+      }
+      refreshRoVoices();
+      const trVoice = pickTurkishVoice();
+      window.speechSynthesis.cancel();
+      setTimeout(() => {
+        window.speechSynthesis.resume();
+        const utt = new SpeechSynthesisUtterance('Merhaba, eş zamanlı sesli okuma çalışıyor.');
+        if (trVoice) utt.voice = trVoice;
+        utt.lang = 'tr-TR';
+        utt.rate = 0.9;
+        utt.volume = 1;
+        setSyncStatus(
+          trVoice
+            ? `🔊 Ses testi gönderildi (${trVoice.name})`
+            : '⚠️ Türkçe ses bulunamadı — Windows: Ayarlar → Saat ve Dil → Konuşma → Türkçe ses ekleyin',
+          !trVoice
+        );
+        window.speechSynthesis.speak(utt);
+      }, 60);
+    });
 
     // Hook enhanceReaderWithAssistants into renderText cleanly
     const _origRenderText = renderText;
