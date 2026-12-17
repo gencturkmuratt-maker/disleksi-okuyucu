@@ -785,7 +785,7 @@
                 <div class="text-sm font-medium text-slate-800">Noktalama İşaretlerinde Duraklama</div>
                 <div class="text-xs text-slate-500">., , ve ? işaretlerinde sesli okumayı duraklatır</div>
               </div>
-              <input id="punctPauseToggle" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" checked />
+              <input id="punctPauseToggle" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" />
             </label>
           </div>
         </div>
@@ -6155,7 +6155,7 @@
       lineTrack: false,
       sylBlend: false,
       similarLetters: false,
-      punctPause: true,
+      punctPause: false,
       playing: false,
       paused: false,
       currentIdx: 0,
@@ -6450,7 +6450,7 @@
       u.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       centerFocusOnElement(u.el);
 
-      const rate = Number(speechRate?.value || 0.85);
+      const rate = Number(speechRateRange?.value || state.speechRate || 0.85);
       const advance = () => {
         if (!roAssist.playing || roAssist.paused) return;
         roAssist.currentIdx += 1;
