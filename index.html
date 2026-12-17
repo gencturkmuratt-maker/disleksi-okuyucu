@@ -786,17 +786,12 @@
       <div>
         <label for="fontSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Yazı Tipi</label>
         <select id="fontSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-          <option value="'Andika', sans-serif">Andika (İlkokul · Tam Türkçe)</option>
-          <option value="'Nunito', sans-serif">Nunito (Yuvarlak · Tam Türkçe)</option>
-          <option value="'Quicksand', sans-serif">Quicksand (Yumuşak · Tam Türkçe)</option>
-          <option value="'Open Sans', sans-serif">Open Sans (Net · Tam Türkçe)</option>
-          <option value="'Source Sans 3', sans-serif">Source Sans 3 (Eğitim · Tam Türkçe)</option>
-          <option value="'Lexend', sans-serif">Lexend (Okuma Odaklı)</option>
-          <option value="'OpenDyslexic', sans-serif">OpenDyslexic (Disleksi Yazı Tipi)</option>
-          <option value="'Atkinson Hyperlegible', sans-serif">Atkinson Hyperlegible (Yüksek Ayırt Edicilik)</option>
-          <option value="Verdana, Geneva, sans-serif">Verdana (Geniş Harfler)</option>
-          <option value="'Comic Sans MS', 'Chalkboard SE', sans-serif">Comic Sans (Tek Katlı a/g)</option>
-          <option value="'Inter', system-ui, sans-serif">Inter (Standart)</option>
+          <option value="'Andika', sans-serif">İlkokul Yazısı (a, g Net)</option>
+          <option value="'Nunito', sans-serif">Yuvarlak Yazı (Türkçe Net)</option>
+          <option value="'Lexend', sans-serif">Okuma Yazısı (Sade)</option>
+          <option value="'OpenDyslexic', sans-serif">Disleksi Özel Yazı</option>
+          <option value="Verdana, Geneva, sans-serif">Geniş ve Açık Yazı</option>
+          <option value="'Comic Sans MS', 'Chalkboard SE', sans-serif">El Yazısı Tarzı</option>
         </select>
       </div>
 
@@ -3555,52 +3550,43 @@
         }));
         return;
       }
-      if (attState.area === 'vismem') {
-        latExerciseTabs.innerHTML = VISMEM_DATA.map((ex, i) => {
-          const active = i === attState.vmIdx;
-          return `<button type="button" data-vmidx="${i}" title="${escapeHtml(ex.title)}" class="w-8 h-8 text-xs font-bold rounded-full border transition ${active ? 'bg-teal-800 text-white border-teal-800 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-teal-50'}">${i + 1}</button>`;
+      const buildLeveledTabs = (dataArr, curIdx, attr, onPick) => {
+        const curLvl = (dataArr[curIdx] || dataArr[0]).level;
+        const lvls = ['Kolay','Orta','Zor'].filter(l => dataArr.some(x => x.level === l));
+        const lvlBtns = lvls.map(l => {
+          const act = l === curLvl;
+          const ic = l === 'Kolay' ? '🟢' : (l === 'Orta' ? '🟡' : '🔴');
+          return `<button type="button" data-lvljump="${l}" class="px-3 py-1 text-xs font-bold rounded-full border transition ${act ? 'bg-teal-800 text-white border-teal-800 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-teal-50'}">${ic} ${l}</button>`;
         }).join('');
-        latExerciseTabs.querySelectorAll('[data-vmidx]').forEach(b => b.addEventListener('click', () => {
-          attState.vmIdx = Number(b.dataset.vmidx);
-          resetLatSelections();
-          renderAttention();
+        const idxs = dataArr.map((x, i) => ({ x, i })).filter(o => o.x.level === curLvl);
+        const pageBtns = idxs.map(({ x, i }, k) => {
+          const act = i === curIdx;
+          const lbl = x.letter ? x.letter : (k + 1);
+          return `<button type="button" data-${attr}="${i}" class="min-w-[2rem] h-8 px-1.5 text-xs font-bold rounded-full border transition ${act ? 'bg-amber-500 text-white border-amber-500 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'}">${lbl}</button>`;
+        }).join('');
+        latExerciseTabs.innerHTML = `<div class="flex flex-col gap-2 w-full"><div class="flex flex-wrap gap-1.5">${lvlBtns}</div><div class="flex flex-wrap gap-1.5">${pageBtns}</div></div>`;
+        latExerciseTabs.querySelectorAll('[data-lvljump]').forEach(b => b.addEventListener('click', () => {
+          const first = dataArr.findIndex(x => x.level === b.dataset.lvljump);
+          if (first >= 0) { onPick(first); resetLatSelections(); renderAttention(); }
         }));
+        latExerciseTabs.querySelectorAll(`[data-${attr}]`).forEach(b => b.addEventListener('click', () => {
+          onPick(Number(b.dataset[attr])); resetLatSelections(); renderAttention();
+        }));
+      };
+      if (attState.area === 'vismem') {
+        buildLeveledTabs(VISMEM_DATA, attState.vmIdx, 'vmidx', i => { attState.vmIdx = i; });
         return;
       }
       if (attState.area === 'colgrid') {
-        latExerciseTabs.innerHTML = COLGRID_DATA.map((ex, i) => {
-          const active = i === attState.cgIdx;
-          return `<button type="button" data-cgidx="${i}" title="${ex.n}x${ex.n}" class="px-2.5 h-8 text-xs font-bold rounded-full border transition ${active ? 'bg-amber-500 text-white border-amber-500 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'}">${i + 1} (${ex.n}×${ex.n})</button>`;
-        }).join('');
-        latExerciseTabs.querySelectorAll('[data-cgidx]').forEach(b => b.addEventListener('click', () => {
-          attState.cgIdx = Number(b.dataset.cgidx);
-          resetLatSelections();
-          renderAttention();
-        }));
+        buildLeveledTabs(COLGRID_DATA, attState.cgIdx, 'cgidx', i => { attState.cgIdx = i; });
         return;
       }
       if (attState.area === 'letterid') {
-        latExerciseTabs.innerHTML = LETTERID_DATA.map((ex, i) => {
-          const active = i === attState.liIdx;
-          return `<button type="button" data-liidx="${i}" class="w-8 h-8 text-sm font-extrabold rounded-full border transition ${active ? 'bg-teal-800 text-white border-teal-800 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-teal-50'}">${ex.letter}</button>`;
-        }).join('');
-        latExerciseTabs.querySelectorAll('[data-liidx]').forEach(b => b.addEventListener('click', () => {
-          attState.liIdx = Number(b.dataset.liidx);
-          resetLatSelections();
-          renderAttention();
-        }));
+        buildLeveledTabs(LETTERID_DATA, attState.liIdx, 'liidx', i => { attState.liIdx = i; });
         return;
       }
       if (attState.area === 'letteraware') {
-        latExerciseTabs.innerHTML = LETTERAWARE_DATA.map((ex, i) => {
-          const active = i === attState.laIdx;
-          return `<button type="button" data-laidx="${i}" class="w-8 h-8 text-sm font-extrabold rounded-full border transition ${active ? 'bg-purple-700 text-white border-purple-700 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-purple-50'}">${ex.letter}</button>`;
-        }).join('');
-        latExerciseTabs.querySelectorAll('[data-laidx]').forEach(b => b.addEventListener('click', () => {
-          attState.laIdx = Number(b.dataset.laidx);
-          resetLatSelections();
-          renderAttention();
-        }));
+        buildLeveledTabs(LETTERAWARE_DATA, attState.laIdx, 'laidx', i => { attState.laIdx = i; });
         return;
       }
       latExerciseTabs.querySelectorAll('.lat-tab-btn').forEach(btn => {
@@ -8158,16 +8144,7 @@
     // =========================
     // NEW MODULE 1: GÖRSEL HAFIZA EŞLEŞTİRME (Symbol ↔ Number/Letter Memory Coding)
     // =========================
-    const VISMEM_DATA = [
-      { title: 'Sporcular & Rakamlar', pairs: [['🙋','4'],['⚽','3'],['🛹','6'],['🎾','5']], seq: [0,3,1,2,3,1,0,2] },
-      { title: 'Sevimli Hayvanlar', pairs: [['🐱','9'],['🐶','6'],['🦊','3'],['🐰','8']], seq: [1,3,0,2,3,0,2,1] },
-      { title: 'Ay Evreleri & Rakamlar', pairs: [['🌒','9'],['🌓','2'],['🌔','7'],['🌑','3']], seq: [0,1,3,0,1,2,3,0] },
-      { title: 'Duygu Yüzleri', pairs: [['🤓','1'],['😎','2'],['😊','3'],['😄','4']], seq: [3,0,1,2,3,0,2,1] },
-      { title: 'Renkli Şekiller & Harfler', pairs: [['🟥','a'],['🟦','b'],['🟩','z'],['🟧','v']], seq: [1,0,2,3,2,3,1,0] },
-      { title: 'Kelebekler & Harfler', pairs: [['🦋','q'],['🐝','x'],['🐞','w'],['🐢','z']], seq: [0,1,2,3,0,1,2,3] },
-      { title: 'Uzay & Rakamlar', pairs: [['🚀','5'],['⭐','8'],['🌙','2'],['🪐','7']], seq: [2,0,3,1,0,2,1,3] },
-      { title: 'Anahtar & Kilitler', pairs: [['🔑','7'],['🗝️','2'],['🔒','4'],['🔓','5']], seq: [0,1,2,3,1,0,3,2] }
-    ];
+    const VISMEM_DATA = [{"title": "Meyveler · Kolay", "level": "Kolay", "pairs": [["🍎", "1"], ["🍌", "2"], ["🍇", "3"]], "seq": [0, 0, 2, 2, 2, 1]}, {"title": "Hayvanlar · Kolay", "level": "Kolay", "pairs": [["🐱", "9"], ["🐶", "6"], ["🦊", "3"]], "seq": [2, 0, 1, 0, 2, 0]}, {"title": "Sporlar · Kolay", "level": "Kolay", "pairs": [["⚽", "4"], ["🏀", "3"], ["🎾", "6"]], "seq": [1, 0, 1, 0, 1, 2]}, {"title": "Uzay · Kolay", "level": "Kolay", "pairs": [["🚀", "7"], ["⭐", "2"], ["🌙", "9"]], "seq": [0, 2, 1, 1, 2, 2]}, {"title": "Doğa · Kolay", "level": "Kolay", "pairs": [["🌸", "a"], ["🍀", "b"], ["🌻", "c"]], "seq": [2, 1, 1, 1, 1, 0]}, {"title": "Taşıtlar · Kolay", "level": "Kolay", "pairs": [["🚗", "k"], ["✈️", "m"], ["⛵", "n"]], "seq": [1, 0, 2, 1, 2, 1]}, {"title": "Böcekler · Kolay", "level": "Kolay", "pairs": [["🦋", "q"], ["🐝", "x"], ["🐞", "w"]], "seq": [2, 2, 1, 0, 0, 2]}, {"title": "Müzik · Kolay", "level": "Kolay", "pairs": [["🎵", "5"], ["🎸", "8"], ["🥁", "2"]], "seq": [0, 1, 2, 2, 2, 1]}, {"title": "Meyveler · Orta", "level": "Orta", "pairs": [["🍎", "1"], ["🍌", "2"], ["🍇", "3"], ["🍓", "4"]], "seq": [0, 2, 2, 3, 1, 2, 1, 0]}, {"title": "Hayvanlar · Orta", "level": "Orta", "pairs": [["🐱", "9"], ["🐶", "6"], ["🦊", "3"], ["🐰", "8"]], "seq": [0, 1, 3, 3, 0, 3, 2, 3]}, {"title": "Sporlar · Orta", "level": "Orta", "pairs": [["⚽", "4"], ["🏀", "3"], ["🎾", "6"], ["🛹", "5"]], "seq": [2, 0, 0, 3, 3, 2, 2, 1]}, {"title": "Uzay · Orta", "level": "Orta", "pairs": [["🚀", "7"], ["⭐", "2"], ["🌙", "9"], ["🪐", "4"]], "seq": [0, 3, 0, 1, 2, 0, 1, 1]}, {"title": "Doğa · Orta", "level": "Orta", "pairs": [["🌸", "a"], ["🍀", "b"], ["🌻", "c"], ["🍄", "d"]], "seq": [2, 0, 0, 3, 3, 1, 1, 2]}, {"title": "Taşıtlar · Orta", "level": "Orta", "pairs": [["🚗", "k"], ["✈️", "m"], ["⛵", "n"], ["🚂", "p"]], "seq": [3, 2, 1, 3, 2, 0, 0, 0]}, {"title": "Böcekler · Orta", "level": "Orta", "pairs": [["🦋", "q"], ["🐝", "x"], ["🐞", "w"], ["🐌", "z"]], "seq": [1, 0, 1, 1, 3, 2, 3, 1]}, {"title": "Müzik · Orta", "level": "Orta", "pairs": [["🎵", "5"], ["🎸", "8"], ["🥁", "2"], ["🎹", "7"]], "seq": [3, 0, 2, 1, 0, 3, 0, 1]}, {"title": "Meyveler · Zor", "level": "Zor", "pairs": [["🍎", "1"], ["🍌", "2"], ["🍇", "3"], ["🍓", "4"], ["🍋", "5"]], "seq": [0, 3, 2, 3, 0, 1, 4, 2, 4, 3]}, {"title": "Hayvanlar · Zor", "level": "Zor", "pairs": [["🐱", "9"], ["🐶", "6"], ["🦊", "3"], ["🐰", "8"], ["🐼", "1"]], "seq": [4, 3, 2, 0, 3, 0, 4, 3, 1, 4]}, {"title": "Sporlar · Zor", "level": "Zor", "pairs": [["⚽", "4"], ["🏀", "3"], ["🎾", "6"], ["🛹", "5"], ["🏐", "2"]], "seq": [0, 1, 4, 2, 4, 2, 4, 4, 1, 3]}, {"title": "Uzay · Zor", "level": "Zor", "pairs": [["🚀", "7"], ["⭐", "2"], ["🌙", "9"], ["🪐", "4"], ["☀️", "6"]], "seq": [3, 0, 0, 1, 0, 4, 2, 3, 1, 2]}, {"title": "Doğa · Zor", "level": "Zor", "pairs": [["🌸", "a"], ["🍀", "b"], ["🌻", "c"], ["🍄", "d"], ["🌈", "e"]], "seq": [2, 0, 1, 2, 0, 3, 0, 4, 0, 3]}, {"title": "Taşıtlar · Zor", "level": "Zor", "pairs": [["🚗", "k"], ["✈️", "m"], ["⛵", "n"], ["🚂", "p"], ["🚲", "t"]], "seq": [1, 3, 4, 0, 3, 2, 3, 4, 4, 1]}, {"title": "Böcekler · Zor", "level": "Zor", "pairs": [["🦋", "q"], ["🐝", "x"], ["🐞", "w"], ["🐌", "z"], ["🐜", "v"]], "seq": [2, 3, 2, 1, 0, 0, 4, 3, 2, 4]}, {"title": "Müzik · Zor", "level": "Zor", "pairs": [["🎵", "5"], ["🎸", "8"], ["🥁", "2"], ["🎹", "7"], ["🔔", "9"]], "seq": [4, 0, 4, 3, 1, 0, 3, 2, 4, 2]}];
 
     function renderVisMem() {
       const ex = VISMEM_DATA[attState.vmIdx] || VISMEM_DATA[0];
@@ -8211,7 +8188,7 @@
         latStage.innerHTML = `
           <div class="flex flex-col items-center gap-4 w-full max-w-3xl">
             <button id="vmPeekBtn" type="button" class="px-4 py-1.5 text-xs font-semibold rounded-full border border-slate-300 bg-white text-slate-700">👁️ Tabloyu Tekrar Gör</button>
-            <div class="grid grid-cols-4 sm:grid-cols-8 gap-2.5 w-full">
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 w-full">
               ${ex.seq.map((pIdx, slot) => {
                 const [icon, ans] = ex.pairs[pIdx];
                 const val = attState.vmInputs[slot] ?? '';
@@ -8264,20 +8241,7 @@
       yellow: { label: 'Sarı', hex: '#FACC15' },
       orange: { label: 'Turuncu', hex: '#F97316' }
     };
-    const COLGRID_DATA = [
-      { n: 4, rows: [['blue','red','red','blue'],['red','green','green','red'],['red','green','green','red'],['blue','red','red','blue']] },
-      { n: 4, rows: [['yellow','blue','blue','orange'],['blue','yellow','orange','blue'],['blue','orange','yellow','blue'],['orange','blue','blue','yellow']] },
-      { n: 4, rows: [['orange','orange','green','blue'],['blue','green','green','blue'],['blue','green','green','blue'],['blue','green','orange','orange']] },
-      { n: 4, rows: [['green','green','blue','yellow'],['yellow','blue','green','green'],['green','green','blue','yellow'],['yellow','blue','green','green']] },
-      { n: 5, rows: [['yellow','yellow','yellow','yellow','yellow'],['green','red','red','red','green'],['green','red','red','red','green'],['green','red','red','red','green'],['yellow','yellow','yellow','yellow','yellow']] },
-      { n: 5, rows: [['orange','orange','green','green','green'],['orange','orange','blue','blue','blue'],['orange','orange','blue','orange','orange'],['blue','blue','blue','orange','orange'],['green','green','green','orange','orange']] },
-      { n: 5, rows: [['red','orange','orange','orange','red'],['orange','red','yellow','red','orange'],['orange','yellow','red','yellow','orange'],['orange','red','yellow','red','orange'],['red','orange','orange','orange','red']] },
-      { n: 5, rows: [['green','green','blue','green','green'],['green','yellow','blue','yellow','green'],['blue','yellow','blue','yellow','blue'],['blue','yellow','yellow','yellow','blue'],['blue','green','blue','green','blue']] },
-      { n: 6, rows: [['blue','yellow','green','yellow','green','blue'],['yellow','blue','red','red','blue','yellow'],['green','red','blue','blue','red','green'],['yellow','red','blue','blue','red','yellow'],['green','blue','red','red','blue','green'],['blue','yellow','green','yellow','green','blue']] },
-      { n: 6, rows: [['red','red','red','red','red','red'],['red','orange','blue','blue','green','red'],['red','blue','orange','green','blue','red'],['red','blue','green','orange','blue','red'],['red','green','blue','blue','orange','red'],['red','red','red','red','red','red']] },
-      { n: 6, rows: [['green','green','green','green','green','green'],['green','red','red','red','red','green'],['green','red','orange','orange','red','green'],['green','red','orange','orange','red','green'],['green','red','red','red','red','green'],['green','green','green','green','green','green']] },
-      { n: 6, rows: [['orange','red','blue','blue','red','orange'],['red','red','blue','blue','red','red'],['blue','blue','blue','blue','blue','blue'],['blue','blue','blue','blue','blue','blue'],['red','red','blue','blue','red','red'],['orange','red','blue','blue','red','orange']] }
-    ];
+    const COLGRID_DATA = [{"n": 4, "level": "Kolay", "rows": [["blue", "blue", "blue", "blue"], ["orange", "red", "red", "orange"], ["orange", "orange", "orange", "orange"], ["yellow", "green", "green", "yellow"]]}, {"n": 4, "level": "Kolay", "rows": [["blue", "blue", "blue", "blue"], ["orange", "red", "green", "orange"], ["orange", "green", "red", "orange"], ["blue", "blue", "blue", "blue"]]}, {"n": 4, "level": "Kolay", "rows": [["green", "orange", "orange", "green"], ["yellow", "yellow", "yellow", "yellow"], ["green", "green", "green", "green"], ["blue", "orange", "orange", "blue"]]}, {"n": 4, "level": "Kolay", "rows": [["red", "blue", "red", "blue"], ["blue", "green", "orange", "blue"], ["blue", "orange", "green", "blue"], ["red", "blue", "red", "blue"]]}, {"n": 4, "level": "Kolay", "rows": [["orange", "green", "green", "orange"], ["green", "orange", "orange", "green"], ["green", "red", "red", "green"], ["red", "blue", "blue", "red"]]}, {"n": 4, "level": "Kolay", "rows": [["yellow", "red", "yellow", "red"], ["red", "orange", "green", "red"], ["red", "green", "orange", "red"], ["yellow", "red", "yellow", "red"]]}, {"n": 4, "level": "Kolay", "rows": [["yellow", "green", "green", "yellow"], ["blue", "orange", "orange", "blue"], ["green", "green", "green", "green"], ["blue", "green", "green", "blue"]]}, {"n": 4, "level": "Kolay", "rows": [["green", "green", "green", "green"], ["yellow", "orange", "blue", "yellow"], ["yellow", "blue", "orange", "yellow"], ["green", "green", "green", "green"]]}, {"n": 5, "level": "Orta", "rows": [["orange", "yellow", "orange", "yellow", "orange"], ["green", "blue", "blue", "blue", "green"], ["yellow", "blue", "yellow", "blue", "yellow"], ["red", "green", "orange", "green", "red"], ["yellow", "red", "blue", "red", "yellow"]]}, {"n": 5, "level": "Orta", "rows": [["red", "red", "red", "red", "red"], ["green", "blue", "yellow", "blue", "green"], ["green", "yellow", "blue", "yellow", "green"], ["green", "blue", "yellow", "blue", "green"], ["red", "red", "red", "red", "red"]]}, {"n": 5, "level": "Orta", "rows": [["blue", "red", "red", "red", "blue"], ["orange", "blue", "orange", "blue", "orange"], ["green", "orange", "red", "orange", "green"], ["yellow", "yellow", "orange", "yellow", "yellow"], ["orange", "blue", "orange", "blue", "orange"]]}, {"n": 5, "level": "Orta", "rows": [["red", "orange", "red", "orange", "red"], ["orange", "yellow", "blue", "yellow", "orange"], ["orange", "blue", "yellow", "blue", "orange"], ["orange", "yellow", "blue", "yellow", "orange"], ["red", "orange", "red", "orange", "red"]]}, {"n": 5, "level": "Orta", "rows": [["green", "orange", "green", "orange", "green"], ["green", "red", "orange", "red", "green"], ["blue", "blue", "green", "blue", "blue"], ["green", "orange", "green", "orange", "green"], ["green", "blue", "yellow", "blue", "green"]]}, {"n": 5, "level": "Orta", "rows": [["blue", "red", "blue", "red", "blue"], ["red", "green", "orange", "green", "red"], ["red", "orange", "green", "orange", "red"], ["red", "green", "orange", "green", "red"], ["blue", "red", "blue", "red", "blue"]]}, {"n": 5, "level": "Orta", "rows": [["yellow", "green", "orange", "green", "yellow"], ["blue", "orange", "red", "orange", "blue"], ["blue", "green", "orange", "green", "blue"], ["blue", "blue", "red", "blue", "blue"], ["red", "orange", "red", "orange", "red"]]}, {"n": 5, "level": "Orta", "rows": [["green", "green", "green", "green", "green"], ["red", "blue", "orange", "blue", "red"], ["red", "orange", "blue", "orange", "red"], ["red", "blue", "orange", "blue", "red"], ["green", "green", "green", "green", "green"]]}, {"n": 6, "level": "Zor", "rows": [["blue", "orange", "blue", "blue", "orange", "blue"], ["orange", "orange", "blue", "blue", "orange", "orange"], ["blue", "red", "green", "green", "red", "blue"], ["yellow", "red", "red", "red", "red", "yellow"], ["yellow", "green", "orange", "orange", "green", "yellow"], ["green", "red", "green", "green", "red", "green"]]}, {"n": 6, "level": "Zor", "rows": [["yellow", "yellow", "yellow", "yellow", "yellow", "yellow"], ["orange", "red", "green", "red", "green", "orange"], ["orange", "green", "red", "green", "red", "orange"], ["orange", "red", "green", "red", "green", "orange"], ["orange", "green", "red", "green", "red", "orange"], ["yellow", "yellow", "yellow", "yellow", "yellow", "yellow"]]}, {"n": 6, "level": "Zor", "rows": [["green", "yellow", "orange", "orange", "yellow", "green"], ["green", "red", "red", "red", "red", "green"], ["red", "yellow", "green", "green", "yellow", "red"], ["green", "blue", "blue", "blue", "blue", "green"], ["green", "yellow", "orange", "orange", "yellow", "green"], ["orange", "green", "green", "green", "green", "orange"]]}, {"n": 6, "level": "Zor", "rows": [["yellow", "orange", "yellow", "orange", "yellow", "orange"], ["orange", "blue", "red", "blue", "red", "orange"], ["orange", "red", "blue", "red", "blue", "orange"], ["orange", "blue", "red", "blue", "red", "orange"], ["orange", "red", "blue", "red", "blue", "orange"], ["yellow", "orange", "yellow", "orange", "yellow", "orange"]]}, {"n": 6, "level": "Zor", "rows": [["blue", "yellow", "blue", "blue", "yellow", "blue"], ["green", "green", "yellow", "yellow", "green", "green"], ["orange", "yellow", "blue", "blue", "yellow", "orange"], ["blue", "yellow", "orange", "orange", "yellow", "blue"], ["blue", "yellow", "green", "green", "yellow", "blue"], ["green", "red", "green", "green", "red", "green"]]}, {"n": 6, "level": "Zor", "rows": [["green", "yellow", "green", "yellow", "green", "yellow"], ["yellow", "blue", "red", "blue", "red", "yellow"], ["yellow", "red", "blue", "red", "blue", "yellow"], ["yellow", "blue", "red", "blue", "red", "yellow"], ["yellow", "red", "blue", "red", "blue", "yellow"], ["green", "yellow", "green", "yellow", "green", "yellow"]]}, {"n": 6, "level": "Zor", "rows": [["orange", "green", "blue", "blue", "green", "orange"], ["green", "blue", "orange", "orange", "blue", "green"], ["red", "green", "green", "green", "green", "red"], ["orange", "yellow", "yellow", "yellow", "yellow", "orange"], ["yellow", "red", "orange", "orange", "red", "yellow"], ["green", "yellow", "green", "green", "yellow", "green"]]}, {"n": 6, "level": "Zor", "rows": [["red", "red", "red", "red", "red", "red"], ["yellow", "green", "orange", "green", "orange", "yellow"], ["yellow", "orange", "green", "orange", "green", "yellow"], ["yellow", "green", "orange", "green", "orange", "yellow"], ["yellow", "orange", "green", "orange", "green", "yellow"], ["red", "red", "red", "red", "red", "red"]]}];
 
     function renderColGrid() {
       const ex = COLGRID_DATA[attState.cgIdx] || COLGRID_DATA[0];
@@ -8365,18 +8329,7 @@
     // =========================
     // NEW MODULE 3: HARFLERİ TANILAMA (Correct vs Mirrored / Upside-Down Letter ID)
     // =========================
-    const LETTERID_DATA = [
-      { letter: 'A', dist: 'flipY' }, { letter: 'a', dist: 'flipY' },
-      { letter: 'B', dist: 'flipX' }, { letter: 'b', dist: 'flipX' },
-      { letter: 'C', dist: 'flipX' }, { letter: 'D', dist: 'flipX' },
-      { letter: 'd', dist: 'flipX' }, { letter: 'E', dist: 'flipX' },
-      { letter: 'e', dist: 'flipX' }, { letter: 'F', dist: 'flipX' },
-      { letter: 'f', dist: 'flipX' }, { letter: 'G', dist: 'flipX' },
-      { letter: 'g', dist: 'flipX' }, { letter: 'K', dist: 'flipX' },
-      { letter: 'L', dist: 'flipX' }, { letter: 'N', dist: 'flipX' },
-      { letter: 'P', dist: 'flipX' }, { letter: 'p', dist: 'flipX' },
-      { letter: 'R', dist: 'flipX' }, { letter: 'Z', dist: 'flipX' }
-    ];
+    const LETTERID_DATA = [{"letter": "A", "dist": "flipY", "level": "Kolay", "total": 16, "cols": 4}, {"letter": "B", "dist": "flipX", "level": "Kolay", "total": 16, "cols": 4}, {"letter": "C", "dist": "flipX", "level": "Kolay", "total": 16, "cols": 4}, {"letter": "D", "dist": "flipX", "level": "Kolay", "total": 16, "cols": 4}, {"letter": "E", "dist": "flipX", "level": "Kolay", "total": 16, "cols": 4}, {"letter": "F", "dist": "flipX", "level": "Kolay", "total": 16, "cols": 4}, {"letter": "G", "dist": "flipX", "level": "Kolay", "total": 16, "cols": 4}, {"letter": "K", "dist": "flipX", "level": "Kolay", "total": 16, "cols": 4}, {"letter": "L", "dist": "flipX", "level": "Kolay", "total": 16, "cols": 4}, {"letter": "N", "dist": "flipX", "level": "Kolay", "total": 16, "cols": 4}, {"letter": "P", "dist": "flipX", "level": "Kolay", "total": 16, "cols": 4}, {"letter": "R", "dist": "flipX", "level": "Kolay", "total": 16, "cols": 4}, {"letter": "a", "dist": "flipY", "level": "Orta", "total": 25, "cols": 5}, {"letter": "b", "dist": "flipX", "level": "Orta", "total": 25, "cols": 5}, {"letter": "d", "dist": "flipX", "level": "Orta", "total": 25, "cols": 5}, {"letter": "e", "dist": "flipX", "level": "Orta", "total": 25, "cols": 5}, {"letter": "f", "dist": "flipX", "level": "Orta", "total": 25, "cols": 5}, {"letter": "g", "dist": "flipX", "level": "Orta", "total": 25, "cols": 5}, {"letter": "h", "dist": "flipY", "level": "Orta", "total": 25, "cols": 5}, {"letter": "k", "dist": "flipX", "level": "Orta", "total": 25, "cols": 5}, {"letter": "n", "dist": "flipY", "level": "Orta", "total": 25, "cols": 5}, {"letter": "p", "dist": "flipX", "level": "Orta", "total": 25, "cols": 5}, {"letter": "r", "dist": "flipX", "level": "Orta", "total": 25, "cols": 5}, {"letter": "s", "dist": "flipX", "level": "Orta", "total": 25, "cols": 5}, {"letter": "b", "dist": "flipX", "level": "Zor", "total": 30, "cols": 6}, {"letter": "d", "dist": "flipX", "level": "Zor", "total": 30, "cols": 6}, {"letter": "p", "dist": "flipX", "level": "Zor", "total": 30, "cols": 6}, {"letter": "q", "dist": "flipX", "level": "Zor", "total": 30, "cols": 6}, {"letter": "g", "dist": "flipX", "level": "Zor", "total": 30, "cols": 6}, {"letter": "j", "dist": "flipX", "level": "Zor", "total": 30, "cols": 6}, {"letter": "t", "dist": "flipY", "level": "Zor", "total": 30, "cols": 6}, {"letter": "u", "dist": "flipY", "level": "Zor", "total": 30, "cols": 6}, {"letter": "y", "dist": "flipY", "level": "Zor", "total": 30, "cols": 6}, {"letter": "Z", "dist": "flipX", "level": "Zor", "total": 30, "cols": 6}, {"letter": "S", "dist": "flipX", "level": "Zor", "total": 30, "cols": 6}, {"letter": "Ç", "dist": "flipX", "level": "Zor", "total": 30, "cols": 6}];
 
     function renderLetterId() {
       const ex = LETTERID_DATA[attState.liIdx] || LETTERID_DATA[0];
@@ -8384,8 +8337,9 @@
       latCategoryTag.textContent = `Harfleri Tanılama · "${ex.letter}" Harfi`;
       latPrompt.textContent = `Sadece DOĞRU yönlü "${ex.letter}" harflerine dokunup daire içine al! (Ters/ayna olanları seçme)`;
 
-      // Deterministic 20-letter field with ~11 correct and ~9 reversed
-      const items = Array.from({length: 20}, (_, i) => {
+      const totalN = ex.total || 20;
+      const colsN = ex.cols || 5;
+      const items = Array.from({length: totalN}, (_, i) => {
         const isCorrect = ((i * 5 + attState.liIdx * 3) % 7) !== 0 && ((i * 3 + attState.liIdx) % 5) !== 1;
         return { i, isCorrect };
       });
@@ -8393,7 +8347,7 @@
 
       latStage.innerHTML = `
         <div class="flex flex-col items-center gap-4 w-full max-w-2xl">
-          <div class="w-full bg-white rounded-3xl border-2 border-slate-200 p-4 sm:p-6 grid grid-cols-5 gap-3 shadow-sm">
+          <div class="w-full bg-white rounded-3xl border-2 border-slate-200 p-4 sm:p-6 grid gap-2.5 sm:gap-3 shadow-sm" style="grid-template-columns: repeat(${colsN}, minmax(0, 1fr));">
             ${items.map(it => {
               const sel = attState.liSel.includes(it.i);
               let cls = 'bg-slate-50 border-slate-200 hover:border-teal-400 text-slate-900';
@@ -8444,14 +8398,7 @@
     // =========================
     // NEW MODULE 4: HARF FARKINDALIĞI (Overlapping Hidden Letters Outline Canvas)
     // =========================
-    const LETTERAWARE_DATA = [
-      { letter: 'a', count: 5 }, { letter: 'b', count: 6 },
-      { letter: 'd', count: 5 }, { letter: 'e', count: 6 },
-      { letter: 'g', count: 5 }, { letter: 'k', count: 6 },
-      { letter: 'm', count: 5 }, { letter: 'n', count: 6 },
-      { letter: 'ö', count: 5 }, { letter: 'p', count: 5 },
-      { letter: 's', count: 6 }, { letter: 'ü', count: 5 }
-    ];
+    const LETTERAWARE_DATA = [{"letter": "a", "count": 4, "level": "Kolay"}, {"letter": "b", "count": 4, "level": "Kolay"}, {"letter": "d", "count": 4, "level": "Kolay"}, {"letter": "e", "count": 4, "level": "Kolay"}, {"letter": "k", "count": 4, "level": "Kolay"}, {"letter": "m", "count": 4, "level": "Kolay"}, {"letter": "n", "count": 4, "level": "Kolay"}, {"letter": "o", "count": 4, "level": "Kolay"}, {"letter": "c", "count": 6, "level": "Orta"}, {"letter": "f", "count": 6, "level": "Orta"}, {"letter": "g", "count": 6, "level": "Orta"}, {"letter": "h", "count": 6, "level": "Orta"}, {"letter": "p", "count": 6, "level": "Orta"}, {"letter": "r", "count": 6, "level": "Orta"}, {"letter": "s", "count": 6, "level": "Orta"}, {"letter": "t", "count": 6, "level": "Orta"}, {"letter": "ç", "count": 8, "level": "Zor"}, {"letter": "ğ", "count": 8, "level": "Zor"}, {"letter": "ı", "count": 8, "level": "Zor"}, {"letter": "ö", "count": 8, "level": "Zor"}, {"letter": "ş", "count": 8, "level": "Zor"}, {"letter": "ü", "count": 8, "level": "Zor"}, {"letter": "v", "count": 8, "level": "Zor"}, {"letter": "z", "count": 8, "level": "Zor"}];
 
     function renderLetterAware() {
       const ex = LETTERAWARE_DATA[attState.laIdx] || LETTERAWARE_DATA[0];
@@ -8461,7 +8408,8 @@
 
       // Precomputed clean spread coordinates for 5 or 6 letters so they overlap guide boxes nicely
       const coords = [
-        [75, 110, 115], [220, 95, 92], [150, 185, 130], [285, 195, 86], [70, 235, 100], [210, 240, 105]
+        [58, 108, 105], [160, 95, 92], [262, 108, 100], [108, 195, 115],
+        [218, 195, 105], [52, 245, 88], [162, 248, 92], [282, 232, 95]
       ].slice(0, ex.count);
       const boxes = [
         [30, 35, 165, 115], [140, 25, 185, 120], [55, 115, 195, 125], [170, 100, 155, 145], [35, 155, 160, 100]
