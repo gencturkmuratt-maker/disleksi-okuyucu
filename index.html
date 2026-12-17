@@ -868,6 +868,25 @@
         <div id="tachSetBtns" class="flex flex-wrap gap-1.5"></div>
       </div>
 
+      <!-- Letter / Sound Count Generator (1-9) -->
+      <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Harf / Ses Sayısı Seç:</span>
+        <div id="tachLenBtns" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-tach-len="1" class="tach-len-btn w-8 h-8 text-xs font-extrabold rounded-full border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition">1</button>
+          <button type="button" data-tach-len="2" class="tach-len-btn w-8 h-8 text-xs font-extrabold rounded-full border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition">2</button>
+          <button type="button" data-tach-len="3" class="tach-len-btn w-8 h-8 text-xs font-extrabold rounded-full border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition">3</button>
+          <button type="button" data-tach-len="4" class="tach-len-btn w-8 h-8 text-xs font-extrabold rounded-full border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition">4</button>
+          <button type="button" data-tach-len="5" class="tach-len-btn w-8 h-8 text-xs font-extrabold rounded-full border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition">5</button>
+          <button type="button" data-tach-len="6" class="tach-len-btn w-8 h-8 text-xs font-extrabold rounded-full border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition">6</button>
+          <button type="button" data-tach-len="7" class="tach-len-btn w-8 h-8 text-xs font-extrabold rounded-full border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition">7</button>
+          <button type="button" data-tach-len="8" class="tach-len-btn w-8 h-8 text-xs font-extrabold rounded-full border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition">8</button>
+          <button type="button" data-tach-len="9" class="tach-len-btn w-8 h-8 text-xs font-extrabold rounded-full border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition">9</button>
+        </div>
+        <button id="tachLenShuffleBtn" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-full border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 transition">
+          🔀 Yenile
+        </button>
+      </div>
+
       <!-- Custom List Input (shown only when custom set is active) -->
       <div id="tachCustomBox" class="hidden space-y-1.5">
         <label for="tachCustomInput" class="text-xs font-semibold text-slate-600">Kendi kelimelerinizi veya sayılarınızı virgül ya da boşlukla yazın:</label>
@@ -916,7 +935,13 @@
             <span>Yazı Boyutu</span>
             <span id="tachSizeVal" class="font-bold text-blue-600">72 px</span>
           </div>
-          <input id="tachSizeRange" type="range" min="36" max="108" step="4" value="72" class="w-full cursor-pointer" />
+          <input id="tachSizeRange" type="range" min="36" max="260" step="4" value="72" class="w-full cursor-pointer" />
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            <button type="button" data-tach-size="72" class="tach-size-preset px-2 py-0.5 text-[11px] font-semibold rounded-full border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 transition">72 px</button>
+            <button type="button" data-tach-size="112" class="tach-size-preset px-2 py-0.5 text-[11px] font-semibold rounded-full border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 transition">112 px</button>
+            <button type="button" data-tach-size="160" class="tach-size-preset px-2 py-0.5 text-[11px] font-semibold rounded-full border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 transition">160 px (Büyük)</button>
+            <button type="button" data-tach-size="220" class="tach-size-preset px-2 py-0.5 text-[11px] font-semibold rounded-full border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 transition">220 px (Çok Büyük)</button>
+          </div>
         </div>
       </div>
     </div>
@@ -925,7 +950,12 @@
     <div id="tachStageCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 flex flex-col items-center justify-between min-h-[340px]">
       <div class="w-full flex items-center justify-between gap-2 text-xs text-slate-500">
         <span id="tachStatsText">Doğru: 0 · Tekrar: 0</span>
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 flex-wrap justify-end">
+          <div class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 overflow-hidden shadow-sm">
+            <button id="tachFontDownBtn" type="button" title="Kelimeyi Küçült" class="px-2.5 py-1 font-extrabold text-slate-700 hover:bg-slate-200 transition">A−</button>
+            <span id="tachStageSizeVal" class="px-2 py-1 text-[11px] font-bold text-slate-600 border-x border-slate-200 min-w-[54px] text-center">72 px</span>
+            <button id="tachFontUpBtn" type="button" title="Kelimeyi Büyüt" class="px-2.5 py-1 font-extrabold text-slate-700 hover:bg-slate-200 transition">A+</button>
+          </div>
           <button id="tachShuffleBtn" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 font-medium text-slate-700 transition">
             Karıştır
           </button>
@@ -937,7 +967,7 @@
 
       <!-- Stimulus Display -->
       <div id="tachDisplayBox" class="my-6 w-full min-h-[170px] rounded-2xl border-2 border-slate-200 bg-[#fdfbf7] flex items-center justify-center px-4 text-center select-none cursor-pointer">
-        <span id="tachWordEl" class="font-bold text-slate-900 tracking-wide transition-opacity">▶ Başlat</span>
+        <span id="tachWordEl" class="font-bold text-slate-900 tracking-wide leading-tight break-words max-w-full transition-opacity">▶ Başlat</span>
       </div>
 
       <!-- Write Recall Box (shown when Okuduğunu Yazma Modu is active) -->
@@ -5083,6 +5113,8 @@
 
 
     // ==================== TAKİSTOSKOP ====================
+    const TACH_WORDS_BY_LEN = {"1": ["a", "e", "ı", "i", "o", "ö", "u", "ü", "b", "c", "ç", "d", "f", "g", "ğ", "h", "j", "k", "l", "m", "n", "p", "r", "s", "ş", "t", "v", "y", "z"], "2": ["al", "el", "at", "et", "ev", "ok", "su", "ay", "iş", "ön", "ün", "az", "iç", "in", "it", "on", "ol", "ot", "öz", "üç", "ak", "an", "ar", "aş", "ek", "en", "eş", "il", "ip", "iz", "un", "ya", "yo"], "3": ["ala", "ara", "arı", "ayı", "bal", "cam", "can", "çam", "çay", "dal", "diş", "fil", "göl", "göz", "gün", "hal", "kar", "kız", "kol", "kuş", "kış", "lor", "mal", "mum", "nar", "oda", "saz", "ses", "sis", "süt", "taş", "tel", "top", "toz", "tuz", "yaz", "yol", "yüz", "zar"], "4": ["ağaç", "anne", "ayna", "baba", "bina", "dere", "dost", "elma", "erik", "fare", "gece", "gemi", "halı", "hava", "kalp", "kapı", "kedi", "kuzu", "lale", "masa", "mavi", "nane", "okul", "oyun", "para", "renk", "sarı", "soru", "tane", "tren", "uçak", "uzay", "vazo", "yaka", "yurt"], "5": ["araba", "armut", "balık", "balon", "bahçe", "bebek", "beyaz", "börek", "ceket", "çanta", "çilek", "çocuk", "değer", "deniz", "ekmek", "fener", "fırça", "güneş", "havuz", "havuç", "horoz", "kalem", "kavun", "keman", "kiraz", "kitap", "limon", "marul", "masal", "meyve", "pasta", "sepet", "sevgi", "şapka", "şeker", "tabak", "tavuk", "vişne"], "6": ["bayrak", "cüzdan", "defter", "fındık", "gömlek", "gözlük", "harita", "hayvan", "kardeş", "karpuz", "kayısı", "leylek", "makine", "mantar", "peynir", "salata", "sandal", "tavşan", "yaprak", "yastık", "zeytin", "yıldız", "sözlük", "yüzlük", "oyuncu", "parmak", "kaplan", "kartal", "sincap", "kırlık", "bakkal", "bülbül", "fıstık", "gazete", "kamyon", "korsan", "kültür", "mutfak", "rüzgâr", "tarçın", "terlik", "yağmur", "zeybek", "zincir", "türkçe", "dükkân", "maymun", "biberi", "armudu"], "7": ["ağaçlık", "arkadaş", "bulmaca", "büyüteç", "domates", "eldiven", "gökyüzü", "ıspanak", "karınca", "kelebek", "kırmızı", "kumbara", "kurbağa", "misafir", "oyuncak", "örümcek", "pencere", "telefon", "tencere", "tiyatro", "traktör", "uçurtma", "üzümler", "yumurta", "bisküvi", "hastane", "palyaço", "şemsiye", "papatya", "sincaba", "leyleğe"], "8": ["ahtapotu", "ayakkabı", "bulutlar", "çiçeklik", "çikolata", "dondurma", "gülümser", "kitaplık", "kurabiye", "limonata", "merdiven", "mühendis", "öğretmen", "portakal", "sandalye", "salıncak", "telefonu", "yağmurlu", "yıldızlı", "patlıcan", "güzellik", "karanfil", "çocuklar", "balıkçıl", "fındıklı", "güneşlik", "kitapçık", "bahçıvan", "beslenme", "çalışkan", "güvercin", "kalemlik", "lokumluk", "makaslar", "maydanoz", "okyanusu", "örümceğe", "resimler", "şişeleri", "tabaklar", "tatlılar", "uçurtmam", "üzümleri", "vazolara", "yapraklı", "zeytinli"], "9": ["akvaryuma", "gökkuşağı", "kütüphane", "mandalina", "domatesli", "matematik", "teknoloji", "kahramanı", "doğasever", "şemsiyeli", "yağmurluk", "yastıklar", "zürafalar", "tavşanlar", "oyuncaklı", "kitapları", "güneşimiz", "denizleri", "yıldızlar", "ormanları", "kuşlarımı", "çiçekleri", "bahçeleri", "kırmızıya", "salatalık", "balkabağı", "çalışkanı", "çaydanlık", "ilkbahara", "kalemtraş", "kırlangıç", "kırtasiye", "koyunları", "makarnalı", "misafirli", "mutluluğu", "oyuncakçı", "öğrencisi", "salatamız", "sınavımız", "şeftalili", "tatilimiz", "uçurtmalı", "üzümlerim", "yarışması", "yazlıklar", "yolculuğu", "yumurtalı", "zeytinlik"]};
+
     const TACH_SETS = [
       {
         id: 'g1',
@@ -5108,26 +5140,6 @@
         id: 'g5',
         label: '5. Grup (p,h,v,ğ,f,j)',
         words: ['pazar','pencere','portakal','halı','havuç','horoz','vazo','vişne','yağmur','ağaç','dağ','fener','fil','fındık','garaj','kahvaltı','fotoğraf','öğretmen','bilgisayar','harita']
-      },
-      {
-        id: 's2',
-        label: '2 Sesli Kelimeler',
-        words: ["el", "al", "at", "et", "ev", "ok", "su", "ay", "iş", "ön", "ün", "az", "iç", "in", "it", "on", "ol", "ot", "öz", "üç", "ak", "an", "ar", "aş", "ek", "en", "eş", "il", "ip", "iz"]
-      },
-      {
-        id: 's3',
-        label: '3 Sesli Kelimeler',
-        words: ["ada", "ana", "arı", "ayı", "bal", "baş", "bel", "bir", "bol", "bot", "cam", "can", "çay", "çam", "dağ", "dal", "dik", "diş", "dün", "fil", "göl", "göz", "gün", "hal", "kar", "kaş", "kış", "kol", "kum", "kuş", "nar", "saç", "süt", "top", "yol"]
-      },
-      {
-        id: 's4',
-        label: '4 Sesli Kelimeler',
-        words: ["ağaç", "anne", "arpa", "ayna", "baba", "baca", "boya", "çatı", "dere", "dört", "elma", "etek", "fare", "gemi", "gece", "halı", "kale", "kapı", "kedi", "kutu", "kuzu", "lale", "masa", "mavi", "nane", "okul", "oyun", "renk", "saat", "sarı", "tepe", "tren", "uçak", "üzüm", "yazı"]
-      },
-      {
-        id: 's5',
-        label: '5 Sesli Kelimeler',
-        words: ["armut", "aslan", "araba", "bahçe", "balık", "balon", "bebek", "beyaz", "böcek", "börek", "bulut", "ceket", "çanta", "çiçek", "çilek", "çocuk", "çorap", "deniz", "dolap", "kalem", "kavun", "kayık", "kazak", "köpek", "kiraz", "kitap", "koyun", "limon", "makas", "marul", "orman", "pazar", "pembe", "sepet", "siyah", "tabak", "tavuk", "vişne", "yılan", "yeşil"]
       },
       {
         id: 'g24',
@@ -5217,6 +5229,9 @@
       tachFlashVal.textContent = tachState.flashMs >= 1000 ? `${(tachState.flashMs / 1000).toFixed(1).replace(/\.0$/, '')} sn` : `${tachState.flashMs} ms`;
       tachFlashRange.value = tachState.flashMs;
       tachSizeVal.textContent = `${tachState.fontSize} px`;
+      const _tssv = document.getElementById('tachStageSizeVal');
+      if (_tssv) _tssv.textContent = `${tachState.fontSize} px`;
+      if (tachState.showingWord) tachWordEl.style.fontSize = `${tachState.fontSize}px`;
       tachSizeRange.value = tachState.fontSize;
       tachWordEl.style.fontFamily = state.font;
 
@@ -5416,6 +5431,54 @@
     tachSizeRange.addEventListener('input', e => {
       tachState.fontSize = Number(e.target.value);
       renderTachUI();
+    });
+    document.getElementById('tachFontDownBtn')?.addEventListener('click', () => {
+      tachState.fontSize = Math.max(36, tachState.fontSize - 16);
+      renderTachUI();
+    });
+    document.getElementById('tachFontUpBtn')?.addEventListener('click', () => {
+      tachState.fontSize = Math.min(260, tachState.fontSize + 16);
+      renderTachUI();
+    });
+    
+    let tachActiveLen = null;
+    function loadTachByLength(len) {
+      const bank = TACH_WORDS_BY_LEN[len] || [];
+      if (!bank.length) return;
+      tachActiveLen = len;
+      tachState.setId = 'len' + len;
+      // Shuffle fresh copy
+      const shuffled = [...bank];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      tachState.words = shuffled;
+      tachState.idx = 0;
+      tachState.active = false;
+      tachState.showingWord = false;
+      clearTachTimers();
+      document.querySelectorAll('.tach-len-btn').forEach(b => {
+        const active = Number(b.dataset.tachLen) === len;
+        b.className = active
+          ? 'tach-len-btn w-8 h-8 text-xs font-extrabold rounded-full border border-blue-600 bg-blue-600 text-white shadow-sm transition'
+          : 'tach-len-btn w-8 h-8 text-xs font-extrabold rounded-full border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition';
+      });
+      renderTachUI();
+      showToast(`${len} harfli / sesli ${shuffled.length} kelime hazırlandı.`);
+    }
+    document.querySelectorAll('.tach-len-btn').forEach(btn => {
+      btn.addEventListener('click', () => loadTachByLength(Number(btn.dataset.tachLen)));
+    });
+    document.getElementById('tachLenShuffleBtn')?.addEventListener('click', () => {
+      loadTachByLength(tachActiveLen || 3);
+    });
+
+    document.querySelectorAll('.tach-size-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        tachState.fontSize = Number(btn.dataset.tachSize);
+        renderTachUI();
+      });
     });
     tachModeManualBtn.addEventListener('click', () => {
       tachState.mode = 'manual';
