@@ -2,7 +2,7 @@
 <html lang="tr" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0E4D4E" />
   <meta name="google" content="notranslate" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -723,6 +723,84 @@
     }
     .ro-hub-card:active {
       transform: translateY(-1px) scale(0.99);
+    }
+
+    /* === Phone & Tablet Responsive Polish === */
+    html, body {
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, select, input[type="checkbox"], input[type="range"] {
+      touch-action: manipulation;
+    }
+    #roHomeHub {
+      min-height: 100dvh;
+      padding-top: max(1.75rem, env(safe-area-inset-top));
+      padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    #topHeader {
+      padding-top: env(safe-area-inset-top);
+    }
+    .stage-fs-active {
+      height: 100dvh !important;
+      padding-top: max(1rem, env(safe-area-inset-top)) !important;
+      padding-bottom: max(1.25rem, env(safe-area-inset-bottom)) !important;
+    }
+    #fullscreenExitBar {
+      bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+      right: max(1rem, env(safe-area-inset-right)) !important;
+    }
+    @media (max-width: 639px) {
+      /* Prevent iOS Safari awkward zoom when focusing inputs */
+      input[type="text"], input[type="number"], textarea, select {
+        font-size: 16px !important;
+      }
+      /* Keep primary nav dock sleek on narrow phones */
+      #topHeader .ro-nav-shell {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        justify-content: flex-start !important;
+        scrollbar-width: none;
+      }
+      #topHeader .ro-nav-shell::-webkit-scrollbar {
+        display: none;
+      }
+      #topHeader .ro-nav-shell button {
+        flex: 0 0 auto !important;
+        padding: 0.45rem 0.75rem !important;
+        font-size: 0.75rem !important;
+      }
+      /* Generous tap target on reader/exercise action buttons */
+      #readerSyncBar button, #exerciseControls button {
+        min-height: 36px;
+      }
+      /* Comfortable padding on reading sheet for small phones */
+      #readerContainer {
+        padding: 3.25rem 1rem 1.25rem !important;
+        min-height: 360px !important;
+      }
+      /* Prevent giant Hece Birleştirme pills from overflowing phone width */
+      #syllableBlendDisplay {
+        font-size: 1.5rem !important;
+      }
+      #syllableBlendDisplay > span, #syllableBlendDisplay > div > span {
+        padding: 0.25rem 0.65rem !important;
+      }
+    }
+    @media (min-width: 640px) and (max-width: 1023px) {
+      /* Tablet-friendly balanced spacing */
+      #roHomeHub .grid {
+        gap: 1.25rem !important;
+      }
+      #mainWorkspace {
+        padding: 1.25rem !important;
+      }
+      #attentionStageCard #latStage .lat-card {
+        min-height: 112px;
+      }
     }
   </style>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&family=Quicksand:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
