@@ -660,6 +660,29 @@
     #attentionStageCard.stage-fs-active #latStage .flex.flex-col.gap-2\.5.w-full {
       gap: 1rem !important;
     }
+
+    /* === Fix Bellek Stimulus Strip Photos in Fullscreen (162790.jpg) === */
+    #attentionStageCard:fullscreen #latStage .bg-slate-50.border.rounded-2xl,
+    #attentionStageCard.stage-fs-active #latStage .bg-slate-50.border.rounded-2xl {
+      max-width: 1120px !important;
+      padding: 2rem !important;
+      border-width: 2px !important;
+      border-radius: 2rem !important;
+    }
+    #attentionStageCard:fullscreen #latStage .bg-slate-50.border.rounded-2xl .w-20.h-20,
+    #attentionStageCard.stage-fs-active #latStage .bg-slate-50.border.rounded-2xl .w-20.h-20 {
+      width: 11rem !important;
+      height: 11rem !important;
+      padding: 0.6rem !important;
+      border-radius: 1.5rem !important;
+      border-width: 2px !important;
+    }
+    #attentionStageCard:fullscreen #latStage #bellekGoTestBtn,
+    #attentionStageCard.stage-fs-active #latStage #bellekGoTestBtn {
+      font-size: 1.25rem !important;
+      padding: 0.9rem 2.2rem !important;
+      border-radius: 9999px !important;
+    }
   </style>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&family=Quicksand:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
   </head>
@@ -1141,6 +1164,30 @@
         </button>
         <button type="button" data-att-area="visseq" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
           🔢 Görsel Dizi Kurma
+        </button>
+        <button type="button" data-att-area="overlap" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
+          🧱 Örtüşen Şekiller
+        </button>
+        <button type="button" data-att-area="pathfollow" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
+          🧶 Yol Takibi
+        </button>
+        <button type="button" data-att-area="shellgame" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
+          🎩 Topu Takip Et
+        </button>
+        <button type="button" data-att-area="detective" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
+          🕵️ Gölgeyi Bul
+        </button>
+        <button type="button" data-att-area="vismem" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
+          🧩 Görsel Hafıza Eşleştirme
+        </button>
+        <button type="button" data-att-area="colgrid" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
+          🎨 Mekânsal Algı 2
+        </button>
+        <button type="button" data-att-area="letterid" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
+          🔤 Harfleri Tanılama
+        </button>
+        <button type="button" data-att-area="letteraware" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
+          ✨ Harf Farkındalığı
         </button>
       </div>
       <div id="latScoreBadge" class="text-xs sm:text-sm font-semibold text-slate-600 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl">
@@ -3072,6 +3119,34 @@
       visseqLevel: 'easy',
       visseqIdx: 0,
       visseqSel: null,
+      overlapIdx: 0,
+      overlapSel: [],
+      pathIdx: 0,
+      pathSel: null,
+      shellCups: 3,
+      shellSpeed: 520,
+      shellPhase: 'idle',
+      shellBallCup: 1,
+      shellPositions: [0,1,2],
+      shellOk: 0,
+      shellErr: 0,
+      shellPicked: null,
+      detIdx: 0,
+      detPhase: 'inspect',
+      detTimerId: null,
+      detSel: null,
+      vmIdx: 0,
+      vmPhase: 'study',
+      vmInputs: {},
+      vmTimerId: null,
+      cgIdx: 0,
+      cgBrush: 'red',
+      cgGrid: {},
+      liIdx: 0,
+      liSel: [],
+      laIdx: 0,
+      laFound: [],
+      laGuess: '',
       missingSolved: {},
       bellekCat: 'seq',
       bellekIdx: 0,
@@ -3131,6 +3206,19 @@
       attState.lineSegs2 = [];
       attState.lineActiveDot = null;
       attState.visseqSel = null;
+      attState.overlapSel = [];
+      attState.pathSel = null;
+      attState.shellPicked = null;
+      if (attState.detTimerId) { clearTimeout(attState.detTimerId); attState.detTimerId = null; }
+      attState.detPhase = 'inspect';
+      attState.detSel = null;
+      if (attState.vmTimerId) { clearTimeout(attState.vmTimerId); attState.vmTimerId = null; }
+      attState.vmPhase = 'study';
+      attState.vmInputs = {};
+      attState.cgGrid = {};
+      attState.liSel = [];
+      attState.laFound = [];
+      attState.laGuess = '';
       attState.bellekGridSel = [];
       attState.bellekInputs = {};
       attState.bellekVerbalIdx = 0;
@@ -3160,7 +3248,7 @@
       seqMemoryBtn.classList.toggle('hidden', attState.area !== 'sequence');
       seqMemoryBtn.textContent = attState.hideRule ? 'Kuralı Göster' : 'Kuralı Gizle (Hafıza)';
       latResetExBtn.classList.toggle('hidden', attState.area === 'ran');
-      latCheckBtn.classList.toggle('hidden', ['ran','wordsearch','bellek','seating','missing','detail','linecopy','visseq'].includes(attState.area));
+      latCheckBtn.classList.toggle('hidden', ['ran','wordsearch','bellek','seating','missing','detail','linecopy','visseq','overlap','pathfollow','shellgame','detective','vismem','colgrid','letterid','letteraware'].includes(attState.area));
     }
 
     function stopRanTimer() {
@@ -3416,6 +3504,105 @@
         return;
       }
 
+      if (attState.area === 'overlap') {
+        latExerciseTabs.innerHTML = OVERLAP_DATA.map((_, i) => {
+          const active = i === attState.overlapIdx;
+          return `<button type="button" data-ovidx="${i}" class="w-8 h-8 text-xs font-bold rounded-full border transition ${active ? 'bg-teal-800 text-white border-teal-800 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-teal-50'}">${i + 1}</button>`;
+        }).join('');
+        latExerciseTabs.querySelectorAll('[data-ovidx]').forEach(b => b.addEventListener('click', () => {
+          attState.overlapIdx = Number(b.dataset.ovidx);
+          resetLatSelections();
+          renderAttention();
+        }));
+        return;
+      }
+      if (attState.area === 'pathfollow') {
+        latExerciseTabs.innerHTML = PATH_DATA.map((_, i) => {
+          const active = i === attState.pathIdx;
+          return `<button type="button" data-pfidx="${i}" class="w-8 h-8 text-xs font-bold rounded-full border transition ${active ? 'bg-teal-800 text-white border-teal-800 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-teal-50'}">${i + 1}</button>`;
+        }).join('');
+        latExerciseTabs.querySelectorAll('[data-pfidx]').forEach(b => b.addEventListener('click', () => {
+          attState.pathIdx = Number(b.dataset.pfidx);
+          resetLatSelections();
+          renderAttention();
+        }));
+        return;
+      }
+      if (attState.area === 'shellgame') {
+        latExerciseTabs.innerHTML = [2,3,4].map(n => {
+          const active = attState.shellCups === n;
+          return `<button type="button" data-shc="${n}" class="px-3.5 py-1 text-xs font-bold rounded-full border transition ${active ? 'bg-purple-700 text-white border-purple-700 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-purple-50'}">${n} Bardak (${n===2?'Kolay':(n===3?'Orta':'Zor')})</button>`;
+        }).join('');
+        latExerciseTabs.querySelectorAll('[data-shc]').forEach(b => b.addEventListener('click', () => {
+          attState.shellCups = Number(b.dataset.shc);
+          attState.shellPositions = Array.from({length: attState.shellCups}, (_, i) => i);
+          attState.shellBallCup = Math.floor(Math.random() * attState.shellCups);
+          attState.shellPhase = 'idle';
+          attState.shellPicked = null;
+          renderAttention();
+        }));
+        return;
+      }
+      if (attState.area === 'detective') {
+        latExerciseTabs.innerHTML = DETECTIVE_DATA.map((_, i) => {
+          const active = i === attState.detIdx;
+          return `<button type="button" data-dtidx="${i}" class="w-8 h-8 text-xs font-bold rounded-full border transition ${active ? 'bg-slate-800 text-white border-slate-800 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">${i + 1}</button>`;
+        }).join('');
+        latExerciseTabs.querySelectorAll('[data-dtidx]').forEach(b => b.addEventListener('click', () => {
+          attState.detIdx = Number(b.dataset.dtidx);
+          resetLatSelections();
+          renderAttention();
+        }));
+        return;
+      }
+      if (attState.area === 'vismem') {
+        latExerciseTabs.innerHTML = VISMEM_DATA.map((ex, i) => {
+          const active = i === attState.vmIdx;
+          return `<button type="button" data-vmidx="${i}" title="${escapeHtml(ex.title)}" class="w-8 h-8 text-xs font-bold rounded-full border transition ${active ? 'bg-teal-800 text-white border-teal-800 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-teal-50'}">${i + 1}</button>`;
+        }).join('');
+        latExerciseTabs.querySelectorAll('[data-vmidx]').forEach(b => b.addEventListener('click', () => {
+          attState.vmIdx = Number(b.dataset.vmidx);
+          resetLatSelections();
+          renderAttention();
+        }));
+        return;
+      }
+      if (attState.area === 'colgrid') {
+        latExerciseTabs.innerHTML = COLGRID_DATA.map((ex, i) => {
+          const active = i === attState.cgIdx;
+          return `<button type="button" data-cgidx="${i}" title="${ex.n}x${ex.n}" class="px-2.5 h-8 text-xs font-bold rounded-full border transition ${active ? 'bg-amber-500 text-white border-amber-500 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'}">${i + 1} (${ex.n}×${ex.n})</button>`;
+        }).join('');
+        latExerciseTabs.querySelectorAll('[data-cgidx]').forEach(b => b.addEventListener('click', () => {
+          attState.cgIdx = Number(b.dataset.cgidx);
+          resetLatSelections();
+          renderAttention();
+        }));
+        return;
+      }
+      if (attState.area === 'letterid') {
+        latExerciseTabs.innerHTML = LETTERID_DATA.map((ex, i) => {
+          const active = i === attState.liIdx;
+          return `<button type="button" data-liidx="${i}" class="w-8 h-8 text-sm font-extrabold rounded-full border transition ${active ? 'bg-teal-800 text-white border-teal-800 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-teal-50'}">${ex.letter}</button>`;
+        }).join('');
+        latExerciseTabs.querySelectorAll('[data-liidx]').forEach(b => b.addEventListener('click', () => {
+          attState.liIdx = Number(b.dataset.liidx);
+          resetLatSelections();
+          renderAttention();
+        }));
+        return;
+      }
+      if (attState.area === 'letteraware') {
+        latExerciseTabs.innerHTML = LETTERAWARE_DATA.map((ex, i) => {
+          const active = i === attState.laIdx;
+          return `<button type="button" data-laidx="${i}" class="w-8 h-8 text-sm font-extrabold rounded-full border transition ${active ? 'bg-purple-700 text-white border-purple-700 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-purple-50'}">${ex.letter}</button>`;
+        }).join('');
+        latExerciseTabs.querySelectorAll('[data-laidx]').forEach(b => b.addEventListener('click', () => {
+          attState.laIdx = Number(b.dataset.laidx);
+          resetLatSelections();
+          renderAttention();
+        }));
+        return;
+      }
       latExerciseTabs.querySelectorAll('.lat-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.exIdx);
@@ -5470,6 +5657,22 @@
         renderLineCopy();
       } else if (attState.area === 'visseq') {
         renderVisSeq();
+      } else if (attState.area === 'overlap') {
+        renderOverlap();
+      } else if (attState.area === 'pathfollow') {
+        renderPathFollow();
+      } else if (attState.area === 'shellgame') {
+        renderShellGame();
+      } else if (attState.area === 'detective') {
+        renderDetective();
+      } else if (attState.area === 'vismem') {
+        renderVisMem();
+      } else if (attState.area === 'colgrid') {
+        renderColGrid();
+      } else if (attState.area === 'letterid') {
+        renderLetterId();
+      } else if (attState.area === 'letteraware') {
+        renderLetterAware();
       }
     }
 
@@ -5596,6 +5799,13 @@
       else if (attState.area === 'detail') { const cur = DETAIL_DATA[attState.detailMode] || []; attState.detailIdx = wrap(attState.detailIdx, cur.length); }
       else if (attState.area === 'linecopy') { attState.lineIdx = wrap(attState.lineIdx, LINE_COPY_DATA.length); }
       else if (attState.area === 'visseq') { const cur = VISSEQ_DATA[attState.visseqLevel] || []; attState.visseqIdx = wrap(attState.visseqIdx, cur.length); }
+      else if (attState.area === 'overlap') { attState.overlapIdx = wrap(attState.overlapIdx, OVERLAP_DATA.length); }
+      else if (attState.area === 'pathfollow') { attState.pathIdx = wrap(attState.pathIdx, PATH_DATA.length); }
+      else if (attState.area === 'detective') { attState.detIdx = wrap(attState.detIdx, DETECTIVE_DATA.length); }
+      else if (attState.area === 'vismem') { attState.vmIdx = wrap(attState.vmIdx, VISMEM_DATA.length); }
+      else if (attState.area === 'colgrid') { attState.cgIdx = wrap(attState.cgIdx, COLGRID_DATA.length); }
+      else if (attState.area === 'letterid') { attState.liIdx = wrap(attState.liIdx, LETTERID_DATA.length); }
+      else if (attState.area === 'letteraware') { attState.laIdx = wrap(attState.laIdx, LETTERAWARE_DATA.length); }
       resetLatSelections();
       renderAttention();
     });
@@ -5613,6 +5823,13 @@
       else if (attState.area === 'detail') { const cur = DETAIL_DATA[attState.detailMode] || []; attState.detailIdx = (attState.detailIdx + 1) % Math.max(1, cur.length); }
       else if (attState.area === 'linecopy') { attState.lineIdx = (attState.lineIdx + 1) % LINE_COPY_DATA.length; }
       else if (attState.area === 'visseq') { const cur = VISSEQ_DATA[attState.visseqLevel] || []; attState.visseqIdx = (attState.visseqIdx + 1) % Math.max(1, cur.length); }
+      else if (attState.area === 'overlap') { attState.overlapIdx = (attState.overlapIdx + 1) % OVERLAP_DATA.length; }
+      else if (attState.area === 'pathfollow') { attState.pathIdx = (attState.pathIdx + 1) % PATH_DATA.length; }
+      else if (attState.area === 'detective') { attState.detIdx = (attState.detIdx + 1) % DETECTIVE_DATA.length; }
+      else if (attState.area === 'vismem') { attState.vmIdx = (attState.vmIdx + 1) % VISMEM_DATA.length; }
+      else if (attState.area === 'colgrid') { attState.cgIdx = (attState.cgIdx + 1) % COLGRID_DATA.length; }
+      else if (attState.area === 'letterid') { attState.liIdx = (attState.liIdx + 1) % LETTERID_DATA.length; }
+      else if (attState.area === 'letteraware') { attState.laIdx = (attState.laIdx + 1) % LETTERAWARE_DATA.length; }
       resetLatSelections();
       renderAttention();
     });
@@ -7567,6 +7784,731 @@
       }
       document.getElementById('vsNextBtn')?.addEventListener('click', () => {
         attState.visseqIdx = (attState.visseqIdx + 1) % list.length;
+        resetLatSelections();
+        renderAttention();
+      });
+    }
+
+    // =========================
+    // GAME 1: ÖRTÜŞEN ŞEKİLLER (Overlapping Figures — "Duvarda görünen figürleri bul")
+    // =========================
+    const OV_SHAPES = {
+      pentagon: `<polygon points="50,10 90,39 75,86 25,86 10,39" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>`,
+      triangle: `<polygon points="50,12 90,84 10,84" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>`,
+      square: `<rect x="18" y="18" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3.2"/>`,
+      diamond: `<polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>`,
+      circle: `<circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="3.2"/>`,
+      star: `<polygon points="50,8 61,36 92,36 67,54 76,84 50,66 24,84 33,54 8,36 39,36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>`,
+      cross: `<path d="M38,14 H62 V38 H86 V62 H62 V86 H38 V62 H14 V38 H38 Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>`,
+      hex: `<polygon points="50,10 86,30 86,70 50,90 14,70 14,30" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>`,
+      arrow: `<path d="M14,38 H56 V18 L88,50 L56,82 V62 H14 Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>`,
+      heart: `<path d="M50,84 C16,60 12,32 28,20 C40,12 48,20 50,28 C52,20 60,12 72,20 C88,32 84,60 50,84 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`,
+      bolt: `<polygon points="58,8 22,54 48,54 40,92 78,44 52,44" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>`,
+      num3: `<path d="M26,24 C32,12 74,12 74,30 C74,44 56,48 48,48 C62,48 76,56 76,72 C76,88 30,90 24,74" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`,
+      num1: `<path d="M34,28 L52,14 V84 M34,84 H70" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+      trapezoid: `<polygon points="28,22 72,22 90,78 10,78" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>`
+    };
+    const OVERLAP_DATA = [
+      { targets: ['num3','pentagon'], opts: ['num3','pentagon','num1','star','arrow','trapezoid'], xform: {num3:'translate(-4,-2) scale(1.02)',pentagon:'translate(8,8) rotate(12 50 50) scale(0.92)'} },
+      { targets: ['triangle','square'], opts: ['circle','triangle','diamond','square','hex','cross'], xform: {triangle:'translate(-8,6) rotate(-14 50 50)',square:'translate(10,-4) rotate(18 50 50) scale(0.88)'} },
+      { targets: ['diamond','circle'], opts: ['star','diamond','heart','circle','trapezoid','pentagon'], xform: {diamond:'translate(6,2) scale(1.05)',circle:'translate(-8,4) scale(0.92)'} },
+      { targets: ['arrow','triangle','square'], opts: ['arrow','hex','triangle','bolt','square','num1'], xform: {arrow:'translate(-4,0) rotate(-10 50 50)',triangle:'translate(8,8) rotate(22 50 50) scale(0.85)',square:'translate(0,-6) rotate(8 50 50) scale(0.82)'} },
+      { targets: ['hex','star'], opts: ['pentagon','hex','circle','star','cross','diamond'], xform: {hex:'translate(-6,0) scale(1.02)',star:'translate(8,4) rotate(15 50 50) scale(0.9)'} },
+      { targets: ['heart','cross','circle'], opts: ['heart','arrow','cross','bolt','circle','trapezoid'], xform: {heart:'translate(-6,2) scale(0.95)',cross:'translate(10,-4) scale(0.85)',circle:'translate(2,8) scale(0.88)'} },
+      { targets: ['bolt','trapezoid','diamond'], opts: ['star','bolt','hex','trapezoid','num3','diamond'], xform: {bolt:'translate(-2,-2) rotate(-8 50 50)',trapezoid:'translate(4,10) scale(0.9)',diamond:'translate(6,-4) rotate(14 50 50) scale(0.85)'} },
+      { targets: ['num1','triangle','pentagon'], opts: ['num1','circle','triangle','arrow','pentagon','heart'], xform: {num1:'translate(-10,0) scale(0.95)',triangle:'translate(8,6) rotate(20 50 50) scale(0.86)',pentagon:'translate(2,-6) rotate(-12 50 50) scale(0.85)'} }
+    ];
+
+    function renderOverlap() {
+      const ex = OVERLAP_DATA[attState.overlapIdx] || OVERLAP_DATA[0];
+      latScoreBadge.textContent = `Seviye ${attState.overlapIdx + 1} / ${OVERLAP_DATA.length}`;
+      latCategoryTag.textContent = 'Örtüşen Şekiller · Şekil-Zemin Algısı';
+      latPrompt.textContent = `Duvarda üst üste binmiş ${ex.targets.length} şekli alttaki kartlardan bul ve işaretle!`;
+
+      const wallSvg = ex.targets.map(k => {
+        const xf = (ex.xform && ex.xform[k]) || '';
+        const col = attState.checked ? '#0E4D4E' : '#1C2B2B';
+        return `<g transform="${xf}" style="color:${col}">${OV_SHAPES[k]}</g>`;
+      }).join('');
+
+      latStage.innerHTML = `
+        <div class="flex flex-col items-center gap-5 w-full max-w-2xl">
+          <div class="w-full rounded-3xl p-5 sm:p-7 flex items-center justify-center shadow-inner border-4 border-amber-700/40" style="background: radial-gradient(circle at center, #FDE8C4 0%, #E7A96B 65%, #C97D45 100%);">
+            <div class="bg-amber-50/40 rounded-2xl p-3 border border-amber-900/15">
+              <svg viewBox="0 0 100 100" class="w-48 h-48 sm:w-64 sm:h-64 select-none">${wallSvg}</svg>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3 w-full max-w-lg">
+            ${ex.opts.map(k => {
+              const isSel = attState.overlapSel.includes(k);
+              const isTgt = ex.targets.includes(k);
+              let cls = 'bg-white border-slate-300 hover:border-amber-500 text-slate-800';
+              if (attState.checked) {
+                if (isTgt && isSel) cls = 'bg-emerald-50 border-emerald-600 text-emerald-800 ring-2 ring-emerald-300';
+                else if (isTgt && !isSel) cls = 'bg-amber-50 border-amber-500 text-amber-800 ring-2 ring-amber-300';
+                else if (!isTgt && isSel) cls = 'bg-rose-50 border-rose-500 text-rose-800 ring-2 ring-rose-300';
+              } else if (isSel) {
+                cls = 'bg-amber-100 border-amber-600 text-amber-900 ring-2 ring-amber-300';
+              }
+              return `<button type="button" data-ovopt="${k}" class="rounded-2xl border-2 p-3 flex items-center justify-center aspect-square shadow-sm transition cursor-pointer ${cls}">
+                <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 pointer-events-none">${OV_SHAPES[k]}</svg>
+              </button>`;
+            }).join('')}
+          </div>
+          <div class="flex items-center gap-2.5 flex-wrap justify-center">
+            <button id="ovCheckBtn" type="button" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-full shadow-sm">✓ Kontrol Et</button>
+            <button id="ovNextBtn" type="button" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-sm">Sonraki →</button>
+          </div>
+        </div>`;
+
+      latStage.querySelectorAll('[data-ovopt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (attState.checked) return;
+          const k = btn.dataset.ovopt;
+          const pos = attState.overlapSel.indexOf(k);
+          if (pos >= 0) attState.overlapSel.splice(pos, 1);
+          else attState.overlapSel.push(k);
+          renderOverlap();
+        });
+      });
+      document.getElementById('ovCheckBtn')?.addEventListener('click', () => {
+        attState.checked = true;
+        const ok = ex.targets.every(t => attState.overlapSel.includes(t)) && attState.overlapSel.length === ex.targets.length;
+        latFeedback.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'border-green-200', 'bg-amber-50', 'text-amber-800', 'border-amber-200');
+        latFeedback.classList.add('border', ok ? 'bg-green-50' : 'bg-amber-50', ok ? 'text-green-800' : 'text-amber-800', ok ? 'border-green-200' : 'border-amber-200');
+        latFeedback.textContent = ok ? 'Harika! Duvardaki tüm şekilleri doğru buldun!' : 'Sarı çerçeveler duvarda gizli olan şekilleri, kırmızı ise fazla seçimleri gösterir.';
+        renderOverlap();
+      });
+      document.getElementById('ovNextBtn')?.addEventListener('click', () => {
+        attState.overlapIdx = (attState.overlapIdx + 1) % OVERLAP_DATA.length;
+        resetLatSelections();
+        renderAttention();
+      });
+    }
+
+    // =========================
+    // GAME 2: YOL TAKİBİ (Tangled Path Following — "Hangi karakter hedefe ulaşır?")
+    // =========================
+    const PATH_DATA = [
+      { chars: ['🐱','🐼','🦊'], target: '🧶', ans: 1, paths: ['M60,30 C60,110 260,90 150,180 C90,225 180,275 180,310','M180,30 C180,100 50,130 140,210 C220,275 180,295 180,320','M300,30 C300,120 120,100 260,210 C295,240 240,285 240,310'], endTarget: [180,320] },
+      { chars: ['🐰','🐶','🐢'], target: '🥕', ans: 0, paths: ['M60,30 C60,95 270,115 190,195 C115,255 180,285 180,320','M180,30 C180,105 90,120 80,210 C75,260 110,285 110,310','M300,30 C300,90 210,135 280,225 C315,265 255,285 255,310'], endTarget: [180,320] },
+      { chars: ['🐭','🐱','🐻'], target: '🧀', ans: 2, paths: ['M60,30 C60,110 150,100 100,200 C60,260 105,285 105,310','M180,30 C180,95 280,135 215,215 C165,260 245,285 245,310','M300,30 C300,110 80,135 160,215 C225,265 180,285 180,320'], endTarget: [180,320] },
+      { chars: ['🐶','🐸','🐒'], target: '🦴', ans: 0, paths: ['M60,30 C120,110 290,90 120,195 C45,245 180,275 180,320','M180,30 C120,125 65,120 265,205 C325,235 260,285 260,310','M300,30 C230,110 140,145 100,225 C75,270 105,285 105,310'], endTarget: [180,320] },
+      { chars: ['🐝','🦋','🐞','🐌'], target: '🌻', ans: 2, paths: ['M45,30 C45,105 225,115 95,210 C55,250 75,285 75,310','M135,30 C215,105 55,140 165,215 C235,260 135,285 135,310','M225,30 C95,95 290,145 195,220 C145,260 180,285 180,320','M315,30 C315,120 175,90 285,205 C325,250 285,285 285,310'], endTarget: [180,320] },
+      { chars: ['🚀','✈️','🚁','🎈'], target: '⭐', ans: 3, paths: ['M45,30 C145,110 65,150 90,225 C105,265 75,285 75,310','M135,30 C45,125 275,115 245,205 C220,260 280,285 280,310','M225,30 C295,115 115,130 130,225 C140,265 120,285 120,310','M315,30 C185,95 45,135 215,210 C275,245 180,285 180,320'], endTarget: [180,320] },
+      { chars: ['🐧','🦆','🦉','🐸'], target: '🐟', ans: 1, paths: ['M45,30 C165,100 35,145 125,220 C185,265 75,285 75,310','M135,30 C285,95 95,140 190,210 C245,250 180,285 180,320','M225,30 C115,115 265,120 270,215 C275,265 255,285 255,310','M315,30 C215,135 65,105 110,215 C140,260 120,285 120,310'], endTarget: [180,320] },
+      { chars: ['🐻','🐼','🐨','🦁'], target: '🍯', ans: 0, paths: ['M45,30 C245,105 75,125 225,200 C295,235 180,285 180,320','M135,30 C45,115 195,145 85,215 C40,255 85,285 85,310','M225,30 C95,95 315,135 255,215 C220,260 275,285 275,310','M315,30 C195,125 145,110 135,225 C125,265 130,285 130,310'], endTarget: [180,320] }
+    ];
+
+    function renderPathFollow() {
+      const ex = PATH_DATA[attState.pathIdx] || PATH_DATA[0];
+      latScoreBadge.textContent = `Parkur ${attState.pathIdx + 1} / ${PATH_DATA.length}`;
+      latCategoryTag.textContent = 'Yol Takibi · Göz Takip & Dikkat';
+      latPrompt.textContent = `Hangi karakter aşağıdaki ${ex.target} hedefine ulaşır? Gözünle yolu takip edip karaktere dokun!`;
+
+      const linesSvg = ex.paths.map((d, i) => {
+        const isWin = attState.checked && i === ex.ans;
+        const isWrong = attState.checked && attState.pathSel === i && i !== ex.ans;
+        const col = isWin ? '#16a34a' : (isWrong ? '#dc2626' : '#8B5A2B');
+        const sw = isWin ? 8 : (isWrong ? 7 : 5.5);
+        return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" opacity="${attState.checked && !isWin && !isWrong ? 0.35 : 0.92}"/>`;
+      }).join('');
+
+      latStage.innerHTML = `
+        <div class="flex flex-col items-center gap-4 w-full max-w-lg">
+          <div class="w-full rounded-3xl bg-sky-50 border-2 border-sky-200 p-4 shadow-sm flex flex-col items-center">
+            <div class="grid gap-2 w-full mb-1" style="grid-template-columns: repeat(${ex.chars.length}, 1fr);">
+              ${ex.chars.map((c, i) => {
+                const isSel = attState.pathSel === i;
+                const isWin = attState.checked && i === ex.ans;
+                const isBad = attState.checked && isSel && i !== ex.ans;
+                let cls = 'bg-white border-slate-200 hover:border-amber-400 hover:scale-105';
+                if (isWin) cls = 'bg-emerald-100 border-emerald-600 ring-2 ring-emerald-300 scale-110';
+                else if (isBad) cls = 'bg-rose-100 border-rose-500 ring-2 ring-rose-300';
+                return `<button type="button" data-pf="${i}" class="mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-2 text-3xl sm:text-4xl flex items-center justify-center shadow-sm transition cursor-pointer ${cls}">${c}</button>`;
+              }).join('')}
+            </div>
+            <svg viewBox="0 0 360 340" class="w-full max-w-[380px] h-auto select-none bg-sky-50/70 rounded-2xl">
+              ${linesSvg}
+              <text x="180" y="330" text-anchor="middle" font-size="38">${ex.target}</text>
+            </svg>
+          </div>
+          <button id="pfNextBtn" type="button" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-sm">Sonraki Parkur →</button>
+        </div>`;
+
+      latStage.querySelectorAll('[data-pf]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (attState.checked) return;
+          attState.pathSel = Number(btn.dataset.pf);
+          attState.checked = true;
+          const ok = attState.pathSel === ex.ans;
+          latFeedback.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'border-green-200', 'bg-amber-50', 'text-amber-800', 'border-amber-200');
+          latFeedback.classList.add('border', ok ? 'bg-green-50' : 'bg-amber-50', ok ? 'text-green-800' : 'text-amber-800', ok ? 'border-green-200' : 'border-amber-200');
+          latFeedback.textContent = ok ? `Harika! ${ex.chars[ex.ans]} doğru yoldan ${ex.target} hedefine ulaştı!` : `Doğru yol yeşil ile gösterildi: ${ex.chars[ex.ans]} ulaşıyor.`;
+          renderPathFollow();
+        });
+      });
+      document.getElementById('pfNextBtn')?.addEventListener('click', () => {
+        attState.pathIdx = (attState.pathIdx + 1) % PATH_DATA.length;
+        resetLatSelections();
+        renderAttention();
+      });
+    }
+
+    // =========================
+    // GAME 3: TOPU TAKİP ET (Animated Cup-Shuffle Memory Game)
+    // =========================
+    function renderShellGame() {
+      const n = attState.shellCups;
+      latScoreBadge.textContent = `Doğru: ${attState.shellOk} · Yanlış: ${attState.shellErr}`;
+      latCategoryTag.textContent = 'Topu Takip Et · Hareketli Dikkat & Bellek';
+      latPrompt.textContent =
+        attState.shellPhase === 'idle' ? 'Başla butonuna bas, topun hangi bardağın altına girdiğini dikkatle takip et!' :
+        attState.shellPhase === 'shuffling' ? 'Bardaklar yer değiştiriyor… gözünü ayırma!' :
+        attState.shellPhase === 'pick' ? 'Top hangi bardağın altında? Dokunarak bul!' :
+        'Tekrar oynamak için Başla / Yeni Tur butonuna bas.';
+
+      const slotW = 100 / n;
+      const cupsHtml = Array.from({length: n}, (_, cupId) => {
+        const slot = attState.shellPositions.indexOf(cupId);
+        const leftPct = slot * slotW + slotW / 2;
+        const showBall = (attState.shellPhase === 'reveal_start' || attState.shellPhase === 'done') && cupId === attState.shellBallCup;
+        const lift = showBall || (attState.shellPhase === 'done' && cupId === attState.shellPicked);
+        return `
+          <div style="position:absolute; left:${leftPct}%; top:50%; transform:translate(-50%,-50%); transition:left ${attState.shellSpeed - 60}ms ease-in-out;" class="flex flex-col items-center">
+            <button type="button" data-cup="${cupId}" class="relative w-24 h-28 sm:w-28 sm:h-32 cursor-pointer focus:outline-none">
+              ${showBall ? `<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 border-2 border-white shadow-lg"></div>` : ''}
+              <div style="transform:translateY(${lift ? '-48px' : '0px'}); transition:transform 0.35s ease;" class="relative w-full h-full rounded-t-xl rounded-b-3xl bg-gradient-to-b from-indigo-500 via-purple-600 to-indigo-800 border-2 border-indigo-200 shadow-xl flex items-center justify-center">
+                <span class="text-2xl opacity-70">⭐</span>
+              </div>
+            </button>
+          </div>`;
+      }).join('');
+
+      latStage.innerHTML = `
+        <div class="flex flex-col items-center gap-4 w-full max-w-2xl">
+          <div class="relative w-full h-64 sm:h-72 rounded-3xl overflow-hidden border-4 border-amber-700/40 shadow-md" style="background: linear-gradient(180deg, #991B1B 0%, #DC2626 50%, #FDE68A 50%, #D97706 100%);">
+            ${cupsHtml}
+          </div>
+          <div class="flex items-center gap-2 flex-wrap justify-center">
+            <button id="shStartBtn" type="button" ${attState.shellPhase==='shuffling'?'disabled':''} class="px-6 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold shadow-sm">
+              ${attState.shellPhase==='idle' ? '▶ Başla' : '↻ Yeni Tur'}
+            </button>
+            <select id="shSpeedSel" class="px-3 py-2 rounded-full border border-slate-300 bg-white text-xs font-bold text-slate-700">
+              <option value="850" ${attState.shellSpeed===850?'selected':''}>🐢 Çok Yavaş</option>
+              <option value="520" ${attState.shellSpeed===520?'selected':''}>🚶 Normal</option>
+              <option value="320" ${attState.shellSpeed===320?'selected':''}>⚡ Hızlı</option>
+            </select>
+          </div>
+        </div>`;
+
+      document.getElementById('shSpeedSel')?.addEventListener('change', e => {
+        attState.shellSpeed = Number(e.target.value);
+      });
+      document.getElementById('shStartBtn')?.addEventListener('click', () => {
+        if (attState.shellPhase === 'shuffling') return;
+        attState.shellPositions = Array.from({length: attState.shellCups}, (_, i) => i);
+        attState.shellBallCup = Math.floor(Math.random() * attState.shellCups);
+        attState.shellPicked = null;
+        attState.shellPhase = 'reveal_start';
+        latFeedback.classList.add('hidden');
+        renderShellGame();
+
+        setTimeout(() => {
+          if (attState.area !== 'shellgame') return;
+          attState.shellPhase = 'shuffling';
+          renderShellGame();
+          const swaps = attState.shellCups * 2 + 2;
+          let count = 0;
+          const doSwap = () => {
+            if (attState.area !== 'shellgame') return;
+            if (count >= swaps) {
+              attState.shellPhase = 'pick';
+              renderShellGame();
+              return;
+            }
+            const a = Math.floor(Math.random() * attState.shellCups);
+            let b = Math.floor(Math.random() * attState.shellCups);
+            while (b === a) b = Math.floor(Math.random() * attState.shellCups);
+            const tmp = attState.shellPositions[a];
+            attState.shellPositions[a] = attState.shellPositions[b];
+            attState.shellPositions[b] = tmp;
+            count++;
+            renderShellGame();
+            setTimeout(doSwap, attState.shellSpeed);
+          };
+          setTimeout(doSwap, 350);
+        }, 1200);
+      });
+
+      latStage.querySelectorAll('[data-cup]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (attState.shellPhase !== 'pick') return;
+          const cup = Number(btn.dataset.cup);
+          attState.shellPicked = cup;
+          attState.shellPhase = 'done';
+          const ok = cup === attState.shellBallCup;
+          if (ok) attState.shellOk++;
+          else attState.shellErr++;
+          latFeedback.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'border-green-200', 'bg-amber-50', 'text-amber-800', 'border-amber-200');
+          latFeedback.classList.add('border', ok ? 'bg-green-50' : 'bg-amber-50', ok ? 'text-green-800' : 'text-amber-800', ok ? 'border-green-200' : 'border-amber-200');
+          latFeedback.textContent = ok ? 'Harika! Topu tam doğru bardağın altında buldun!' : 'Üzülme! Top diğer bardağın altındaydı (açık olan).';
+          renderShellGame();
+        });
+      });
+    }
+
+    // =========================
+    // GAME 4: GÖLGEYİ BUL / DEDEKTİF (Silhouette Spot & Recall)
+    // =========================
+    const SIL_POSES = [
+      { name: 'Yıldız', svg: `<circle cx="50" cy="20" r="9"/><path d="M50,29 L50,58 M50,36 L22,22 M50,36 L78,22 M50,58 L28,88 M50,58 L72,88" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>` },
+      { name: 'Koşucu', svg: `<circle cx="52" cy="20" r="9"/><path d="M50,29 L46,56 M48,36 L74,40 M48,36 L24,48 M46,56 L22,78 M46,56 L72,72 L78,88" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>` },
+      { name: 'El Sallayan', svg: `<circle cx="50" cy="20" r="9"/><path d="M50,29 L50,60 M50,36 L26,20 M50,36 L70,54 M50,60 L38,88 M50,60 L62,88" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>` },
+      { name: 'Belde Eller', svg: `<circle cx="50" cy="20" r="9"/><path d="M50,29 L50,58 M50,36 L26,48 L46,54 M50,36 L74,48 L54,54 M50,58 L38,88 M50,58 L62,88" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>` },
+      { name: 'Denge', svg: `<circle cx="50" cy="20" r="9"/><path d="M50,29 L50,58 M50,38 L16,38 M50,38 L84,38 M50,58 L50,88 M50,58 L72,66 L64,80" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>` },
+      { name: 'Zıplayan', svg: `<circle cx="50" cy="16" r="9"/><path d="M50,25 L50,52 M50,32 L26,18 M50,32 L74,18 M50,52 L28,68 M50,52 L72,68" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>` },
+      { name: 'Oturma', svg: `<circle cx="44" cy="24" r="9"/><path d="M44,33 L44,60 M44,42 L68,46 M44,60 L72,60 L72,88" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>` },
+      { name: 'Sağ El Yukarı', svg: `<circle cx="50" cy="20" r="9"/><path d="M50,29 L50,60 M50,36 L74,16 M50,36 L34,58 M50,60 L40,88 M50,60 L60,88" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>` },
+      { name: 'Açık Kollar', svg: `<circle cx="50" cy="20" r="9"/><path d="M50,29 L50,58 M50,36 L14,44 M50,36 L86,44 M50,58 L30,88 M50,58 L70,88" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>` },
+      { name: 'Eğilen', svg: `<circle cx="62" cy="24" r="9"/><path d="M58,32 L44,58 M52,40 L78,56 M44,58 L32,88 M44,58 L58,88" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>` },
+      { name: 'Tek Diz', svg: `<circle cx="50" cy="20" r="9"/><path d="M50,29 L50,56 M50,38 L22,50 M50,38 L78,34 M50,56 L38,88 M50,56 L72,58 L72,78" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>` },
+      { name: 'Duruş', svg: `<circle cx="50" cy="20" r="9"/><path d="M50,29 L50,60 M50,36 L34,60 M50,36 L66,60 M50,60 L40,88 M50,60 L60,88" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>` }
+    ];
+    const DETECTIVE_DATA = [
+      { target: 0 }, { target: 1 }, { target: 2 }, { target: 3 },
+      { target: 4 }, { target: 5 }, { target: 6 }, { target: 7 }
+    ];
+
+    function renderDetective() {
+      const ex = DETECTIVE_DATA[attState.detIdx] || DETECTIVE_DATA[0];
+      latScoreBadge.textContent = `Vaka ${attState.detIdx + 1} / ${DETECTIVE_DATA.length}`;
+      latCategoryTag.textContent = 'Gölgeyi Bul · Dedektif Hafızası';
+
+      if (attState.detPhase === 'inspect') {
+        latPrompt.textContent = 'Şüphelinin duruşuna dikkatlice bak! Hazır olunca pencerelerde ara.';
+        latStage.innerHTML = `
+          <div class="flex flex-col items-center gap-5 w-full max-w-md">
+            <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-slate-900 border-8 border-slate-400 shadow-2xl flex items-center justify-center p-4">
+              <div class="w-36 h-44 bg-amber-100 rounded-xl border-4 border-amber-300 flex items-center justify-center text-slate-900 shadow-inner">
+                <svg viewBox="0 0 100 100" class="w-28 h-28">${SIL_POSES[ex.target].svg}</svg>
+              </div>
+            </div>
+            <button id="detGoFindBtn" type="button" class="px-6 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-sm">
+              Hafızama Aldım — Şüpheliyi Bul →
+            </button>
+          </div>`;
+        document.getElementById('detGoFindBtn')?.addEventListener('click', () => {
+          attState.detPhase = 'find';
+          renderDetective();
+        });
+      } else {
+        latPrompt.textContent = 'Önceki ekranda gördüğün şüpheli hangi pencerede? Dokunarak yakala!';
+        // Shuffle 12 poses deterministically by detIdx
+        const order = SIL_POSES.map((_, i) => i).sort((a, b) => ((a * 7 + attState.detIdx * 5) % 13) - ((b * 7 + attState.detIdx * 5) % 13));
+        latStage.innerHTML = `
+          <div class="flex flex-col items-center gap-4 w-full max-w-2xl">
+            <div class="w-full rounded-3xl p-4 sm:p-5 bg-gradient-to-b from-indigo-950 via-purple-900 to-rose-900 border-4 border-slate-700 shadow-xl">
+              <div class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                ${order.map(pIdx => {
+                  const isOk = pIdx === ex.target;
+                  const isSel = attState.detSel === pIdx;
+                  let cls = 'bg-amber-100 border-amber-300 hover:border-yellow-400 hover:scale-105 text-slate-900';
+                  if (attState.checked) {
+                    if (isOk) cls = 'bg-emerald-200 border-emerald-500 ring-4 ring-emerald-300 text-emerald-950 scale-105';
+                    else if (isSel) cls = 'bg-rose-200 border-rose-500 ring-4 ring-rose-300 text-rose-950';
+                  }
+                  return `<button type="button" data-det="${pIdx}" class="aspect-[4/5] rounded-xl border-4 flex items-center justify-center shadow-md transition cursor-pointer ${cls}">
+                    <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 pointer-events-none">${SIL_POSES[pIdx].svg}</svg>
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 flex-wrap justify-center">
+              <button id="detPeekBtn" type="button" class="px-4 py-1.5 text-xs font-semibold rounded-full border border-slate-300 bg-white text-slate-700">👁️ Tekrar İncele</button>
+              <button id="detNextBtn" type="button" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-sm">Sonraki Vaka →</button>
+            </div>
+          </div>`;
+
+        document.getElementById('detPeekBtn')?.addEventListener('click', () => {
+          attState.detPhase = 'inspect';
+          attState.checked = false;
+          renderDetective();
+        });
+        latStage.querySelectorAll('[data-det]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (attState.checked) return;
+            attState.detSel = Number(btn.dataset.det);
+            attState.checked = true;
+            const ok = attState.detSel === ex.target;
+            latFeedback.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'border-green-200', 'bg-amber-50', 'text-amber-800', 'border-amber-200');
+            latFeedback.classList.add('border', ok ? 'bg-green-50' : 'bg-amber-50', ok ? 'text-green-800' : 'text-amber-800', ok ? 'border-green-200' : 'border-amber-200');
+            latFeedback.textContent = ok ? 'Tebrikler dedektif! Doğru gölgeyi yakaladın!' : 'Doğru pencere yeşil ile işaretlendi.';
+            renderDetective();
+          });
+        });
+        document.getElementById('detNextBtn')?.addEventListener('click', () => {
+          attState.detIdx = (attState.detIdx + 1) % DETECTIVE_DATA.length;
+          resetLatSelections();
+          renderAttention();
+        });
+      }
+    }
+
+    // =========================
+    // NEW MODULE 1: GÖRSEL HAFIZA EŞLEŞTİRME (Symbol ↔ Number/Letter Memory Coding)
+    // =========================
+    const VISMEM_DATA = [
+      { title: 'Sporcular & Rakamlar', pairs: [['🙋','4'],['⚽','3'],['🛹','6'],['🎾','5']], seq: [0,3,1,2,3,1,0,2] },
+      { title: 'Sevimli Hayvanlar', pairs: [['🐱','9'],['🐶','6'],['🦊','3'],['🐰','8']], seq: [1,3,0,2,3,0,2,1] },
+      { title: 'Ay Evreleri & Rakamlar', pairs: [['🌒','9'],['🌓','2'],['🌔','7'],['🌑','3']], seq: [0,1,3,0,1,2,3,0] },
+      { title: 'Duygu Yüzleri', pairs: [['🤓','1'],['😎','2'],['😊','3'],['😄','4']], seq: [3,0,1,2,3,0,2,1] },
+      { title: 'Renkli Şekiller & Harfler', pairs: [['🟥','a'],['🟦','b'],['🟩','z'],['🟧','v']], seq: [1,0,2,3,2,3,1,0] },
+      { title: 'Kelebekler & Harfler', pairs: [['🦋','q'],['🐝','x'],['🐞','w'],['🐢','z']], seq: [0,1,2,3,0,1,2,3] },
+      { title: 'Uzay & Rakamlar', pairs: [['🚀','5'],['⭐','8'],['🌙','2'],['🪐','7']], seq: [2,0,3,1,0,2,1,3] },
+      { title: 'Anahtar & Kilitler', pairs: [['🔑','7'],['🗝️','2'],['🔒','4'],['🔓','5']], seq: [0,1,2,3,1,0,3,2] }
+    ];
+
+    function renderVisMem() {
+      const ex = VISMEM_DATA[attState.vmIdx] || VISMEM_DATA[0];
+      latScoreBadge.textContent = `Eşleştirme ${attState.vmIdx + 1} / ${VISMEM_DATA.length}`;
+      latCategoryTag.textContent = `Görsel Hafıza Eşleştirme · ${ex.title}`;
+
+      if (attState.vmPhase === 'study') {
+        latPrompt.textContent = 'Üstteki simgeler ile karşılıklarını 10 saniye dikkatle incele, ardından kapatıp alttaki boşlukları doldur!';
+        latStage.innerHTML = `
+          <div class="flex flex-col items-center gap-5 w-full max-w-2xl">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full">
+              ${ex.pairs.map(([icon, code], i) => {
+                const bg = ['bg-emerald-50 border-emerald-300','bg-rose-50 border-rose-300','bg-amber-50 border-amber-300','bg-sky-50 border-sky-300'][i % 4];
+                return `<div class="rounded-3xl border-2 p-4 flex flex-col items-center gap-2 shadow-sm ${bg}">
+                  <span class="text-5xl sm:text-6xl">${icon}</span>
+                  <span class="w-12 h-12 rounded-2xl bg-white border-2 border-slate-200 flex items-center justify-center text-2xl sm:text-3xl font-extrabold text-slate-900 shadow-sm">${code}</span>
+                </div>`;
+              }).join('')}
+            </div>
+            <div class="flex items-center gap-2.5 flex-wrap justify-center">
+              <button id="vmTimer10Btn" type="button" class="px-5 py-2.5 rounded-full bg-purple-700 hover:bg-purple-800 text-white font-bold shadow-sm">⏱ 10 sn Sonra Gizle</button>
+              <button id="vmStartTestBtn" type="button" class="px-6 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-sm">Hafızama Aldım — Test Et →</button>
+            </div>
+          </div>`;
+        document.getElementById('vmTimer10Btn')?.addEventListener('click', () => {
+          if (attState.vmTimerId) clearTimeout(attState.vmTimerId);
+          showToast('10 saniye başladı...');
+          attState.vmTimerId = setTimeout(() => {
+            if (attState.area !== 'vismem') return;
+            attState.vmPhase = 'test';
+            renderVisMem();
+          }, 10000);
+        });
+        document.getElementById('vmStartTestBtn')?.addEventListener('click', () => {
+          if (attState.vmTimerId) { clearTimeout(attState.vmTimerId); attState.vmTimerId = null; }
+          attState.vmPhase = 'test';
+          renderVisMem();
+        });
+      } else {
+        latPrompt.textContent = 'Aklında kalan eşleştirmelere göre her simgenin altındaki kutuya karşılığını yaz!';
+        latStage.innerHTML = `
+          <div class="flex flex-col items-center gap-4 w-full max-w-3xl">
+            <button id="vmPeekBtn" type="button" class="px-4 py-1.5 text-xs font-semibold rounded-full border border-slate-300 bg-white text-slate-700">👁️ Tabloyu Tekrar Gör</button>
+            <div class="grid grid-cols-4 sm:grid-cols-8 gap-2.5 w-full">
+              ${ex.seq.map((pIdx, slot) => {
+                const [icon, ans] = ex.pairs[pIdx];
+                const val = attState.vmInputs[slot] ?? '';
+                const ok = attState.checked && val.trim().toLocaleLowerCase('tr-TR') === ans.toLocaleLowerCase('tr-TR');
+                const bad = attState.checked && !ok;
+                return `<div class="rounded-2xl border-2 p-2 flex flex-col items-center gap-2 shadow-sm ${ok ? 'bg-emerald-50 border-emerald-500' : (bad ? 'bg-rose-50 border-rose-500' : 'bg-white border-slate-200')}">
+                  <span class="text-3xl sm:text-4xl">${icon}</span>
+                  <input type="text" maxlength="2" data-vm-slot="${slot}" value="${escapeHtml(val)}" placeholder="?" class="w-12 h-11 text-center text-xl font-extrabold rounded-xl border-2 border-slate-200 outline-none focus:border-teal-600 bg-white" />
+                  ${attState.checked && bad ? `<span class="text-[11px] font-bold text-rose-700">${ans}</span>` : ''}
+                </div>`;
+              }).join('')}
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button id="vmCheckBtn" type="button" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-full shadow-sm">✓ Kontrol Et</button>
+              <button id="vmNextBtn" type="button" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-sm">Sonraki →</button>
+            </div>
+          </div>`;
+        document.getElementById('vmPeekBtn')?.addEventListener('click', () => {
+          attState.vmPhase = 'study';
+          attState.checked = false;
+          renderVisMem();
+        });
+        latStage.querySelectorAll('[data-vm-slot]').forEach(inp => {
+          inp.addEventListener('input', () => { attState.vmInputs[inp.dataset.vmSlot] = inp.value; });
+        });
+        document.getElementById('vmCheckBtn')?.addEventListener('click', () => {
+          attState.checked = true;
+          const okCount = ex.seq.filter((pIdx, slot) => (attState.vmInputs[slot] || '').trim().toLocaleLowerCase('tr-TR') === ex.pairs[pIdx][1].toLocaleLowerCase('tr-TR')).length;
+          const allOk = okCount === ex.seq.length;
+          latFeedback.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'border-green-200', 'bg-amber-50', 'text-amber-800', 'border-amber-200');
+          latFeedback.classList.add('border', allOk ? 'bg-green-50' : 'bg-amber-50', allOk ? 'text-green-800' : 'text-amber-800', allOk ? 'border-green-200' : 'border-amber-200');
+          latFeedback.textContent = allOk ? `Mükemmel! ${ex.seq.length}/${ex.seq.length} eşleştirmeyi doğru hatırladın!` : `${okCount}/${ex.seq.length} doğru. Yanlış kutuların altında doğru cevaplar yazıyor.`;
+          renderVisMem();
+        });
+        document.getElementById('vmNextBtn')?.addEventListener('click', () => {
+          attState.vmIdx = (attState.vmIdx + 1) % VISMEM_DATA.length;
+          resetLatSelections();
+          renderAttention();
+        });
+      }
+    }
+
+    // =========================
+    // NEW MODULE 2: MEKÂNSAL ALGI 2 (Color Dot Matrix Copying: 4x4, 5x5, 6x6)
+    // =========================
+    const CG_PAL = {
+      red: { label: 'Kırmızı', hex: '#EF4444' },
+      blue: { label: 'Mavi', hex: '#2563EB' },
+      green: { label: 'Yeşil', hex: '#16A34A' },
+      yellow: { label: 'Sarı', hex: '#FACC15' },
+      orange: { label: 'Turuncu', hex: '#F97316' }
+    };
+    const COLGRID_DATA = [
+      { n: 4, rows: [['blue','red','red','blue'],['red','green','green','red'],['red','green','green','red'],['blue','red','red','blue']] },
+      { n: 4, rows: [['yellow','blue','blue','orange'],['blue','yellow','orange','blue'],['blue','orange','yellow','blue'],['orange','blue','blue','yellow']] },
+      { n: 4, rows: [['orange','orange','green','blue'],['blue','green','green','blue'],['blue','green','green','blue'],['blue','green','orange','orange']] },
+      { n: 4, rows: [['green','green','blue','yellow'],['yellow','blue','green','green'],['green','green','blue','yellow'],['yellow','blue','green','green']] },
+      { n: 5, rows: [['yellow','yellow','yellow','yellow','yellow'],['green','red','red','red','green'],['green','red','red','red','green'],['green','red','red','red','green'],['yellow','yellow','yellow','yellow','yellow']] },
+      { n: 5, rows: [['orange','orange','green','green','green'],['orange','orange','blue','blue','blue'],['orange','orange','blue','orange','orange'],['blue','blue','blue','orange','orange'],['green','green','green','orange','orange']] },
+      { n: 5, rows: [['red','orange','orange','orange','red'],['orange','red','yellow','red','orange'],['orange','yellow','red','yellow','orange'],['orange','red','yellow','red','orange'],['red','orange','orange','orange','red']] },
+      { n: 5, rows: [['green','green','blue','green','green'],['green','yellow','blue','yellow','green'],['blue','yellow','blue','yellow','blue'],['blue','yellow','yellow','yellow','blue'],['blue','green','blue','green','blue']] },
+      { n: 6, rows: [['blue','yellow','green','yellow','green','blue'],['yellow','blue','red','red','blue','yellow'],['green','red','blue','blue','red','green'],['yellow','red','blue','blue','red','yellow'],['green','blue','red','red','blue','green'],['blue','yellow','green','yellow','green','blue']] },
+      { n: 6, rows: [['red','red','red','red','red','red'],['red','orange','blue','blue','green','red'],['red','blue','orange','green','blue','red'],['red','blue','green','orange','blue','red'],['red','green','blue','blue','orange','red'],['red','red','red','red','red','red']] },
+      { n: 6, rows: [['green','green','green','green','green','green'],['green','red','red','red','red','green'],['green','red','orange','orange','red','green'],['green','red','orange','orange','red','green'],['green','red','red','red','red','green'],['green','green','green','green','green','green']] },
+      { n: 6, rows: [['orange','red','blue','blue','red','orange'],['red','red','blue','blue','red','red'],['blue','blue','blue','blue','blue','blue'],['blue','blue','blue','blue','blue','blue'],['red','red','blue','blue','red','red'],['orange','red','blue','blue','red','orange']] }
+    ];
+
+    function renderColGrid() {
+      const ex = COLGRID_DATA[attState.cgIdx] || COLGRID_DATA[0];
+      latScoreBadge.textContent = `Desen ${attState.cgIdx + 1} / ${COLGRID_DATA.length} (${ex.n}×${ex.n})`;
+      latCategoryTag.textContent = `Mekânsal Algı 2 · Renkli Daire Kopyalama`;
+      latPrompt.textContent = 'Alttan bir renk seç ve sağdaki boş dairelere dokunarak soldaki desenin aynısını oluştur!';
+
+      const dotSize = ex.n === 6 ? 'w-7 h-7 sm:w-9 sm:h-9' : (ex.n === 5 ? 'w-8 h-8 sm:w-10 sm:h-10' : 'w-10 h-10 sm:w-12 sm:h-12');
+      const refHtml = ex.rows.map(row => row.map(col =>
+        `<div class="${dotSize} rounded-full border-2 border-slate-700/60 shadow-inner" style="background:${CG_PAL[col].hex}"></div>`
+      ).join('')).join('');
+
+      const userHtml = ex.rows.map((row, r) => row.map((ansCol, c) => {
+        const key = `${r}-${c}`;
+        const picked = attState.cgGrid[key];
+        const bg = picked ? CG_PAL[picked].hex : '#ffffff';
+        let ring = 'border-slate-500';
+        if (attState.checked) {
+          ring = picked === ansCol ? 'border-emerald-600 ring-2 ring-emerald-300' : 'border-rose-600 ring-2 ring-rose-300';
+        }
+        return `<button type="button" data-cg="${key}" class="${dotSize} rounded-full border-2 transition cursor-pointer hover:scale-110 ${ring}" style="background:${bg}"></button>`;
+      }).join('')).join('');
+
+      const palHtml = Object.entries(CG_PAL).map(([k, v]) => {
+        const active = attState.cgBrush === k;
+        return `<button type="button" data-brush="${k}" class="px-3 py-1.5 rounded-full border-2 flex items-center gap-1.5 text-xs font-bold transition ${active ? 'border-slate-900 bg-slate-100 scale-105 shadow-sm' : 'border-slate-200 bg-white'}">
+          <span class="w-4 h-4 rounded-full border border-slate-700/40" style="background:${v.hex}"></span>${v.label}
+        </button>`;
+      }).join('');
+
+      latStage.innerHTML = `
+        <div class="flex flex-col items-center gap-4 w-full max-w-3xl">
+          <div class="flex flex-wrap items-center justify-center gap-2">${palHtml}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+            <div class="bg-white rounded-3xl border-2 border-teal-300 p-4 flex flex-col items-center shadow-sm">
+              <span class="text-xs font-extrabold text-teal-800 mb-3">👁️ Örnek Desen</span>
+              <div class="grid gap-2" style="grid-template-columns: repeat(${ex.n}, minmax(0, 1fr));">${refHtml}</div>
+            </div>
+            <div class="bg-amber-50/50 rounded-3xl border-2 border-amber-300 p-4 flex flex-col items-center shadow-sm">
+              <span class="text-xs font-extrabold text-amber-800 mb-3">🎨 Boya &amp; Kopyala</span>
+              <div class="grid gap-2" style="grid-template-columns: repeat(${ex.n}, minmax(0, 1fr));">${userHtml}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap justify-center">
+            <button id="cgClearBtn" type="button" class="px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full border border-slate-300 bg-white">Temizle</button>
+            <button id="cgCheckBtn" type="button" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-full shadow-sm">✓ Kontrol Et</button>
+            <button id="cgNextBtn" type="button" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-sm">Sonraki →</button>
+          </div>
+        </div>`;
+
+      latStage.querySelectorAll('[data-brush]').forEach(b => b.addEventListener('click', () => {
+        attState.cgBrush = b.dataset.brush;
+        renderColGrid();
+      }));
+      latStage.querySelectorAll('[data-cg]').forEach(cell => cell.addEventListener('click', () => {
+        if (attState.checked) return;
+        const k = cell.dataset.cg;
+        if (attState.cgGrid[k] === attState.cgBrush) delete attState.cgGrid[k];
+        else attState.cgGrid[k] = attState.cgBrush;
+        renderColGrid();
+      }));
+      document.getElementById('cgClearBtn')?.addEventListener('click', () => {
+        attState.cgGrid = {};
+        attState.checked = false;
+        latFeedback.classList.add('hidden');
+        renderColGrid();
+      });
+      document.getElementById('cgCheckBtn')?.addEventListener('click', () => {
+        attState.checked = true;
+        let ok = 0, total = ex.n * ex.n;
+        ex.rows.forEach((row, r) => row.forEach((col, c) => { if (attState.cgGrid[`${r}-${c}`] === col) ok++; }));
+        const allOk = ok === total;
+        latFeedback.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'border-green-200', 'bg-amber-50', 'text-amber-800', 'border-amber-200');
+        latFeedback.classList.add('border', allOk ? 'bg-green-50' : 'bg-amber-50', allOk ? 'text-green-800' : 'text-amber-800', allOk ? 'border-green-200' : 'border-amber-200');
+        latFeedback.textContent = allOk ? 'Mükemmel! Tüm daireleri doğru renge boyadın!' : `${ok}/${total} daire doğru. Kırmızı çerçeveli daireleri kontrol et.`;
+        renderColGrid();
+      });
+      document.getElementById('cgNextBtn')?.addEventListener('click', () => {
+        attState.cgIdx = (attState.cgIdx + 1) % COLGRID_DATA.length;
+        resetLatSelections();
+        renderAttention();
+      });
+    }
+
+    // =========================
+    // NEW MODULE 3: HARFLERİ TANILAMA (Correct vs Mirrored / Upside-Down Letter ID)
+    // =========================
+    const LETTERID_DATA = [
+      { letter: 'A', dist: 'flipY' }, { letter: 'a', dist: 'flipY' },
+      { letter: 'B', dist: 'flipX' }, { letter: 'b', dist: 'flipX' },
+      { letter: 'C', dist: 'flipX' }, { letter: 'D', dist: 'flipX' },
+      { letter: 'd', dist: 'flipX' }, { letter: 'E', dist: 'flipX' },
+      { letter: 'e', dist: 'flipX' }, { letter: 'F', dist: 'flipX' },
+      { letter: 'f', dist: 'flipX' }, { letter: 'G', dist: 'flipX' },
+      { letter: 'g', dist: 'flipX' }, { letter: 'K', dist: 'flipX' },
+      { letter: 'L', dist: 'flipX' }, { letter: 'N', dist: 'flipX' },
+      { letter: 'P', dist: 'flipX' }, { letter: 'p', dist: 'flipX' },
+      { letter: 'R', dist: 'flipX' }, { letter: 'Z', dist: 'flipX' }
+    ];
+
+    function renderLetterId() {
+      const ex = LETTERID_DATA[attState.liIdx] || LETTERID_DATA[0];
+      latScoreBadge.textContent = `Harf ${attState.liIdx + 1} / ${LETTERID_DATA.length}`;
+      latCategoryTag.textContent = `Harfleri Tanılama · "${ex.letter}" Harfi`;
+      latPrompt.textContent = `Sadece DOĞRU yönlü "${ex.letter}" harflerine dokunup daire içine al! (Ters/ayna olanları seçme)`;
+
+      // Deterministic 20-letter field with ~11 correct and ~9 reversed
+      const items = Array.from({length: 20}, (_, i) => {
+        const isCorrect = ((i * 5 + attState.liIdx * 3) % 7) !== 0 && ((i * 3 + attState.liIdx) % 5) !== 1;
+        return { i, isCorrect };
+      });
+      const xf = ex.dist === 'flipY' ? 'scaleY(-1)' : 'scaleX(-1)';
+
+      latStage.innerHTML = `
+        <div class="flex flex-col items-center gap-4 w-full max-w-2xl">
+          <div class="w-full bg-white rounded-3xl border-2 border-slate-200 p-4 sm:p-6 grid grid-cols-5 gap-3 shadow-sm">
+            ${items.map(it => {
+              const sel = attState.liSel.includes(it.i);
+              let cls = 'bg-slate-50 border-slate-200 hover:border-teal-400 text-slate-900';
+              if (attState.checked) {
+                if (it.isCorrect && sel) cls = 'bg-emerald-100 border-emerald-600 text-emerald-900 ring-2 ring-emerald-300';
+                else if (it.isCorrect && !sel) cls = 'bg-amber-50 border-amber-500 border-dashed text-amber-900';
+                else if (!it.isCorrect && sel) cls = 'bg-rose-100 border-rose-500 text-rose-900 ring-2 ring-rose-300';
+              } else if (sel) {
+                cls = 'bg-teal-100 border-teal-700 text-teal-900 ring-2 ring-teal-300';
+              }
+              return `<button type="button" data-li="${it.i}" class="aspect-square rounded-full border-2 text-3xl sm:text-4xl font-bold flex items-center justify-center transition cursor-pointer ${cls}" style="font-family:'Andika','Lexend',sans-serif;">
+                <span style="display:inline-block; ${it.isCorrect ? '' : 'transform:' + xf + ';'}">${ex.letter}</span>
+              </button>`;
+            }).join('')}
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button id="liCheckBtn" type="button" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-full shadow-sm">✓ Kontrol Et</button>
+            <button id="liNextBtn" type="button" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-sm">Sonraki Harf →</button>
+          </div>
+        </div>`;
+
+      latStage.querySelectorAll('[data-li]').forEach(btn => btn.addEventListener('click', () => {
+        if (attState.checked) return;
+        const i = Number(btn.dataset.li);
+        const pos = attState.liSel.indexOf(i);
+        if (pos >= 0) attState.liSel.splice(pos, 1);
+        else attState.liSel.push(i);
+        renderLetterId();
+      }));
+      document.getElementById('liCheckBtn')?.addEventListener('click', () => {
+        attState.checked = true;
+        const targets = items.filter(x => x.isCorrect).map(x => x.i);
+        const hits = targets.filter(t => attState.liSel.includes(t)).length;
+        const wrongs = attState.liSel.filter(s => !targets.includes(s)).length;
+        const ok = hits === targets.length && wrongs === 0;
+        latFeedback.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'border-green-200', 'bg-amber-50', 'text-amber-800', 'border-amber-200');
+        latFeedback.classList.add('border', ok ? 'bg-green-50' : 'bg-amber-50', ok ? 'text-green-800' : 'text-amber-800', ok ? 'border-green-200' : 'border-amber-200');
+        latFeedback.textContent = ok ? `Harika! "${ex.letter}" harflerinin tamamını (${hits}/${targets.length}) hatasız buldun!` : `Doğru: ${hits}/${targets.length} · Hatalı seçim: ${wrongs}. Sarı kesikli daireler atlananları gösterir.`;
+        renderLetterId();
+      });
+      document.getElementById('liNextBtn')?.addEventListener('click', () => {
+        attState.liIdx = (attState.liIdx + 1) % LETTERID_DATA.length;
+        resetLatSelections();
+        renderAttention();
+      });
+    }
+
+    // =========================
+    // NEW MODULE 4: HARF FARKINDALIĞI (Overlapping Hidden Letters Outline Canvas)
+    // =========================
+    const LETTERAWARE_DATA = [
+      { letter: 'a', count: 5 }, { letter: 'b', count: 6 },
+      { letter: 'd', count: 5 }, { letter: 'e', count: 6 },
+      { letter: 'g', count: 5 }, { letter: 'k', count: 6 },
+      { letter: 'm', count: 5 }, { letter: 'n', count: 6 },
+      { letter: 'ö', count: 5 }, { letter: 'p', count: 5 },
+      { letter: 's', count: 6 }, { letter: 'ü', count: 5 }
+    ];
+
+    function renderLetterAware() {
+      const ex = LETTERAWARE_DATA[attState.laIdx] || LETTERAWARE_DATA[0];
+      latScoreBadge.textContent = `Harf ${attState.laIdx + 1} / ${LETTERAWARE_DATA.length}`;
+      latCategoryTag.textContent = `Harf Farkındalığı · "${ex.letter}" Harfini Bul`;
+      latPrompt.textContent = `Çizgiler arasına gizlenmiş tüm "${ex.letter}" harflerine dokunarak bul! (Bulunan: ${attState.laFound.length} / ${ex.count})`;
+
+      // Precomputed clean spread coordinates for 5 or 6 letters so they overlap guide boxes nicely
+      const coords = [
+        [75, 110, 115], [220, 95, 92], [150, 185, 130], [285, 195, 86], [70, 235, 100], [210, 240, 105]
+      ].slice(0, ex.count);
+      const boxes = [
+        [30, 35, 165, 115], [140, 25, 185, 120], [55, 115, 195, 125], [170, 100, 155, 145], [35, 155, 160, 100]
+      ];
+      const boxSvg = boxes.map(([x,y,w,h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.7"/>`).join('');
+      const lettersSvg = coords.map(([x,y,sz], i) => {
+        const found = attState.laFound.includes(i);
+        return `<text data-la="${i}" x="${x}" y="${y}" font-size="${sz}" font-family="'Andika','Nunito',sans-serif" font-weight="700"
+          fill="${found ? 'rgba(14,77,78,0.38)' : 'none'}"
+          stroke="${found ? '#0E4D4E' : '#334155'}"
+          stroke-width="${found ? '2.8' : '1.6'}"
+          stroke-dasharray="${found ? '' : '3 2.5'}"
+          class="cursor-pointer transition select-none">${ex.letter}</text>`;
+      }).join('');
+
+      latStage.innerHTML = `
+        <div class="flex flex-col items-center gap-4 w-full max-w-2xl">
+          <div class="flex items-center gap-3">
+            <div class="w-16 h-16 rounded-2xl bg-purple-50 border-2 border-purple-400 flex items-center justify-center text-4xl font-extrabold text-purple-900 shadow-sm">${ex.letter}</div>
+            <span class="px-4 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 font-bold text-sm">Bulunan: ${attState.laFound.length} / ${ex.count}</span>
+          </div>
+          <div class="w-full max-w-xl bg-slate-100 rounded-3xl border-2 border-slate-300 p-3 shadow-inner">
+            <svg viewBox="0 0 360 280" class="w-full h-auto">${boxSvg}${lettersSvg}</svg>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button id="laResetBtn" type="button" class="px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full border border-slate-300 bg-white">Temizle</button>
+            <button id="laNextBtn" type="button" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-sm">Sonraki Harf →</button>
+          </div>
+        </div>`;
+
+      latStage.querySelectorAll('[data-la]').forEach(el => el.addEventListener('click', () => {
+        const i = Number(el.dataset.la);
+        if (!attState.laFound.includes(i)) attState.laFound.push(i);
+        if (attState.laFound.length === ex.count) {
+          latFeedback.classList.remove('hidden', 'bg-amber-50', 'text-amber-800', 'border-amber-200');
+          latFeedback.classList.add('border', 'bg-green-50', 'text-green-800', 'border-green-200');
+          latFeedback.textContent = `Tebrikler! "${ex.letter}" harflerinin tamamını (${ex.count}/${ex.count}) buldun!`;
+        }
+        renderLetterAware();
+      }));
+      document.getElementById('laResetBtn')?.addEventListener('click', () => {
+        attState.laFound = [];
+        latFeedback.classList.add('hidden');
+        renderLetterAware();
+      });
+      document.getElementById('laNextBtn')?.addEventListener('click', () => {
+        attState.laIdx = (attState.laIdx + 1) % LETTERAWARE_DATA.length;
         resetLatSelections();
         renderAttention();
       });
