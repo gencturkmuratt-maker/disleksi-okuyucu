@@ -893,6 +893,7 @@
           <button id="syncStopBtn" type="button" class="hidden px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
             ⏹ Durdur
           </button>
+          <span id="syncStatusText" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200"></span>
         </div>
       </div>
 
@@ -6302,7 +6303,7 @@
           centerFocusOnElement(el);
           if (roAssist.playing) {
             roAssist.currentIdx = Number(el.dataset.roWord) || 0;
-            playCurrentSyncUnit();
+            playCurrentSyncUnit(true);
           }
         });
       });
@@ -6355,14 +6356,43 @@
       if (roAssist.timerId) { clearTimeout(roAssist.timerId); roAssist.timerId = null; }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       clearRoHighlights();
+      setSyncStatus('');
       syncControlUi();
     }
 
-    function playCurrentSyncUnit() {
+    const syncStatusText = document.getElementById('syncStatusText');
+    let roVoices = [];
+    function refreshRoVoices() {
+      if (!('speechSynthesis' in window)) return;
+      roVoices = window.speechSynthesis.getVoices() || [];
+    }
+    if ('speechSynthesis' in window) {
+      refreshRoVoices();
+      window.speechSynthesis.addEventListener?.('voiceschanged', refreshRoVoices);
+    }
+    function pickTurkishVoice() {
+      if (!roVoices.length && 'speechSynthesis' in window) refreshRoVoices();
+      return roVoices.find(v => (v.lang || '').toLowerCase().startsWith('tr'))
+          || roVoices.find(v => /turk/i.test(v.name || ''))
+          || null;
+    }
+    function setSyncStatus(msg, isWarn = false) {
+      if (!syncStatusText) return;
+      if (!msg) { syncStatusText.classList.add('hidden'); return; }
+      syncStatusText.classList.remove('hidden', 'bg-teal-50', 'text-teal-800', 'border-teal-200', 'bg-amber-50', 'text-amber-800', 'border-amber-200');
+      syncStatusText.classList.add(isWarn ? 'bg-amber-50' : 'bg-teal-50', isWarn ? 'text-amber-800' : 'text-teal-800', isWarn ? 'border-amber-200' : 'border-teal-200');
+      syncStatusText.textContent = msg;
+    }
+
+    function playCurrentSyncUnit(forceCancel = false) {
       if (!roAssist.playing || roAssist.paused) return;
       if (roAssist.timerId) { clearTimeout(roAssist.timerId); roAssist.timerId = null; }
       const u = roAssist.units[roAssist.currentIdx];
-      if (!u) { stopSyncRead(); return; }
+      if (!u) {
+        setSyncStatus('');
+        stopSyncRead();
+        return;
+      }
 
       clearRoHighlights();
       if (u.kind === 'syl') {
@@ -6387,24 +6417,41 @@
       const advance = () => {
         if (!roAssist.playing || roAssist.paused) return;
         roAssist.currentIdx += 1;
-        roAssist.timerId = setTimeout(playCurrentSyncUnit, u.pauseMs);
+        roAssist.timerId = setTimeout(() => playCurrentSyncUnit(false), u.pauseMs);
       };
 
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utt = new SpeechSynthesisUtterance(u.text);
-        utt.lang = 'tr-TR';
-        utt.rate = u.kind === 'syl' ? Math.max(0.65, rate * 0.9) : rate;
-        let done = false;
-        const finish = () => { if (done) return; done = true; advance(); };
-        utt.onend = finish;
-        utt.onerror = finish;
-        // Safety fallback timer in case WebView misses onend
-        const estMs = Math.max(450, u.text.length * 140 / Math.max(0.5, rate)) + 900;
-        roAssist.timerId = setTimeout(finish, estMs);
-        window.speechSynthesis.speak(utt);
+      const speakText = (u.text || '').replace(/[❚❚•]/g, '').trim();
+      if ('speechSynthesis' in window && speakText) {
+        try {
+          if (forceCancel) window.speechSynthesis.cancel();
+          const trVoice = pickTurkishVoice();
+          setSyncStatus(trVoice ? `🔊 Sesli takip (${trVoice.lang})` : '👁️ Görsel takip aktif (tarayıcıda Türkçe ses yok — indirip Chrome/Edge ile açabilirsiniz)', !trVoice);
+
+          const startSpeak = () => {
+            if (!roAssist.playing || roAssist.paused) return;
+            window.speechSynthesis.resume();
+            const utt = new SpeechSynthesisUtterance(speakText);
+            if (trVoice) utt.voice = trVoice;
+            utt.lang = 'tr-TR';
+            utt.volume = 1;
+            utt.rate = u.kind === 'syl' ? Math.max(0.65, rate * 0.9) : rate;
+            let done = false;
+            const finish = () => { if (done) return; done = true; advance(); };
+            utt.onend = finish;
+            utt.onerror = finish;
+            const estMs = Math.max(550, speakText.length * 145 / Math.max(0.5, rate)) + 1100;
+            roAssist.timerId = setTimeout(finish, estMs);
+            window.speechSynthesis.speak(utt);
+          };
+          if (forceCancel) setTimeout(startSpeak, 80);
+          else startSpeak();
+        } catch (err) {
+          setSyncStatus('👁️ Ses açılamadı — görsel takip aktif', true);
+          roAssist.timerId = setTimeout(advance, Math.max(400, 700 / Math.max(0.5, rate)));
+        }
       } else {
-        roAssist.timerId = setTimeout(advance, Math.max(350, 650 / Math.max(0.5, rate)));
+        setSyncStatus('👁️ Görsel takip aktif (tarayıcı sesi desteklemiyor)', true);
+        roAssist.timerId = setTimeout(advance, Math.max(400, 700 / Math.max(0.5, rate)));
       }
     }
 
@@ -6447,7 +6494,7 @@
       if (roAssist.paused && roAssist.playing) {
         roAssist.paused = false;
         syncControlUi();
-        playCurrentSyncUnit();
+        playCurrentSyncUnit(true);
         return;
       }
       roAssist.units = collectSyncUnits();
@@ -6456,7 +6503,7 @@
       roAssist.paused = false;
       if (roAssist.currentIdx >= roAssist.units.length) roAssist.currentIdx = 0;
       syncControlUi();
-      playCurrentSyncUnit();
+      playCurrentSyncUnit(true);
     });
     syncPauseBtn?.addEventListener('click', () => {
       roAssist.paused = true;
