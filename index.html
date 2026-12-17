@@ -478,6 +478,10 @@
     .ro-syl-unit {
       border-radius: 0.25rem;
       transition: background-color 0.12s ease, color 0.12s ease;
+      cursor: pointer;
+    }
+    .ro-syl-unit:hover {
+      background-color: rgba(224, 90, 58, 0.16);
     }
     .ro-sync-syl {
       background-color: #E05A3A !important;
@@ -885,6 +889,10 @@
           <button id="syncPlayBtn" type="button" class="px-3.5 py-1.5 text-xs font-bold rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">
             🔊 Eş Zamanlı Oku
           </button>
+          <div class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 overflow-hidden shadow-sm">
+            <button id="syncPrevStepBtn" type="button" title="Önceki hece / kelime / cümle" class="px-2.5 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-slate-200 transition">◀</button>
+            <button id="syncNextStepBtn" type="button" title="Sonraki hece / kelime / cümle" class="px-2.5 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-slate-200 border-l border-slate-200 transition">İlerle ▶</button>
+          </div>
           <button id="syncTestBtn" type="button" title="Sesi test et" class="px-2.5 py-1.5 text-xs font-semibold rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition">
             🔔 Ses Test
           </button>
@@ -6295,18 +6303,43 @@
         p.innerHTML = htmlSents;
       });
 
+      // Click any individual syllable (in Hece Hece mode) to jump & highlight that exact syllable
+      readerContent.querySelectorAll('.ro-syl-unit').forEach(el => {
+        el.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const sIdx = Number(el.dataset.roSyl) || 0;
+          roAssist.units = collectSyncUnits();
+          roAssist.currentIdx = sIdx;
+          highlightManualUnit(sIdx, true);
+        });
+      });
+
       // Click any word to start blend / jump synchronized reading
       readerContent.querySelectorAll('.ro-word').forEach(el => {
         el.addEventListener('click', () => {
           const raw = el.dataset.roRaw || el.textContent;
           if (roAssist.sylBlend) showSyllableBlend(raw);
+          if (roAssist.readMode === 'syllable') {
+            const firstSyl = el.querySelector('.ro-syl-unit');
+            if (firstSyl) {
+              roAssist.units = collectSyncUnits();
+              roAssist.currentIdx = Number(firstSyl.dataset.roSyl) || 0;
+              highlightManualUnit(roAssist.currentIdx, true);
+              return;
+            }
+          }
           clearRoHighlights();
           el.classList.add('ro-sync-word');
           const sentEl = el.closest('.ro-sent');
           if (sentEl && roAssist.lineTrack) sentEl.classList.add('ro-sync-sent');
           centerFocusOnElement(el);
-          if (roAssist.playing) {
+          roAssist.units = collectSyncUnits();
+          if (roAssist.readMode === 'sentence' && sentEl) {
+            roAssist.currentIdx = Number(sentEl.dataset.roSent) || 0;
+          } else {
             roAssist.currentIdx = Number(el.dataset.roWord) || 0;
+          }
+          if (roAssist.playing) {
             playCurrentSyncUnit(true);
           }
         });
@@ -6515,6 +6548,67 @@
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       syncControlUi();
     });
+    function highlightManualUnit(idx, trySpeak = false) {
+      if (!roAssist.units.length) roAssist.units = collectSyncUnits();
+      if (!roAssist.units.length) return;
+      const safeIdx = Math.max(0, Math.min(roAssist.units.length - 1, idx));
+      roAssist.currentIdx = safeIdx;
+      const u = roAssist.units[safeIdx];
+      clearRoHighlights();
+      if (u.kind === 'syl') {
+        u.el.classList.add('ro-sync-syl');
+        const w = u.el.closest('.ro-word');
+        if (w) {
+          w.classList.add('ro-sync-word');
+          if (roAssist.sylBlend) showSyllableBlend(w.dataset.roRaw || w.textContent);
+        }
+      } else if (u.kind === 'sent') {
+        u.el.classList.add('ro-sync-sent');
+      } else {
+        u.el.classList.add('ro-sync-word');
+        if (roAssist.sylBlend) showSyllableBlend(u.text);
+      }
+      const sentEl = u.el.closest('.ro-sent');
+      if (sentEl && (roAssist.lineTrack || u.kind === 'sent')) sentEl.classList.add('ro-sync-sent');
+      u.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      centerFocusOnElement(u.el);
+      const label = u.kind === 'syl' ? 'Hece' : (u.kind === 'sent' ? 'Cümle' : 'Kelime');
+      setSyncStatus(`${label}: ${safeIdx + 1} / ${roAssist.units.length}`, false);
+      if (trySpeak && roAssist.playing && !roAssist.paused) {
+        playCurrentSyncUnit(true);
+      }
+    }
+
+    document.getElementById('syncPrevStepBtn')?.addEventListener('click', () => {
+      if (roAssist.playing) stopSyncRead();
+      roAssist.units = collectSyncUnits();
+      highlightManualUnit((roAssist.currentIdx || 0) - 1, false);
+    });
+    document.getElementById('syncNextStepBtn')?.addEventListener('click', () => {
+      if (roAssist.playing) stopSyncRead();
+      roAssist.units = collectSyncUnits();
+      const next = (roAssist.currentIdx || 0) + 1;
+      highlightManualUnit(next >= roAssist.units.length ? 0 : next, false);
+    });
+
+    // Keyboard ← / → manual step support when in Reading mode
+    document.addEventListener('keydown', (e) => {
+      if (state.activeSection !== 'reading' || state.isEditing) return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (roAssist.readMode === 'normal' && !roAssist.wordTrack && !roAssist.lineTrack) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        roAssist.units = collectSyncUnits();
+        const next = (roAssist.currentIdx || 0) + 1;
+        highlightManualUnit(next >= roAssist.units.length ? 0 : next, false);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        roAssist.units = collectSyncUnits();
+        highlightManualUnit((roAssist.currentIdx || 0) - 1, false);
+      }
+    });
+
     syncStopBtn?.addEventListener('click', stopSyncRead);
     document.getElementById('syncTestBtn')?.addEventListener('click', () => {
       if (!('speechSynthesis' in window)) {
@@ -6531,12 +6625,24 @@
         utt.lang = 'tr-TR';
         utt.rate = 0.9;
         utt.volume = 1;
-        setSyncStatus(
-          trVoice
-            ? `🔊 Ses testi gönderildi (${trVoice.name})`
-            : '⚠️ Türkçe ses bulunamadı — Windows: Ayarlar → Saat ve Dil → Konuşma → Türkçe ses ekleyin',
-          !trVoice
-        );
+        let started = false;
+        utt.onstart = () => {
+          started = true;
+          setSyncStatus(`🔊 Ses çalıyor (${trVoice ? trVoice.name : 'varsayılan'})`, false);
+        };
+        utt.onerror = (ev) => {
+          setSyncStatus(`⚠️ Ses engellendi/hata (${ev.error || 'bilinmiyor'}) — dosyayı indirip Edge/Chrome ile açın`, true);
+        };
+        setTimeout(() => {
+          if (!started) {
+            setSyncStatus(
+              trVoice
+                ? '⚠️ Önizleme sesi engelliyor olabilir — dosyayı indirip Chrome/Edge ile açın'
+                : '⚠️ Türkçe ses paketi yok (toplam ses: ' + roVoices.length + ') — Edge ile açın veya Windows Türkçe ses ekleyin',
+              true
+            );
+          }
+        }, 1200);
         window.speechSynthesis.speak(utt);
       }, 60);
     });
