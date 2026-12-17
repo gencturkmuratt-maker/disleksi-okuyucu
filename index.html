@@ -802,15 +802,72 @@
         min-height: 112px;
       }
     }
+
+    /* === Keep portrait hotspot SVG locked 1:1 to its <img> in Fullscreen === */
+    #attentionStageCard:fullscreen #latStage .relative > svg,
+    #attentionStageCard.stage-fs-active #latStage .relative > svg {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+      inset: 0 !important;
+    }
+    #attentionStageCard:fullscreen #latStage .relative.aspect-square,
+    #attentionStageCard.stage-fs-active #latStage .relative.aspect-square {
+      max-width: 440px !important;
+      width: 100% !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    /* === Guaranteed No-Clip Single-Screen Home Hub (1280x720, 1366x768, 1440x900, Tablet) === */
+    @media (min-width: 1024px) {
+      #roHomeHub {
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+        padding: 1rem 2rem 0.75rem !important;
+      }
+      #roHomeHub > .max-w-5xl:first-child {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        gap: 0.65rem !important;
+      }
+      #roHomeHub .ro-hub-card {
+        padding: 1rem 1.25rem !important;
+        gap: 0.45rem !important;
+        border-radius: 1.5rem !important;
+      }
+      #roHomeHub .ro-hub-card p {
+        font-size: 0.8rem !important;
+        line-height: 1.38 !important;
+      }
+      #roHomeHub .ro-hub-card h3 {
+        font-size: 1.15rem !important;
+        margin-bottom: 0.2rem !important;
+      }
+    }
+    /* When Home Hub is visible, lock body so no scroll bar leaks underneath */
+    body.ro-hub-open {
+      overflow: hidden;
+    }
+    @media (max-width: 1023px) {
+      body.ro-hub-open {
+        overflow-y: auto;
+      }
+    }
   </style>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&family=Quicksand:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
   </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+<body class="ro-hub-open bg-slate-100 text-slate-800 min-h-screen flex flex-col">
   <!-- Modern Home Hub (Card Discovery View) -->
-  <div id="roHomeHub" class="flex flex-col justify-between px-4 sm:px-8 py-8 sm:py-12">
+  <div id="roHomeHub" class="flex flex-col justify-between px-4 sm:px-8 py-4 sm:py-5 lg:h-[100dvh] lg:max-h-[100dvh] lg:overflow-hidden">
     <div class="max-w-5xl w-full mx-auto">
       <!-- Hub Top Brand Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-5">
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-2xl bg-[#0E4D4E] border-2 border-amber-400/80 flex items-center justify-center shadow-md">
             <svg viewBox="0 0 36 28" class="w-8 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -831,11 +888,11 @@
       </div>
 
       <!-- Hero Copy -->
-      <div class="text-center max-w-2xl mx-auto mb-10">
+      <div class="text-center max-w-2xl mx-auto mb-4 sm:mb-5">
         <span class="inline-block px-4 py-1 rounded-full bg-[#E6F3F2] border border-[#B5D9D7] text-[#0E4D4E] text-xs font-bold tracking-wide mb-3">
           Hangi çalışmayla başlamak istersin?
         </span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1C2B2B] leading-tight tracking-tight">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1C2B2B] leading-tight tracking-tight">
           Her çocuk rahat ve akıcı okuyabilir
         </h2>
         <p class="text-sm sm:text-base text-[#5B6B6B] mt-3 leading-relaxed">
@@ -844,10 +901,10 @@
       </div>
 
       <!-- 4 Main Module Cards (2x2) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-        <button type="button" data-hub-go="reading" class="ro-hub-card text-left p-6 sm:p-7 flex flex-col gap-4 group hover:border-[#1F8A8C] cursor-pointer">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+        <button type="button" data-hub-go="reading" class="ro-hub-card text-left p-4 sm:p-5 flex flex-col gap-2.5 group hover:border-[#1F8A8C] cursor-pointer">
           <div class="flex items-center justify-between">
-            <div class="w-14 h-14 rounded-2xl bg-[#E6F3F2] text-[#0E4D4E] flex items-center justify-center text-3xl shadow-sm group-hover:scale-110 transition">📖</div>
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#E6F3F2] text-[#0E4D4E] flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition">📖</div>
             <span class="px-3 py-1 rounded-full bg-[#E6F3F2] text-[#0E4D4E] text-xs font-bold">250+ Metin</span>
           </div>
           <div>
@@ -862,9 +919,9 @@
           </div>
         </button>
 
-        <button type="button" data-hub-go="tach" class="ro-hub-card text-left p-6 sm:p-7 flex flex-col gap-4 group hover:border-[#F0A500] cursor-pointer">
+        <button type="button" data-hub-go="tach" class="ro-hub-card text-left p-4 sm:p-5 flex flex-col gap-2.5 group hover:border-[#F0A500] cursor-pointer">
           <div class="flex items-center justify-between">
-            <div class="w-14 h-14 rounded-2xl bg-[#FEF5DF] text-[#B45309] flex items-center justify-center text-3xl shadow-sm group-hover:scale-110 transition">⚡</div>
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#FEF5DF] text-[#B45309] flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition">⚡</div>
             <span class="px-3 py-1 rounded-full bg-[#FEF5DF] text-[#B45309] text-xs font-bold">1–9 Harf · 12 sn</span>
           </div>
           <div>
@@ -879,9 +936,9 @@
           </div>
         </button>
 
-        <button type="button" data-hub-go="shadow" class="ro-hub-card text-left p-6 sm:p-7 flex flex-col gap-4 group hover:border-[#E05A3A] cursor-pointer">
+        <button type="button" data-hub-go="shadow" class="ro-hub-card text-left p-4 sm:p-5 flex flex-col gap-2.5 group hover:border-[#E05A3A] cursor-pointer">
           <div class="flex items-center justify-between">
-            <div class="w-14 h-14 rounded-2xl bg-[#FCECE7] text-[#E05A3A] flex items-center justify-center text-3xl shadow-sm group-hover:scale-110 transition">👁️</div>
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#FCECE7] text-[#E05A3A] flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition">👁️</div>
             <span class="px-3 py-1 rounded-full bg-[#FCECE7] text-[#E05A3A] text-xs font-bold">10–450 K/dk</span>
           </div>
           <div>
@@ -896,9 +953,9 @@
           </div>
         </button>
 
-        <button type="button" data-hub-go="attention" class="ro-hub-card text-left p-6 sm:p-7 flex flex-col gap-4 group hover:border-[#0E4D4E] cursor-pointer">
+        <button type="button" data-hub-go="attention" class="ro-hub-card text-left p-4 sm:p-5 flex flex-col gap-2.5 group hover:border-[#0E4D4E] cursor-pointer">
           <div class="flex items-center justify-between">
-            <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-3xl shadow-sm group-hover:scale-110 transition">🧠</div>
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition">🧠</div>
             <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">16+ Modül · 500+ Etkinlik</span>
           </div>
           <div>
@@ -915,7 +972,7 @@
       </div>
 
       <!-- Compact Stats Footer Strip -->
-      <div class="mt-8 grid grid-cols-3 gap-3 max-w-2xl mx-auto text-center">
+      <div class="mt-4 grid grid-cols-3 gap-2.5 max-w-2xl mx-auto text-center">
         <div class="rounded-2xl bg-white/75 border border-[#E2D9C8] py-3 px-2">
           <div class="text-lg sm:text-xl font-extrabold text-[#0E4D4E]">250+</div>
           <div class="text-[11px] font-semibold text-[#5B6B6B]">Okuma Metni</div>
@@ -931,7 +988,7 @@
       </div>
     </div>
 
-    <div class="max-w-5xl w-full mx-auto text-center mt-8 text-xs text-[#5B6B6B]/80">
+    <div class="max-w-5xl w-full mx-auto text-center mt-3 text-[11px] text-[#5B6B6B]/80">
       RahatOku · Açık Kaynak Eğitim Platformu · rahatoku.com.tr
     </div>
   </div>
@@ -1017,22 +1074,6 @@
 
     <!-- Left Controls Panel -->
     <aside id="controlsPanel" class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-5">
-
-      <!-- Sample Texts -->
-      <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Hazır Örnek Metinler</label>
-        <div class="grid grid-cols-3 gap-1.5">
-          <button type="button" data-sample="story" class="sample-btn px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition">
-            Kısa Hikâye
-          </button>
-          <button type="button" data-sample="letters" class="sample-btn px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition">
-            b–d / m–n
-          </button>
-          <button type="button" data-sample="nature" class="sample-btn px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition">
-            Doğa Bilgisi
-          </button>
-        </div>
-      </div>
 
       <!-- Font Family -->
       <div>
@@ -1336,9 +1377,14 @@
       </div>
 
       <div id="readerContainer" class="reader-surface relative rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-10 pt-14 sm:pt-12 min-h-[460px] overflow-hidden select-text">
-        <button id="fullscreenBtn" type="button" title="Tam Ekran Okuma" class="absolute top-3.5 right-3.5 z-20 px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full bg-[#E05A3A] hover:bg-[#C94C2E] text-white shadow-md border border-white/40 transition whitespace-nowrap">
-          ⛶ Tam Ekran
-        </button>
+        <div class="absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5">
+          <button id="rcBackToLibBtn" type="button" title="Çalışma Metinlerine Dön" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full bg-white/95 hover:bg-teal-50 text-[#0E4D4E] shadow-md border border-[#B5D9D7] transition whitespace-nowrap">
+            📚 Metinler
+          </button>
+          <button id="fullscreenBtn" type="button" title="Tam Ekran Okuma" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full bg-[#E05A3A] hover:bg-[#C94C2E] text-white shadow-md border border-white/40 transition whitespace-nowrap">
+            ⛶ Tam Ekran
+          </button>
+        </div>
         <div id="focusScrimTop" class="ro-focus-scrim hidden" style="top:0; height:0;"></div>
         <div id="focusScrimBottom" class="ro-focus-scrim hidden" style="top:0; height:0;"></div>
         <div id="roRealLineBand" class="hidden pointer-events-none absolute left-0 right-0 z-[5] transition-all duration-75" style="top:0; height:38px; background: rgba(31, 138, 140, 0.14); border-top: 2px solid rgba(31, 138, 140, 0.45); border-bottom: 2px solid rgba(31, 138, 140, 0.45);"></div>
@@ -1392,16 +1438,16 @@
           Hızlı İsimlendirme (RAN)
         </button>
         <button type="button" data-att-area="wordsearch" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          Kelime Bulmacası (23)
+          Kelime Bulmacası
         </button>
         <button type="button" data-att-area="bellek" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          🧠 Bellek Çalışmaları (120)
+          🧠 Bellek Çalışmaları
         </button>
         <button type="button" data-att-area="seating" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          💺 Nerede Oturuyor? (92)
+          💺 Nerede Oturuyor?
         </button>
         <button type="button" data-att-area="missing" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          🧩 Eksik Şekli Tamamlama (30)
+          🧩 Eksik Şekli Tamamlama
         </button>
         <button type="button" data-att-area="detail" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
           🔍 Ayrıntıyı Algılama
@@ -3338,11 +3384,11 @@
     };
 
     const BELLEK_CATS = [
-      { key: 'seq', label: 'Görsel Sıra (76)', ids: [1,2,3,4,5,8,10,11,13,14,16,18,19,20,22,23,24,26,27,28,30,32,33,34,35,36,39,40,42,43,44,45,46,48,50,51,52,54,55,56,57,59,60,62,65,68,69,70,72,73,75,76,80,82,83,84,86,87,88,90,91,92,94,95,98,99,101,103,105,108,109,111,115,116,118,120] },
-      { key: 'rec', label: 'Tanıma & Kavram (16)', ids: [6,9,15,37,47,63,64,66,71,89,93,96,97,102,104,119] },
-      { key: 'verbal', label: 'İşitsel & Sözel (10)', ids: [53,61,67,74,79,107,110,112,113,114] },
-      { key: 'coding', label: 'Kodlama & RAN (6)', ids: [12,21,31,49,78,85] },
-      { key: 'draw', label: 'Çizim, Sayma & Yol (12)', ids: [7,17,25,29,38,41,58,77,81,100,106,117] }
+      { key: 'seq', label: 'Görsel Sıra', ids: [1,2,3,4,5,8,10,11,13,14,16,18,19,20,22,23,24,26,27,28,30,32,33,34,35,36,39,40,42,43,44,45,46,48,50,51,52,54,55,56,57,59,60,62,65,68,69,70,72,73,75,76,80,82,83,84,86,87,88,90,91,92,94,95,98,99,101,103,105,108,109,111,115,116,118,120] },
+      { key: 'rec', label: 'Tanıma & Kavram', ids: [6,9,15,37,47,63,64,66,71,89,93,96,97,102,104,119] },
+      { key: 'verbal', label: 'İşitsel & Sözel', ids: [53,61,67,74,79,107,110,112,113,114] },
+      { key: 'coding', label: 'Kodlama & RAN', ids: [12,21,31,49,78,85] },
+      { key: 'draw', label: 'Çizim, Sayma & Yol', ids: [7,17,25,29,38,41,58,77,81,100,106,117] }
     ];
 
     let attState = {
@@ -7298,8 +7344,17 @@
       if (syncVoiceSelect) {
         const prev = syncVoiceSelect.value;
         const trList = roVoices.filter(v => scoreTrVoice(v) >= 0).sort((a, b) => scoreTrVoice(b) - scoreTrVoice(a));
+        const labelVoice = (v) => {
+          const n = v.name || '';
+          const clean = n.replace(/Microsoft |Google |Online \(Natural\)| - Turkish \(Turkey\)/gi, '').trim();
+          const low = n.toLowerCase();
+          const gender = /emel|yelda|filiz|seda|ayse|ayşe|female|woman/.test(low) ? '👩 Kadın · '
+                       : (/ahmet|tolga|mehmet|male|man/.test(low) ? '👨 Erkek · ' : '🔊 ');
+          const nat = /natural|neural|online|wavenet/.test(low) ? ' (Doğal/Net)' : '';
+          return `${gender}${clean}${nat}`;
+        };
         syncVoiceSelect.innerHTML = `<option value="">En Net Türkçe Ses (Oto)</option>` +
-          trList.map(v => `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name.replace(/Microsoft |Google /g, ''))}</option>`).join('');
+          trList.map(v => `<option value="${escapeHtml(v.name)}">${escapeHtml(labelVoice(v))}</option>`).join('');
         if (prev && trList.some(v => v.name === prev)) syncVoiceSelect.value = prev;
       }
     }
@@ -7366,7 +7421,7 @@
         try {
           if (forceCancel) window.speechSynthesis.cancel();
           const trVoice = pickTurkishVoice();
-          setSyncStatus(trVoice ? `🔊 Sesli takip (${trVoice.lang})` : '👁️ Görsel takip aktif (tarayıcıda Türkçe ses yok — indirip Chrome/Edge ile açabilirsiniz)', !trVoice);
+          setSyncStatus(trVoice ? `🔊 ${trVoice.name.replace(/Microsoft |Online \(Natural\)| - Turkish \(Turkey\)/gi,'').trim()} okuyor` : '👁️ Görsel takip aktif (Türkçe ses yok — Edge ile açın)', !trVoice);
 
           const startSpeak = () => {
             if (!roAssist.playing || roAssist.paused) return;
@@ -8786,6 +8841,7 @@
       if (typeof stopShadowTimer === 'function') stopShadowTimer();
       if (typeof stopRanTimer === 'function') stopRanTimer();
       roHomeHub?.classList.remove('hidden');
+      document.body.classList.add('ro-hub-open');
       topHeader?.classList.add('hidden');
       mainWorkspace?.classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -8793,6 +8849,7 @@
 
     function openFocusModule(mod) {
       roHomeHub?.classList.add('hidden');
+      document.body.classList.remove('ro-hub-open');
       topHeader?.classList.remove('hidden');
       mainWorkspace?.classList.remove('hidden');
       if (mod === 'reading') navReadingBtn?.click();
@@ -8805,6 +8862,18 @@
     roGoHomeBtn?.addEventListener('click', showHomeHub);
     document.querySelectorAll('[data-hub-go]').forEach(card => {
       card.addEventListener('click', () => openFocusModule(card.dataset.hubGo));
+    });
+
+    document.getElementById('rcBackToLibBtn')?.addEventListener('click', () => {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+      if (typeof stopSyncRead === 'function') stopSyncRead();
+      state.activeSection = 'reading';
+      state.isEditing = false;
+      state.isLibraryOpen = true;
+      renderAll();
+      document.getElementById('libraryBox')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
 
     // Init
