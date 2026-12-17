@@ -3444,14 +3444,23 @@
                     } else if (sel) {
                       cls = 'border-blue-600 bg-blue-50 ring-2 ring-blue-300';
                     }
-                    return `<button type="button" data-gcell="${idx}" class="aspect-square rounded-2xl border-2 p-2 shadow-sm transition flex items-center justify-center ${cls}">
-                      <img src="${BELLEK_PHOTOS[k]}" alt="" class="w-full h-full object-contain rounded-xl select-none" />
+                    return `<button type="button" data-gcell="${idx}" class="relative aspect-square rounded-2xl border-2 p-2 shadow-sm transition cursor-pointer flex items-center justify-center ${cls}">
+                      ${sel ? '<span class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center shadow">✓</span>' : ''}
+                      <img src="${BELLEK_PHOTOS[k]}" alt="" class="w-full h-full object-contain rounded-xl select-none pointer-events-none" draggable="false" />
                     </button>`;
                   }).join('')}
                 </div>
-                <button id="bellekCheckGridBtn" type="button" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition">Kontrol Et</button>
+                <div class="flex items-center gap-2.5 flex-wrap justify-center">
+                  <button id="bellekCheckGridBtn" type="button" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-full shadow-sm transition">✓ Kontrol Et</button>
+                  <button id="bellekNextGridBtn" type="button" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-sm transition">Sonraki Egzersiz →</button>
+                </div>
               </div>`;
-            document.getElementById('bellekPeekBtn').addEventListener('click', () => { attState.bellekPhase = 'stim'; attState.checked = false; renderAttention(); });
+            document.getElementById('bellekPeekBtn')?.addEventListener('click', () => { attState.bellekPhase = 'stim'; attState.checked = false; renderAttention(); });
+            document.getElementById('bellekNextCCBtn')?.addEventListener('click', () => {
+              attState.bellekIdx = (attState.bellekIdx + 1) % curCat.ids.length;
+              resetLatSelections();
+              renderAttention();
+            });
             latStage.querySelectorAll('[data-gcell]').forEach(b => {
               b.addEventListener('click', () => {
                 if (attState.checked) return;
@@ -3462,7 +3471,12 @@
                 renderAttention();
               });
             });
-            document.getElementById('bellekCheckGridBtn').addEventListener('click', () => {
+            document.getElementById('bellekNextGridBtn')?.addEventListener('click', () => {
+              attState.bellekIdx = (attState.bellekIdx + 1) % curCat.ids.length;
+              resetLatSelections();
+              renderAttention();
+            });
+            document.getElementById('bellekCheckGridBtn')?.addEventListener('click', () => {
               attState.checked = true;
               const got = new Set(attState.bellekGridSel);
               const tgt = new Set(vis.targets);
@@ -3508,11 +3522,12 @@
                     return `<button type="button" data-bopt="${L}" class="flex items-center gap-3 p-2.5 rounded-2xl border-2 transition ${rowCls}">
                       <span class="w-9 h-9 shrink-0 rounded-xl font-extrabold text-sm flex items-center justify-center ${badgeCls}">${L}</span>
                       <div class="flex items-center gap-3">
-                        ${vis.optKeys[i].map(k => `<img src="${BELLEK_PHOTOS[k]}" alt="" class="w-16 h-16 object-contain rounded-lg bg-white border border-slate-100 p-0.5 select-none" />`).join('')}
+                        ${vis.optKeys[i].map(k => `<img src="${BELLEK_PHOTOS[k]}" alt="" class="w-16 h-16 object-contain rounded-lg bg-white border border-slate-100 p-0.5 select-none pointer-events-none" draggable="false" />`).join('')}
                       </div>
                     </button>`;
                   }).join('')}
                 </div>
+                ${attState.checked ? `<button id="bellekNextCCBtn" type="button" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-sm transition">Sonraki Egzersiz →</button>` : ''}
               </div>`;
             document.getElementById('bellekPeekBtn').addEventListener('click', () => { attState.bellekPhase = 'stim'; attState.checked = false; renderAttention(); });
             latStage.querySelectorAll('[data-bopt]').forEach(b => {
