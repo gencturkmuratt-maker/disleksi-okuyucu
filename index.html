@@ -1518,72 +1518,70 @@
   <!-- Attention & Perception Section (hidden by default) -->
   <section id="attentionWorkspace" class="hidden max-w-6xl w-full mx-auto px-4 py-5 flex-1 space-y-4">
     <!-- Category Header -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Alan:</span>
-        <button type="button" data-att-area="lateral" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          Lateralleşme (Sağ – Sol)
+    <div class="bg-white rounded-3xl border border-[#E4DEF4] shadow-sm p-3.5 sm:p-4 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+        <span class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#6D5AB8]">1. Kategori Seçin</span>
+        <div id="latScoreBadge" class="text-xs sm:text-sm font-bold text-[#4B3E87] bg-[#F4F1FC] border border-[#DFD8F2] px-3.5 py-1 rounded-full shrink-0">
+          Alıştırma 1 / 8
+        </div>
+      </div>
+      <div id="attGroupTabs" class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+        <button type="button" data-att-grp="visual" class="att-grp-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border-2 text-left transition cursor-pointer">
+          <span class="w-9 h-9 rounded-xl bg-white/90 flex items-center justify-center text-lg shadow-sm shrink-0">👁️</span>
+          <span class="min-w-0">
+            <span class="block text-xs sm:text-sm font-extrabold leading-tight truncate">Görsel Algı &amp; Dikkat</span>
+            <span class="block text-[10px] opacity-80 leading-tight mt-0.5">6 çalışma alanı</span>
+          </span>
         </button>
-        <button type="button" data-att-area="logic" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          Mantık – Muhakeme
+        <button type="button" data-att-grp="memory" class="att-grp-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border-2 text-left transition cursor-pointer">
+          <span class="w-9 h-9 rounded-xl bg-white/90 flex items-center justify-center text-lg shadow-sm shrink-0">🧠</span>
+          <span class="min-w-0">
+            <span class="block text-xs sm:text-sm font-extrabold leading-tight truncate">Hafıza &amp; Sıra</span>
+            <span class="block text-[10px] opacity-80 leading-tight mt-0.5">5 çalışma alanı</span>
+          </span>
         </button>
-        <button type="button" data-att-area="sequence" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          Ardıl İşlem & Hafıza
+        <button type="button" data-att-grp="spatial" class="att-grp-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border-2 text-left transition cursor-pointer">
+          <span class="w-9 h-9 rounded-xl bg-white/90 flex items-center justify-center text-lg shadow-sm shrink-0">📐</span>
+          <span class="min-w-0">
+            <span class="block text-xs sm:text-sm font-extrabold leading-tight truncate">Mekân &amp; Mantık</span>
+            <span class="block text-[10px] opacity-80 leading-tight mt-0.5">5 çalışma alanı</span>
+          </span>
         </button>
-        <button type="button" data-att-area="spatial" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          Mekan İlişkileri (Nokta Çizimi)
-        </button>
-        <button type="button" data-att-area="ran" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          Hızlı İsimlendirme (RAN)
-        </button>
-        <button type="button" data-att-area="wordsearch" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          Kelime Bulmacası
-        </button>
-        <button type="button" data-att-area="bellek" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          🧠 Bellek Çalışmaları
-        </button>
-        <button type="button" data-att-area="seating" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          💺 Nerede Oturuyor?
-        </button>
-        <button type="button" data-att-area="missing" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          🧩 Eksik Şekli Tamamlama
-        </button>
-        <button type="button" data-att-area="detail" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          🔍 Ayrıntıyı Algılama
-        </button>
-        <button type="button" data-att-area="linecopy" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          📐 Resim Hatları
-        </button>
-        <button type="button" data-att-area="visseq" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          🔢 Görsel Dizi Kurma
-        </button>
-        <button type="button" data-att-area="overlap" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          🧱 Örtüşen Şekiller
-        </button>
-        <button type="button" data-att-area="pathfollow" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          🧶 Yol Takibi
-        </button>
-        <button type="button" data-att-area="shellgame" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          🎩 Topu Takip Et
-        </button>
-        <button type="button" data-att-area="detective" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          🕵️ Gölgeyi Bul
-        </button>
-        <button type="button" data-att-area="vismem" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          🧩 Görsel Hafıza Eşleştirme
-        </button>
-        <button type="button" data-att-area="colgrid" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          🎨 Mekânsal Algı 2
-        </button>
-        <button type="button" data-att-area="letterid" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          🔤 Harfleri Tanılama
-        </button>
-        <button type="button" data-att-area="letteraware" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition">
-          ✨ Harf Farkındalığı
+        <button type="button" data-att-grp="lang" class="att-grp-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border-2 text-left transition cursor-pointer">
+          <span class="w-9 h-9 rounded-xl bg-white/90 flex items-center justify-center text-lg shadow-sm shrink-0">🔤</span>
+          <span class="min-w-0">
+            <span class="block text-xs sm:text-sm font-extrabold leading-tight truncate">Harf, Dil &amp; Hız</span>
+            <span class="block text-[10px] opacity-80 leading-tight mt-0.5">4 çalışma alanı</span>
+          </span>
         </button>
       </div>
-      <div id="latScoreBadge" class="text-xs sm:text-sm font-semibold text-slate-600 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl">
-        Alıştırma 1 / 8
+
+      <!-- Filtered Sub-Module Tray -->
+      <div class="bg-[#F6F4FB] border border-[#E4DEF4] rounded-2xl p-2.5 flex flex-wrap items-center gap-1.5">
+        <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#7B7692] px-1.5 mr-0.5">2. Çalışma:</span>
+        <button type="button" data-att-area="lateral" data-grp="visual" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🧭 Lateralleşme</button>
+        <button type="button" data-att-area="detail" data-grp="visual" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🔍 Ayrıntıyı Algılama</button>
+        <button type="button" data-att-area="missing" data-grp="visual" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🧩 Eksik Şekli Tamamlama</button>
+        <button type="button" data-att-area="overlap" data-grp="visual" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🧱 Örtüşen Şekiller</button>
+        <button type="button" data-att-area="detective" data-grp="visual" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🕵️ Gölgeyi Bul</button>
+        <button type="button" data-att-area="pathfollow" data-grp="visual" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🧶 Yol Takibi</button>
+
+        <button type="button" data-att-area="bellek" data-grp="memory" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🧠 Bellek Çalışmaları</button>
+        <button type="button" data-att-area="vismem" data-grp="memory" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🧩 Görsel Hafıza Eşleştirme</button>
+        <button type="button" data-att-area="sequence" data-grp="memory" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🔢 Ardıl İşlem &amp; Hafıza</button>
+        <button type="button" data-att-area="visseq" data-grp="memory" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">📊 Görsel Dizi Kurma</button>
+        <button type="button" data-att-area="shellgame" data-grp="memory" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🎩 Topu Takip Et</button>
+
+        <button type="button" data-att-area="spatial" data-grp="spatial" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">📍 Mekan İlişkileri</button>
+        <button type="button" data-att-area="colgrid" data-grp="spatial" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🎨 Mekânsal Algı 2</button>
+        <button type="button" data-att-area="linecopy" data-grp="spatial" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">📐 Resim Hatları</button>
+        <button type="button" data-att-area="seating" data-grp="spatial" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">💺 Nerede Oturuyor?</button>
+        <button type="button" data-att-area="logic" data-grp="spatial" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🤔 Mantık – Muhakeme</button>
+
+        <button type="button" data-att-area="letterid" data-grp="lang" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🔤 Harfleri Tanılama</button>
+        <button type="button" data-att-area="letteraware" data-grp="lang" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">✨ Harf Farkındalığı</button>
+        <button type="button" data-att-area="ran" data-grp="lang" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">⚡ Hızlı İsimlendirme (RAN)</button>
+        <button type="button" data-att-area="wordsearch" data-grp="lang" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🔎 Kelime Bulmacası</button>
       </div>
     </div>
 
@@ -3657,11 +3655,27 @@
     }
 
     function updateAreaButtons() {
+      const activeBtn = [...attAreaBtns].find(b => b.dataset.attArea === attState.area);
+      const activeGrp = (activeBtn && activeBtn.dataset.grp) ? activeBtn.dataset.grp : 'visual';
+      const grpPalette = {
+        visual:  { on: 'bg-[#5B4B9E] text-white border-[#4B3E87] shadow-md ring-2 ring-[#C9C0E8]', off: 'bg-[#F4F1FC] text-[#3F3570] border-[#DFD8F2] hover:border-[#8B78D6]' },
+        memory:  { on: 'bg-[#0E6B6D] text-white border-[#0A4F50] shadow-md ring-2 ring-[#B5D9D7]', off: 'bg-[#ECF6F5] text-[#0E4D4E] border-[#CBE5E3] hover:border-[#1F8A8C]' },
+        spatial: { on: 'bg-[#D97706] text-white border-[#B45309] shadow-md ring-2 ring-[#FDE68A]', off: 'bg-[#FFF8E8] text-[#92400E] border-[#F6DFAC] hover:border-[#F0A500]' },
+        lang:    { on: 'bg-[#BE185D] text-white border-[#9D174D] shadow-md ring-2 ring-[#FBCFE8]', off: 'bg-[#FDF2F8] text-[#831843] border-[#F5D0E3] hover:border-[#EC4899]' }
+      };
+      document.querySelectorAll('.att-grp-btn').forEach(gb => {
+        const g = gb.dataset.attGrp;
+        const gAct = g === activeGrp;
+        const pal = grpPalette[g] || grpPalette.visual;
+        gb.className = 'att-grp-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border-2 text-left transition cursor-pointer ' + (gAct ? pal.on : pal.off);
+      });
       attAreaBtns.forEach(btn => {
+        const inGrp = btn.dataset.grp === activeGrp;
         const active = btn.dataset.attArea === attState.area;
-        btn.className = active
-          ? 'att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl bg-blue-600 text-white shadow-sm transition'
-          : 'att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
+        const base = active
+          ? 'att-area-btn px-3 py-1.5 text-xs sm:text-sm font-bold rounded-full bg-[#0E4D4E] text-white shadow-sm transition'
+          : 'att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
+        btn.className = inGrp ? base : base + ' hidden';
       });
       seqUndoBtn.classList.toggle('hidden', attState.area !== 'sequence' && attState.area !== 'spatial');
       seqMemoryBtn.classList.toggle('hidden', attState.area !== 'sequence');
@@ -8973,6 +8987,19 @@
       state.isLibraryOpen = true;
       renderAll();
       document.getElementById('libraryBox')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.querySelectorAll('.att-grp-btn').forEach(gb => {
+      gb.addEventListener('click', () => {
+        const grp = gb.dataset.attGrp;
+        const firstInGrp = [...attAreaBtns].find(b => b.dataset.grp === grp);
+        if (firstInGrp) {
+          stopRanTimer();
+          attState.area = firstInGrp.dataset.attArea;
+          resetLatSelections();
+          renderAttention();
+        }
+      });
     });
 
     // Init
