@@ -913,9 +913,9 @@
     /* === Soft Lavender Editorial Theme (Harmonized with image_ec96c8.jpg) === */
     #roHomeHub {
       background:
-        radial-gradient(circle at 12% 18%, rgba(139, 120, 214, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 88% 82%, rgba(240, 165, 0, 0.08) 0%, transparent 34%),
-        #F8F7FC !important;
+        radial-gradient(circle at 12% 18%, rgba(2, 132, 199, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.08) 0%, transparent 36%),
+        #F4F7FA !important;
     }
     .ro-lav-card {
       background: #FFFFFF;
@@ -929,7 +929,7 @@
       box-shadow: 0 14px 30px rgba(109, 90, 184, 0.12);
     }
     #topHeader {
-      background: linear-gradient(135deg, #4B3E87 0%, #6352A8 60%, #463980 100%) !important;
+      background: linear-gradient(135deg, #0F2E46 0%, #16486B 60%, #0C2538 100%) !important;
     }
     .ro-subbar {
       background: rgba(54, 44, 102, 0.6) !important;
@@ -940,6 +940,37 @@
     }
     #roHomeHub > .max-w-6xl {
       height: 100%;
+    }
+
+    /* === ZERO-OVERLAP COMPACT SINGLE-SCREEN HOME HUB (fits 1280x580+, 1366x768, 1440x900) === */
+    #roHomeHub.hidden {
+      display: none !important;
+    }
+    #roHomeHub:not(.hidden) {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      padding: 0.65rem 1.25rem 0.65rem !important;
+      z-index: 50 !important;
+      box-sizing: border-box !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    #roHomeHub > .max-w-6xl {
+      height: auto !important;
+      min-height: 100% !important;
+      flex: 1 0 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      gap: 0.6rem !important;
+    }
+    #roHomeHub > .max-w-6xl > * {
+      flex-shrink: 0 !important;
     }
   </style>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&family=Quicksand:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -952,65 +983,65 @@
       <!-- Top Brand Bar -->
       <div class="shrink-0 flex items-center justify-between gap-3 pt-1">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#8B78D6] to-[#6D5AB8] flex items-center justify-center shadow-md shadow-purple-200/70 shrink-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0284C7] to-[#0F4C75] flex items-center justify-center shadow-md shadow-sky-200/70 shrink-0">
             <svg viewBox="0 0 28 24" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M14 5C11 3 6.5 2.5 2.5 4V19.5C6.5 18 11 18.5 14 20.5V5Z" fill="#FFFFFF" fill-opacity="0.95"/>
-              <path d="M14 5C17 3 21.5 2.5 25.5 4V19.5C21.5 18 17 18.5 14 20.5V5Z" fill="#E9E4FA"/>
-              <path d="M14 5V20.5" stroke="#6D5AB8" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M14 5C17 3 21.5 2.5 25.5 4V19.5C21.5 18 17 18.5 14 20.5V5Z" fill="#D8ECF8"/>
+              <path d="M14 5V20.5" stroke="#0F4C75" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
           </div>
           <div>
-            <div class="text-lg sm:text-xl font-extrabold leading-none tracking-tight text-[#2D2A3E]">Rahat<span class="text-[#7E6AC2]">Oku</span></div>
-            <div class="text-[11px] text-[#7B7692] mt-0.5 font-medium">Akıcı okuma ve dikkat alanı</div>
+            <div class="text-lg sm:text-xl font-extrabold leading-none tracking-tight text-[#0F2438]">Rahat<span class="text-[#0369A1]">Oku</span></div>
+            <div class="text-[11px] text-[#5D7286] mt-0.5 font-medium">Akıcı okuma ve dikkat alanı</div>
           </div>
         </div>
         <div class="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
-          <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#E6E2F2] text-[11px] font-semibold text-[#5C5772] shadow-sm">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#D6E2EC] text-[11px] font-semibold text-[#3D5266] shadow-sm">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>Ücretsiz öğrenme alanı
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#E6E2F2] text-[11px] text-[#7B7692] shadow-sm">
-            Hazırlayan <strong class="text-[#2D2A3E] font-bold">Murat Gençtürk</strong>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#D6E2EC] text-[11px] text-[#5D7286] shadow-sm">
+            Hazırlayan <strong class="text-[#0F2438] font-bold">Murat Gençtürk</strong>
           </span>
         </div>
       </div>
 
-      <!-- Hero Lavender Banner -->
-      <div class="shrink-0 relative overflow-hidden rounded-[26px] border border-[#E4DEF4] bg-gradient-to-br from-[#F4F1FC] via-[#ECE8F9] to-[#E7E2F7] px-6 sm:px-10 py-4 sm:py-5 shadow-[0_12px_36px_rgba(109,90,184,0.08)] flex flex-col md:flex-row items-center justify-between gap-6">
+      <!-- Hero Ocean-Sage Banner -->
+      <div class="shrink-0 relative overflow-hidden rounded-[26px] border border-[#CFE0EC] bg-gradient-to-br from-[#EAF3FA] via-[#E4F0F7] to-[#E6F4F1] px-5 sm:px-8 py-3 sm:py-4 shadow-[0_10px_28px_rgba(15,76,117,0.08)] flex flex-col md:flex-row items-center justify-between gap-4">
         <div class="max-w-lg z-10">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-[#DFD8F2] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#6D5AB8] shadow-sm mb-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-[#C7DCEA] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#0369A1] shadow-sm mb-1.5">
             ✦ Her Çocuk Kendi Hızında
           </span>
-          <h2 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-[#252236] leading-[1.12] tracking-tight">
+          <h2 class="text-2xl sm:text-3xl lg:text-[2.15rem] font-extrabold text-[#0F2438] leading-[1.12] tracking-tight">
             Okumaya güvenle,<br />
-            <span class="text-[#7E6AC2]">kendi ritminde</span> başla.
+            <span class="text-[#0369A1]">kendi ritminde</span> başla.
           </h2>
-          <p class="text-xs sm:text-sm text-[#5F5A74] mt-3 leading-relaxed max-w-md">
+          <p class="text-xs sm:text-[13px] text-[#475E73] mt-1.5 leading-snug max-w-md">
             İhtiyacına uygun çalışma alanını seç. Dikkatini topla, pratik yap ve her gün küçük bir adım ilerle.
           </p>
-          <div class="mt-4 inline-flex items-center gap-2 text-[11px] font-medium text-[#6C6682]">
-            <span class="w-5 h-5 rounded-full bg-white border border-[#DFD8F2] flex items-center justify-center text-[#7E6AC2] text-xs">✦</span>
+          <div class="mt-2 hidden xl:inline-flex items-center gap-2 text-[11px] font-medium text-[#4B6378]">
+            <span class="w-5 h-5 rounded-full bg-white border border-[#C7DCEA] flex items-center justify-center text-[#0369A1] text-xs">✦</span>
             Farklı öğrenme yollarına saygı duyan, sade ve destekleyici bir çalışma ortamı.
           </div>
         </div>
 
         <!-- Clean Floating "Oku." Vector Graphic -->
-        <div class="hidden md:flex relative w-56 h-36 items-center justify-center shrink-0" aria-hidden="true">
+        <div class="hidden md:flex relative w-44 h-28 items-center justify-center shrink-0" aria-hidden="true">
           <svg viewBox="0 0 260 200" class="w-full h-full overflow-visible">
-            <ellipse cx="130" cy="100" rx="108" ry="64" fill="none" stroke="#C9C0E8" stroke-width="1.2" transform="rotate(-12 130 100)"/>
-            <ellipse cx="130" cy="100" rx="96" ry="72" fill="none" stroke="#D7D0EE" stroke-width="1" transform="rotate(14 130 100)"/>
+            <ellipse cx="130" cy="100" rx="108" ry="64" fill="none" stroke="#B4D2E4" stroke-width="1.2" transform="rotate(-12 130 100)"/>
+            <ellipse cx="130" cy="100" rx="96" ry="72" fill="none" stroke="#CBE3DF" stroke-width="1" transform="rotate(14 130 100)"/>
             <!-- Floating Oku Card -->
             <g transform="rotate(-6 130 100)">
-              <rect x="82" y="34" width="96" height="128" rx="18" fill="#FFFFFF" stroke="#E4DEF4" stroke-width="1.5"/>
-              <rect x="98" y="60" width="52" height="7" rx="3.5" fill="#E3DDF5"/>
-              <rect x="98" y="76" width="64" height="7" rx="3.5" fill="#ECE8F9"/>
-              <rect x="98" y="92" width="44" height="7" rx="3.5" fill="#ECE8F9"/>
-              <text x="98" y="138" font-family="Inter, sans-serif" font-weight="800" font-size="25" fill="#7E6AC2">Oku.</text>
+              <rect x="82" y="34" width="96" height="128" rx="18" fill="#FFFFFF" stroke="#CFE0EC" stroke-width="1.5"/>
+              <rect x="98" y="60" width="52" height="7" rx="3.5" fill="#CFE3F0"/>
+              <rect x="98" y="76" width="64" height="7" rx="3.5" fill="#E0EEF6"/>
+              <rect x="98" y="92" width="44" height="7" rx="3.5" fill="#E0EEF6"/>
+              <text x="98" y="138" font-family="Inter, sans-serif" font-weight="800" font-size="25" fill="#0369A1">Oku.</text>
               <text x="156" y="140" font-size="14" fill="#F5A623">✦</text>
             </g>
             <!-- Floating micro chips -->
             <g transform="rotate(-8 48 56)">
-              <rect x="24" y="38" width="46" height="34" rx="11" fill="#FFFFFF" stroke="#E4DEF4" stroke-width="1.2"/>
-              <text x="47" y="61" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="15" fill="#6D5AB8">Aa</text>
+              <rect x="24" y="38" width="46" height="34" rx="11" fill="#FFFFFF" stroke="#CFE0EC" stroke-width="1.2"/>
+              <text x="47" y="61" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="15" fill="#0369A1">Aa</text>
             </g>
             <g>
               <rect x="196" y="42" width="38" height="38" rx="12" fill="#FFFFFF" stroke="#F6E4C1" stroke-width="1.2"/>
@@ -1024,70 +1055,127 @@
         </div>
       </div>
 
-      <!-- Section Heading + 4 Horizontal Cards -->
-      <div class="flex-1 min-h-0 flex flex-col justify-center gap-3">
+      <!-- 2-Program Architecture (Seçenek A: Okuma Stüdyosu + Dikkat ve Algı Programı) -->
+      <div class="flex flex-col gap-2">
         <div class="flex flex-wrap items-end justify-between gap-2 px-1">
           <div>
-            <div class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#7E6AC2]">Çalışma Alanları</div>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-[#252236] leading-tight">Bugün ne üzerinde çalışalım?</h3>
+            <div class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#0369A1]">Çalışma Programları</div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-[#0F2438] leading-tight">Bugün ne üzerinde çalışalım?</h3>
           </div>
-          <span class="hidden sm:inline text-xs font-medium text-[#7B7692]">Bir alan seçerek başlayabilirsin ↓</span>
+          <span class="hidden sm:inline text-xs font-medium text-[#5D7286]">Bir program veya alt alan seçerek başlayabilirsin ↓</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 flex-1 max-h-[260px]">
-          <button type="button" data-hub-go="reading" class="ro-lav-card text-left p-5 sm:p-6 flex flex-col justify-between gap-3 group cursor-pointer hover:border-[#8B78D6]">
-            <div class="flex items-center justify-between">
-              <div class="w-13 h-13 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center text-2xl sm:text-3xl group-hover:scale-105 transition">📖</div>
-              <span class="text-xs font-bold text-[#A5A0B8]">01</span>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+          <!-- ANA PROGRAM 01: OKUMA STÜDYOSU -->
+          <div class="bg-white rounded-[24px] border border-[#CFE0EC] border-t-4 border-t-[#0284C7] shadow-[0_8px_28px_rgba(15,76,117,0.07)] p-4 sm:p-5 flex flex-col gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-[#E0F2FE] text-[#0369A1] flex items-center justify-center text-2xl shrink-0">📖</div>
+              <div>
+                <div class="text-xl sm:text-2xl font-black tracking-tight uppercase text-[#0F2438] leading-tight">Okuma Stüdyosu</div>
+                <p class="text-[11.5px] text-[#4E6478] mt-0.5">Doğrudan okumayı, akıcılığı ve kelime tanımayı destekleyen çalışmalar.</p>
+              </div>
             </div>
-            <div>
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#6366F1]">Okuma ve Anlama</div>
-              <div class="text-lg sm:text-xl font-extrabold text-[#252236] mt-1">Okuma Stüdyosu</div>
-              <p class="text-xs sm:text-[13px] text-[#5F5A74] mt-1.5 leading-relaxed">Hece, kelime ve cümle modları; sesli takip, 150+ metin, Kelime Ayırma ve Çift Hikâye.</p>
-            </div>
-          </button>
 
-          <button type="button" data-hub-go="tach" class="ro-lav-card text-left p-5 sm:p-6 flex flex-col justify-between gap-3 group cursor-pointer hover:border-[#F0A500]">
-            <div class="flex items-center justify-between">
-              <div class="w-13 h-13 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#FFF6E5] text-[#D97706] flex items-center justify-center text-2xl sm:text-3xl group-hover:scale-105 transition">⚡</div>
-              <span class="text-xs font-bold text-[#A5A0B8]">02</span>
-            </div>
-            <div>
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#D97706]">Görsel Algılama</div>
-              <div class="text-lg sm:text-xl font-extrabold text-[#252236] mt-1">Takistoskop</div>
-              <p class="text-xs sm:text-[13px] text-[#5F5A74] mt-1.5 leading-relaxed">Harf ve kelimeleri kısa süreli görme, yazarak doğrulama ve 1–9 harf çalışmaları.</p>
-            </div>
-          </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1 content-center">
+              <button type="button" data-hub-go="reading" class="w-full text-left rounded-2xl border border-[#DCE8F2] bg-[#F2F8FC] hover:bg-[#E4F1FA] hover:border-[#0284C7] px-3 py-3 flex items-center justify-between gap-2 transition group cursor-pointer">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-9 h-9 rounded-xl bg-white border border-[#CFE0EC] flex items-center justify-center text-lg shrink-0">📚</span>
+                  <div class="min-w-0">
+                    <div class="text-sm font-extrabold text-[#0F2438] truncate">Okuma</div>
+                    <div class="text-[10.5px] text-[#4E6478] truncate">Hece, kelime, metin ve anlama</div>
+                  </div>
+                </div>
+                <span class="text-[#0369A1] font-bold text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0">↗</span>
+              </button>
 
-          <button type="button" data-hub-go="shadow" class="ro-lav-card text-left p-5 sm:p-6 flex flex-col justify-between gap-3 group cursor-pointer hover:border-[#1F8A8C]">
-            <div class="flex items-center justify-between">
-              <div class="w-13 h-13 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#E8F5F3] text-[#0F766E] flex items-center justify-center text-2xl sm:text-3xl group-hover:scale-105 transition">👁️</div>
-              <span class="text-xs font-bold text-[#A5A0B8]">03</span>
-            </div>
-            <div>
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#0F766E]">Akıcılık ve Ritim</div>
-              <div class="text-lg sm:text-xl font-extrabold text-[#252236] mt-1">Gölgeleme</div>
-              <p class="text-xs sm:text-[13px] text-[#5F5A74] mt-1.5 leading-relaxed">Okuma hızını kendi düzeyine göre ayarla; göz takibi ve ritim egzersizleri yap.</p>
-            </div>
-          </button>
+              <button type="button" data-hub-go="tach" class="w-full text-left rounded-2xl border border-[#F3E6CE] bg-[#FFFAF0] hover:bg-[#FFF2DA] hover:border-[#F0A500] px-3 py-3 flex items-center justify-between gap-2 transition group cursor-pointer">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-9 h-9 rounded-xl bg-white border border-[#F3E6CE] flex items-center justify-center text-lg shrink-0">⚡</span>
+                  <div class="min-w-0">
+                    <div class="text-sm font-extrabold text-[#0F2438] truncate">Takistoskop</div>
+                    <div class="text-[10.5px] text-[#4E6478] truncate">Kısa süreli görme ve tanıma</div>
+                  </div>
+                </div>
+                <span class="text-[#D97706] font-bold text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0">↗</span>
+              </button>
 
-          <button type="button" data-hub-go="attention" class="ro-lav-card text-left p-5 sm:p-6 flex flex-col justify-between gap-3 group cursor-pointer hover:border-[#EC4899]">
-            <div class="flex items-center justify-between">
-              <div class="w-13 h-13 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#FDF2F8] text-[#DB2777] flex items-center justify-center text-2xl sm:text-3xl group-hover:scale-105 transition">🧠</div>
-              <span class="text-xs font-bold text-[#A5A0B8]">04</span>
+              <button type="button" data-hub-go="shadow" class="w-full text-left rounded-2xl border border-[#E2EDE9] bg-[#F5FBF9] hover:bg-[#E7F5F0] hover:border-[#1F8A8C] px-3 py-3 flex items-center justify-between gap-2 transition group cursor-pointer">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-9 h-9 rounded-xl bg-white border border-[#D4E8E2] flex items-center justify-center text-lg shrink-0">👁️</span>
+                  <div class="min-w-0">
+                    <div class="text-sm font-extrabold text-[#0F2438] truncate">Gölgeleme</div>
+                    <div class="text-[10.5px] text-[#4E6478] truncate">Akıcılık ve okuma ritmi</div>
+                  </div>
+                </div>
+                <span class="text-[#0F766E] font-bold text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0">↗</span>
+              </button>
+
+              <button type="button" data-hub-go="attention" data-hub-grp="lang" class="w-full text-left rounded-2xl border border-[#CBDCE6] bg-[#F2F6F9] hover:bg-[#E4EDF3] hover:border-[#3B6E8C] px-3 py-3 flex items-center justify-between gap-2 transition group cursor-pointer">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-9 h-9 rounded-xl bg-white border border-[#CBDCE6] flex items-center justify-center text-lg shrink-0">🔤</span>
+                  <div class="min-w-0">
+                    <div class="text-sm font-extrabold text-[#0F2438] truncate">Destekleyici Algı</div>
+                    <div class="text-[10.5px] text-[#4E6478] truncate">Lateralleşme, ayrıntı, hat, harf, RAN</div>
+                  </div>
+                </div>
+                <span class="text-[#1E4E6E] font-bold text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0">↗</span>
+              </button>
             </div>
-            <div>
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#DB2777]">Dikkat ve Algı</div>
-              <div class="text-lg sm:text-xl font-extrabold text-[#252236] mt-1">Dikkat &amp; Algı</div>
-              <p class="text-xs sm:text-[13px] text-[#5F5A74] mt-1.5 leading-relaxed">Görsel hafıza, yön bulma, mekânsal algı, ayrıntı, oyunlar ve daha fazlası.</p>
+            <div class="text-[10.5px] text-[#647B90] pt-1 border-t border-[#E6EEF5]">Doğrudan okuma ve kelime tanıma becerileri</div>
+          </div>
+
+          <!-- ANA PROGRAM 02: DİKKAT VE ALGI PROGRAMI -->
+          <div class="bg-white rounded-[24px] border border-[#DCEAE7] border-t-4 border-t-[#0D9488] shadow-[0_8px_28px_rgba(14,77,78,0.06)] p-4 sm:p-5 flex flex-col gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-[#E6F5F2] text-[#0F766E] flex items-center justify-center text-2xl shrink-0">🧠</div>
+              <div>
+                <div class="text-xl sm:text-2xl font-black tracking-tight uppercase text-[#0F2438] leading-tight">Dikkat ve Algı Programı</div>
+                <p class="text-[11.5px] text-[#4E6478] mt-0.5">Okumaya temel oluşturan dikkat ve algı becerileri.</p>
+              </div>
             </div>
-          </button>
+
+            <div class="flex flex-col gap-2.5 flex-1 justify-center">
+              <button type="button" data-hub-go="attention" data-hub-grp="visual" class="w-full text-left rounded-2xl border border-[#DCE8F2] bg-[#F2F8FC] hover:bg-[#E4F1FA] hover:border-[#0284C7] px-3.5 py-2.5 flex items-center justify-between gap-2.5 transition group cursor-pointer">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-xl bg-white border border-[#CFE0EC] flex items-center justify-center text-lg shrink-0">👁️</span>
+                  <div class="min-w-0">
+                    <div class="text-sm font-extrabold text-[#0F2438] truncate">Görsel Algı</div>
+                    <div class="text-[11px] text-[#4E6478] truncate">Yön, ayrıntı, gölge ve yol takibi</div>
+                  </div>
+                </div>
+                <span class="text-[#0369A1] font-bold text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0">↗</span>
+              </button>
+
+              <button type="button" data-hub-go="attention" data-hub-grp="memory" class="w-full text-left rounded-2xl border border-[#D4E8E2] bg-[#F4FBF9] hover:bg-[#E6F5F0] hover:border-[#1F8A8C] px-3.5 py-2.5 flex items-center justify-between gap-2.5 transition group cursor-pointer">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-xl bg-white border border-[#D4E8E2] flex items-center justify-center text-lg shrink-0">🧠</span>
+                  <div class="min-w-0">
+                    <div class="text-sm font-extrabold text-[#0F2438] truncate">Hafıza &amp; Sıra</div>
+                    <div class="text-[11px] text-[#4E6478] truncate">Bellek, görsel dizi ve top takibi</div>
+                  </div>
+                </div>
+                <span class="text-[#0F766E] font-bold text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0">↗</span>
+              </button>
+
+              <button type="button" data-hub-go="attention" data-hub-grp="spatial" class="w-full text-left rounded-2xl border border-[#F3E6CE] bg-[#FFFAF0] hover:bg-[#FFF1D6] hover:border-[#F0A500] px-3.5 py-2.5 flex items-center justify-between gap-2.5 transition group cursor-pointer">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-xl bg-white border border-[#F3E6CE] flex items-center justify-center text-lg shrink-0">📐</span>
+                  <div class="min-w-0">
+                    <div class="text-sm font-extrabold text-[#0F2438] truncate">Mekân &amp; Mantık</div>
+                    <div class="text-[11px] text-[#4E6478] truncate">Nokta çizimi, renkli daire, oturma ve muhakeme</div>
+                  </div>
+                </div>
+                <span class="text-[#D97706] font-bold text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0">↗</span>
+              </button>
+            </div>
+            <div class="text-[10.5px] text-[#6F8582] pt-1 border-t border-[#EBF3F1]">Genel dikkat, bellek ve görsel-mekânsal algı becerileri</div>
+          </div>
         </div>
       </div>
 
       <!-- Clean Non-Overlapping Footer -->
-      <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E6E2F2] text-[11px] text-[#7B7692]">
-        <div><strong class="text-[#2D2A3E]">Rahat<span class="text-[#7E6AC2]">Oku</span></strong> · Her çalışma hızına eşlik eden öğrenme deneyimi.</div>
+      <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#D6E2EC] text-[11px] text-[#5D7286]">
+        <div><strong class="text-[#0F2438]">Rahat<span class="text-[#0369A1]">Oku</span></strong> · Her çalışma hızına eşlik eden öğrenme deneyimi.</div>
         <div>Açık kaynak eğitim platformu · rahatoku.com.tr</div>
       </div>
     </div>
@@ -1475,6 +1563,20 @@
         </button>
       </div>
 
+      <div id="roReadingSupportStrip" class="mb-3 rounded-2xl border border-[#CFE0EC] bg-gradient-to-r from-[#F2F8FC] via-white to-[#F2FAF8] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-100 text-[#0369A1] text-[10px] font-extrabold uppercase tracking-wide shrink-0">★ Destekleyici Algı</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-jump-att="lateral" class="px-2.5 py-1 rounded-full bg-white hover:bg-sky-50 border border-[#CFE0EC] hover:border-[#0284C7] text-[11px] font-bold text-[#0F2438] transition cursor-pointer">🧭 Lateralleşme</button>
+          <button type="button" data-jump-att="detail" class="px-2.5 py-1 rounded-full bg-white hover:bg-sky-50 border border-[#CFE0EC] hover:border-[#0284C7] text-[11px] font-bold text-[#0F2438] transition cursor-pointer">🔍 Ayrıntıyı Algılama</button>
+          <button type="button" data-jump-att="linecopy" class="px-2.5 py-1 rounded-full bg-white hover:bg-sky-50 border border-[#CFE0EC] hover:border-[#0284C7] text-[11px] font-bold text-[#0F2438] transition cursor-pointer">📐 Resim Hatları</button>
+          <button type="button" data-jump-att="letterid" class="px-2.5 py-1 rounded-full bg-white hover:bg-sky-50 border border-[#CFE0EC] hover:border-[#0284C7] text-[11px] font-bold text-[#0F2438] transition cursor-pointer">🔤 Harfleri Tanılama</button>
+          <button type="button" data-jump-att="letteraware" class="px-2.5 py-1 rounded-full bg-white hover:bg-sky-50 border border-[#CFE0EC] hover:border-[#0284C7] text-[11px] font-bold text-[#0F2438] transition cursor-pointer">✨ Harf Farkındalığı</button>
+          <button type="button" data-jump-att="ran" class="px-2.5 py-1 rounded-full bg-white hover:bg-sky-50 border border-[#CFE0EC] hover:border-[#0284C7] text-[11px] font-bold text-[#0F2438] transition cursor-pointer">⚡ RAN</button>
+        </div>
+      </div>
+
       <div id="readerContainer" class="reader-surface relative rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-10 pt-14 sm:pt-12 min-h-[460px] overflow-hidden select-text">
         <div class="absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5">
           <button id="rcBackToLibBtn" type="button" title="Çalışma Metinlerine Dön" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full bg-white/95 hover:bg-teal-50 text-[#0E4D4E] shadow-md border border-[#B5D9D7] transition whitespace-nowrap">
@@ -1530,7 +1632,7 @@
           <span class="w-9 h-9 rounded-xl bg-white/90 flex items-center justify-center text-lg shadow-sm shrink-0">👁️</span>
           <span class="min-w-0">
             <span class="block text-xs sm:text-sm font-extrabold leading-tight truncate">Görsel Algı &amp; Dikkat</span>
-            <span class="block text-[10px] opacity-80 leading-tight mt-0.5">6 çalışma alanı</span>
+            <span class="block text-[10px] opacity-80 leading-tight mt-0.5">7 çalışma alanı</span>
           </span>
         </button>
         <button type="button" data-att-grp="memory" class="att-grp-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border-2 text-left transition cursor-pointer">
@@ -1544,13 +1646,13 @@
           <span class="w-9 h-9 rounded-xl bg-white/90 flex items-center justify-center text-lg shadow-sm shrink-0">📐</span>
           <span class="min-w-0">
             <span class="block text-xs sm:text-sm font-extrabold leading-tight truncate">Mekân &amp; Mantık</span>
-            <span class="block text-[10px] opacity-80 leading-tight mt-0.5">5 çalışma alanı</span>
+            <span class="block text-[10px] opacity-80 leading-tight mt-0.5">4 çalışma alanı</span>
           </span>
         </button>
         <button type="button" data-att-grp="lang" class="att-grp-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border-2 text-left transition cursor-pointer">
           <span class="w-9 h-9 rounded-xl bg-white/90 flex items-center justify-center text-lg shadow-sm shrink-0">🔤</span>
           <span class="min-w-0">
-            <span class="block text-xs sm:text-sm font-extrabold leading-tight truncate">Harf, Dil &amp; Hız</span>
+            <span class="block text-xs sm:text-sm font-extrabold leading-tight truncate">Destekleyici Algı</span>
             <span class="block text-[10px] opacity-80 leading-tight mt-0.5">4 çalışma alanı</span>
           </span>
         </button>
@@ -1559,12 +1661,12 @@
       <!-- Filtered Sub-Module Tray -->
       <div class="bg-[#F6F4FB] border border-[#E4DEF4] rounded-2xl p-2.5 flex flex-wrap items-center gap-1.5">
         
-        <button type="button" data-att-area="lateral" data-grp="visual" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🧭 Lateralleşme</button>
-        <button type="button" data-att-area="detail" data-grp="visual" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🔍 Ayrıntıyı Algılama</button>
+        <button type="button" data-att-area="lateral" data-grp="lang" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🧭 Lateralleşme <span class="ml-1 inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-sky-100 text-sky-800 border border-sky-200 align-middle leading-none">Okumayı destekler</span></button>
+        <button type="button" data-att-area="detail" data-grp="lang" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🔍 Ayrıntıyı Algılama <span class="ml-1 inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-sky-100 text-sky-800 border border-sky-200 align-middle leading-none">Okumayı destekler</span></button>
         <button type="button" data-att-area="missing" data-grp="visual" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🧩 Eksik Şekli Tamamlama</button>
         <button type="button" data-att-area="overlap" data-grp="visual" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🧱 Örtüşen Şekiller</button>
         <button type="button" data-att-area="detective" data-grp="visual" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🕵️ Gölgeyi Bul</button>
-        <button type="button" data-att-area="pathfollow" data-grp="visual" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🧶 Yol Takibi</button>
+        <button type="button" data-att-area="pathfollow" data-grp="visual" class="att-area-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🧶 Yol Takibi <span class="ml-1 inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-sky-100 text-sky-800 border border-sky-200 align-middle leading-none">Okumayı destekler</span></button>
 
         <button type="button" data-att-area="bellek" data-grp="memory" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🧠 Bellek Çalışmaları</button>
         <button type="button" data-att-area="vismem" data-grp="memory" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🧩 Görsel Hafıza Eşleştirme</button>
@@ -1574,14 +1676,14 @@
 
         <button type="button" data-att-area="spatial" data-grp="spatial" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">📍 Mekan İlişkileri</button>
         <button type="button" data-att-area="colgrid" data-grp="spatial" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🎨 Mekânsal Algı 2</button>
-        <button type="button" data-att-area="linecopy" data-grp="spatial" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">📐 Resim Hatları</button>
+        <button type="button" data-att-area="linecopy" data-grp="lang" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">📐 Resim Hatları <span class="ml-1 inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-sky-100 text-sky-800 border border-sky-200 align-middle leading-none">Okumayı destekler</span></button>
         <button type="button" data-att-area="seating" data-grp="spatial" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">💺 Nerede Oturuyor?</button>
         <button type="button" data-att-area="logic" data-grp="spatial" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🤔 Mantık – Muhakeme</button>
 
-        <button type="button" data-att-area="letterid" data-grp="lang" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🔤 Harfleri Tanılama</button>
-        <button type="button" data-att-area="letteraware" data-grp="lang" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">✨ Harf Farkındalığı</button>
-        <button type="button" data-att-area="ran" data-grp="lang" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">⚡ Hızlı İsimlendirme (RAN)</button>
-        <button type="button" data-att-area="wordsearch" data-grp="lang" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🔎 Kelime Bulmacası</button>
+        <button type="button" data-att-area="letterid" data-grp="lang" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🔤 Harfleri Tanılama <span class="ml-1 inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-sky-100 text-sky-800 border border-sky-200 align-middle leading-none">Okumayı destekler</span></button>
+        <button type="button" data-att-area="letteraware" data-grp="lang" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">✨ Harf Farkındalığı <span class="ml-1 inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-sky-100 text-sky-800 border border-sky-200 align-middle leading-none">Okumayı destekler</span></button>
+        <button type="button" data-att-area="ran" data-grp="lang" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">⚡ Hızlı İsimlendirme (RAN) <span class="ml-1 inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-sky-100 text-sky-800 border border-sky-200 align-middle leading-none">Okumayı destekler</span></button>
+        <button type="button" data-att-area="wordsearch" data-grp="lang" class="att-area-btn hidden px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition">🔎 Kelime Bulmacası <span class="ml-1 inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-sky-100 text-sky-800 border border-sky-200 align-middle leading-none">Okumayı destekler</span></button>
       </div>
     </div>
 
@@ -8974,7 +9076,14 @@
 
     roGoHomeBtn?.addEventListener('click', showHomeHub);
     document.querySelectorAll('[data-hub-go]').forEach(card => {
-      card.addEventListener('click', () => openFocusModule(card.dataset.hubGo));
+      card.addEventListener('click', () => {
+        const grp = card.dataset.hubGrp;
+        openFocusModule(card.dataset.hubGo);
+        if (grp && card.dataset.hubGo === 'attention') {
+          const grpBtn = document.querySelector(`.att-grp-btn[data-att-grp="${grp}"]`);
+          if (grpBtn) grpBtn.click();
+        }
+      });
     });
 
     document.getElementById('rcBackToLibBtn')?.addEventListener('click', () => {
@@ -9001,6 +9110,136 @@
         }
       });
     });
+
+    // === Progress & Cross-Link Tracker (ro_progress_v1) ===
+    const roProgressV1 = (() => {
+      const KEY = 'ro_progress_v1';
+      const todayKey = () => new Date().toISOString().slice(0, 10);
+      const load = () => {
+        try {
+          const raw = localStorage.getItem(KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              readDone: Array.isArray(p.readDone) ? p.readDone : [],
+              attDone: Array.isArray(p.attDone) ? p.attDone : [],
+              stars: Number(p.stars) || 0,
+              streak: Number(p.streak) || 1,
+              lastDay: p.lastDay || todayKey()
+            };
+          }
+        } catch (e) {}
+        return { readDone: [], attDone: [], stars: 0, streak: 1, lastDay: todayKey() };
+      };
+      const save = (p) => {
+        try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
+      };
+      const touchStreak = (p) => {
+        const t = todayKey();
+        if (p.lastDay !== t) {
+          const prev = new Date(p.lastDay + 'T00:00:00');
+          const now = new Date(t + 'T00:00:00');
+          const diffDays = Math.round((now - prev) / 86400000);
+          p.streak = diffDays === 1 ? (p.streak || 0) + 1 : 1;
+          p.lastDay = t;
+        }
+      };
+      const recordRead = (mod) => {
+        if (!['reading', 'tach', 'shadow'].includes(mod)) return;
+        const p = load();
+        touchStreak(p);
+        if (!p.readDone.includes(mod)) {
+          p.readDone.push(mod);
+          p.stars += 2;
+        } else {
+          p.stars += 1;
+        }
+        save(p);
+        renderHubStats();
+      };
+      const recordAtt = (area) => {
+        if (!area) return;
+        const p = load();
+        touchStreak(p);
+        if (!p.attDone.includes(area)) {
+          p.attDone.push(area);
+          p.stars += 2;
+        } else {
+          p.stars += 1;
+        }
+        save(p);
+        renderHubStats();
+      };
+      const renderHubStats = () => {
+        const p = load();
+        const rCount = p.readDone.length;
+        const aCount = p.attDone.length;
+        const totalDone = rCount + aCount;
+        const totalMax = 23;
+        const pct = Math.min(100, Math.round((totalDone / totalMax) * 100));
+
+        const badges = [];
+        if (totalDone >= 1) badges.push({ icon: '🎯', name: 'İlk Adım' });
+        if (rCount >= 3) badges.push({ icon: '📚', name: 'Okuma Kaşifi' });
+        if (aCount >= 5) badges.push({ icon: '🧠', name: 'Dikkat Ustası' });
+        if (p.stars >= 15) badges.push({ icon: '⭐', name: 'Parlayan Yıldız' });
+        if (p.streak >= 3) badges.push({ icon: '🔥', name: 'Düzenli Çalışan' });
+
+        const setEl = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        const setW = (id, v) => { const el = document.getElementById(id); if (el) el.style.width = v; };
+
+        setEl('roProgReadLabel', `${rCount} / 3`);
+        setW('roProgReadBar', `${Math.min(100, Math.round((rCount / 3) * 100))}%`);
+        setEl('roProgAttLabel', `${aCount} / 20`);
+        setW('roProgAttBar', `${Math.min(100, Math.round((aCount / 20) * 100))}%`);
+
+        setEl('roStatDone', `${totalDone} / ${totalMax}`);
+        setEl('roStatStars', `${p.stars}`);
+        setEl('roStatStreak', `${p.streak}`);
+        setEl('roStatBadges', `${badges.length}`);
+        setEl('roStatPct', `${pct}%`);
+        setW('roStatPctBar', `${pct}%`);
+
+        const strip = document.getElementById('roBadgeStrip');
+        if (strip) {
+          if (!badges.length) {
+            strip.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-[#F4F7FA] border border-[#D6E2EC] text-[10.5px] font-semibold text-[#5D7286]">İlk çalışmanla rozet kazan</span>';
+          } else {
+            strip.innerHTML = badges.map(b =>
+              `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[#CFE0EC] shadow-sm text-[10.5px] font-bold text-[#0F2438]">${b.icon} ${b.name}</span>`
+            ).join('');
+          }
+        }
+      };
+      return { recordRead, recordAtt, renderHubStats };
+    })();
+
+    // Track clicks on home hub cards & cross-link strip
+    document.querySelectorAll('[data-hub-go]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mod = btn.dataset.hubGo;
+        if (['reading', 'tach', 'shadow'].includes(mod)) roProgressV1.recordRead(mod);
+      });
+    });
+    if (typeof attAreaBtns !== 'undefined') {
+      [...attAreaBtns].forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.attArea) roProgressV1.recordAtt(btn.dataset.attArea);
+        });
+      });
+    }
+    document.querySelectorAll('[data-jump-att]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetArea = btn.dataset.jumpAtt;
+        openFocusModule('attention');
+        const targetBtn = document.querySelector(`.att-area-btn[data-att-area="${targetArea}"], [data-att-area="${targetArea}"]`);
+        if (targetBtn) {
+          targetBtn.click();
+          roProgressV1.recordAtt(targetArea);
+        }
+      });
+    });
+    roProgressV1.renderHubStats();
 
     // Init
     textInput.value = state.text;
