@@ -202,13 +202,16 @@
     }
     #topHeader #toggleLibraryBtn,
     #topHeader #toggleEditBtn {
-      background: rgba(255, 253, 249, 0.14) !important;
-      border-color: rgba(255, 253, 249, 0.3) !important;
-      color: #FFFDF9 !important;
+      background: rgba(255, 255, 255, 0.94) !important;
+      border-color: rgba(255, 255, 255, 0.95) !important;
+      color: #0F2E46 !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16) !important;
     }
     #topHeader #toggleLibraryBtn:hover,
     #topHeader #toggleEditBtn:hover {
-      background: rgba(255, 253, 249, 0.24) !important;
+      background: #E0F2FE !important;
+      border-color: #7DD3FC !important;
+      transform: translateY(-1px);
     }
     #topHeader #toggleLibraryBtn.bg-blue-50,
     #topHeader #toggleLibraryBtn.text-blue-700 {
@@ -1248,12 +1251,12 @@
 
     <!-- Tier 2: Sleek Quick Action Strip -->
     <div class="ro-subbar border-t border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 flex-wrap">
-          <button id="toggleLibraryBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-full border transition">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <button id="toggleLibraryBtn" type="button" class="px-4 py-2 text-xs sm:text-sm font-extrabold rounded-full border transition shadow-sm flex items-center gap-1.5 cursor-pointer">
             📚 Çalışma Metinleri
           </button>
-          <button id="toggleEditBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-full border transition">
+          <button id="toggleEditBtn" type="button" class="px-4 py-2 text-xs sm:text-sm font-extrabold rounded-full border transition shadow-sm flex items-center gap-1.5 cursor-pointer">
             ✏️ Metni Düzenle
           </button>
         </div>
