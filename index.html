@@ -2558,210 +2558,570 @@
   }
 </style>
 
+
+<style id="roHomeFitAndMobileCss">
+  /* 1) Desktop & Laptop (ör. 1366x768) tek ekrana kaydırmadan dengeli sığma */
+  @media (min-width: 1024px) and (max-height: 860px) {
+    #roHomeHub:not(.hidden) {
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      padding: 0.65rem 1.75rem 0.55rem !important;
+    }
+    #roHomeHub > .max-w-6xl {
+      height: 100% !important;
+      min-height: 0 !important;
+      gap: 0.55rem !important;
+      justify-content: space-between !important;
+    }
+    /* Hero kompakt ve dengeli oran */
+    #roHomeHub .rounded-\[26px\] {
+      padding: 0.9rem 1.75rem !important;
+      border-radius: 22px !important;
+    }
+    #roHomeHub h1, #roHomeHub h2 {
+      font-size: clamp(1.45rem, 2.5vw, 2.15rem) !important;
+      line-height: 1.12 !important;
+    }
+    /* Program kartları & alt düğmeler dengeli dikey oran */
+    #roHomeHub .rounded-\[24px\] {
+      padding: 0.9rem 1.1rem !important;
+      gap: 0.55rem !important;
+      border-radius: 20px !important;
+    }
+    #roHomeHub button[data-hub-go] {
+      padding-top: 0.55rem !important;
+      padding-bottom: 0.55rem !important;
+    }
+  }
+
+  /* Daha ferah masaüstü ekranlarda (900px+) kartların dikeyde aşırı uzamasını önle */
+  @media (min-width: 1024px) and (min-height: 861px) {
+    #roHomeHub:not(.hidden) {
+      justify-content: center !important;
+    }
+    #roHomeHub > .max-w-6xl {
+      height: auto !important;
+      min-height: 0 !important;
+      gap: 1.1rem !important;
+      justify-content: center !important;
+    }
+    #roHomeHub button[data-hub-go] {
+      padding-top: 0.7rem !important;
+      padding-bottom: 0.7rem !important;
+    }
+  }
+
+  /* 2) Mobil uyum: koyu üst şerit kompakt kalır, kartlar tam genişlikte daralmadan dizilir */
+  @media (max-width: 767px) {
+    #topHeader {
+      padding: 0.45rem 0.65rem !important;
+      border-radius: 0 !important;
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 40 !important;
+    }
+    #topHeader nav {
+      width: 100% !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      flex-wrap: nowrap !important;
+      gap: 0.35rem !important;
+      padding-bottom: 2px;
+    }
+    #topHeader nav button {
+      flex: 0 0 auto !important;
+      font-size: 0.75rem !important;
+      padding: 0.38rem 0.7rem !important;
+      white-space: nowrap !important;
+    }
+    #roHomeHub:not(.hidden) {
+      padding: 0.65rem 0.75rem 1.25rem !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+    }
+    #roHomeHub .rounded-\[26px\] {
+      padding: 1rem 1rem !important;
+      border-radius: 20px !important;
+    }
+    #roHomeHub .rounded-\[24px\] {
+      padding: 0.9rem !important;
+      border-radius: 18px !important;
+    }
+    #controlsPanel {
+      width: 100% !important;
+      position: static !important;
+    }
+    #roAttCategoryGrid {
+      grid-template-columns: 1fr !important;
+    }
+    #roAttCategoryGrid .ro-cat-thumb {
+      height: 112px !important;
+    }
+  }
+</style>
+
+
+<style id="roHomeHubSageStyles">
+  #roHomeHub {
+    background: #F6F4EF !important;
+    padding: 0 !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  #roHomeHub.hidden { display: none !important; }
+  .ro-sage-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: #F6F4EF;
+    color: #162B25;
+  }
+  .ro-sage-side {
+    width: 248px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #162E28 0%, #10231F 100%);
+    color: #E8EFEA;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+  .ro-sage-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 10px 11px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.03);
+    transition: background .16s ease, border-color .16s ease, transform .16s ease;
+    cursor: pointer;
+  }
+  .ro-sage-nav-item:hover {
+    background: rgba(255,255,255,0.10);
+    border-color: rgba(212,240,124,0.32);
+    transform: translateX(2px);
+  }
+  .ro-sage-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 26px 16px;
+    max-width: 1260px;
+    margin: 0 auto;
+    width: 100%;
+    gap: 18px;
+  }
+  .ro-sage-hero {
+    background: linear-gradient(135deg, #E2EDE5 0%, #D7E6DC 100%);
+    border: 1px solid #C9DACF;
+    border-radius: 26px;
+    padding: 28px 34px;
+    position: relative;
+    overflow: hidden;
+    min-height: 290px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .ro-sage-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 20px 18px 18px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    cursor: pointer;
+  }
+  .ro-sage-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(20, 46, 40, 0.10);
+  }
+  .ro-sage-wm {
+    position: absolute;
+    right: 12px;
+    bottom: 26px;
+    font-weight: 900;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.14;
+  }
+  @media (max-width: 1023px) {
+    .ro-sage-shell { flex-direction: column; }
+    .ro-sage-side {
+      width: 100%;
+      height: auto;
+      position: static;
+      padding: 12px 14px;
+      gap: 10px;
+    }
+    .ro-sage-side-desktop-foot { display: none; }
+    .ro-sage-side-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .ro-sage-main { padding: 14px 14px 18px; gap: 14px; }
+    .ro-sage-hero {
+      padding: 22px 20px;
+      min-height: 0;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .ro-sage-card { min-height: 170px; }
+  }
+  @media (min-width: 1024px) and (max-height: 820px) {
+    .ro-sage-main { padding: 14px 24px 12px; gap: 12px; }
+    .ro-sage-hero { min-height: 235px; padding: 22px 30px; }
+    .ro-sage-card { min-height: 185px; padding: 16px 16px 14px; }
+  }
+</style>
+
+
+<style id="roLatTidyBarStyles">
+  #roLatModeDrawer {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 60;
+    width: min(680px, 94vw);
+    border-radius: 22px;
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    background: linear-gradient(145deg, #0d2e35 0%, #11434d 100%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+    padding: 16px;
+    backdrop-filter: blur(10px);
+  }
+  #roLatModeDrawer.hidden { display: none !important; }
+  .ro-lat-drawer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+    gap: 8px;
+  }
+  #roLatModeTabs .ro-lat-tab-btn {
+    width: 100%;
+    text-align: left;
+    padding: 8px 11px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    cursor: pointer;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+  }
+  #roLatModeTabs .ro-lat-tab-btn:hover { background: rgba(255,255,255,0.2); transform: translateY(-1px); }
+</style>
+
+
+<style id="roMemProStyles">
+  #roMemProOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: radial-gradient(circle at 20% 20%, #242158 0%, #152548 55%, #0d1a33 100%);
+    padding: 12px 14px;
+    overflow: hidden;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #roMemProOverlay.hidden { display: none !important; }
+  .ro-mem-card-btn {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 18px;
+    border: 3px solid #dbeafe;
+    background: linear-gradient(145deg, #4f46e5, #6366f1);
+    color: #fff;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22);
+    transition: transform .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .ro-mem-card-btn:hover { transform: scale(1.04); }
+  .ro-mem-card-btn.flipped {
+    background: #ffffff;
+    border-color: #818cf8;
+    color: #1e293b;
+  }
+  .ro-mem-card-btn.matched {
+    background: #ecfdf5;
+    border-color: #10b981;
+    opacity: 0.92;
+  }
+  .ro-mem-tile {
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    border: 2.5px solid #e2e8f0;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: transform .14s ease, background .16s ease, border-color .16s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(24px, 4vw, 38px);
+  }
+  .ro-mem-tile.flash {
+    background: linear-gradient(135deg, #6366f1, #06b6d4);
+    border-color: #fff;
+    transform: scale(1.06);
+    box-shadow: 0 0 22px rgba(99,102,241,0.7);
+  }
+  .ro-mem-tile.ok { background: #10b981; border-color: #059669; color: #fff; }
+  .ro-mem-tile.bad { background: #ef4444; border-color: #dc2626; color: #fff; }
+</style>
+
 </head>
 <body class="ro-hub-open bg-slate-100 text-slate-800 min-h-screen flex flex-col">
   <!-- Modern Home Hub (Soft Lavender Editorial Design) -->
-  <div id="roHomeHub" class="flex flex-col justify-between">
-    <div class="max-w-6xl w-full mx-auto flex flex-col flex-1 min-h-0 justify-between gap-3 sm:gap-4">
-
-      <!-- Top Brand Bar -->
-      <div class="shrink-0 flex items-center justify-between gap-3 pt-1">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0284C7] to-[#0F4C75] flex items-center justify-center shadow-md shadow-sky-200/70 shrink-0">
-            <svg viewBox="0 0 28 24" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M14 5C11 3 6.5 2.5 2.5 4V19.5C6.5 18 11 18.5 14 20.5V5Z" fill="#FFFFFF" fill-opacity="0.95"/>
-              <path d="M14 5C17 3 21.5 2.5 25.5 4V19.5C21.5 18 17 18.5 14 20.5V5Z" fill="#D8ECF8"/>
-              <path d="M14 5V20.5" stroke="#0F4C75" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
+  <div id="roHomeHub" class="flex flex-col">
+    <div class="ro-sage-shell">
+      <!-- Dark Forest Left Sidebar (becomes compact top bar on mobile) -->
+      <aside class="ro-sage-side">
+        <div class="flex flex-col gap-5">
+          <!-- Brand -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-[#D7F07A] text-[#142923] flex items-center justify-center font-black text-xl shadow-sm shrink-0">r</div>
+              <div class="min-w-0 leading-tight">
+                <div class="text-base font-extrabold text-white tracking-tight">rahatoku</div>
+                <div class="text-[9px] font-bold uppercase tracking-[0.14em] text-[#9BB4AA] truncate">Okuma · Dikkat · Gelişim</div>
+              </div>
+            </div>
+            <span class="lg:hidden px-2 py-0.5 rounded-full bg-white/10 text-[#D7F07A] text-[10px] font-bold">Ücretsiz</span>
           </div>
+
+          <!-- Nav Items -->
           <div>
-            <div class="text-lg sm:text-xl font-extrabold leading-none tracking-tight text-[#0F2438]">Rahat<span class="text-[#0369A1]">Oku</span></div>
-            <div class="text-[11px] text-[#5D7286] mt-0.5 font-medium">Akıcı okuma ve dikkat alanı</div>
+            <div class="hidden lg:block text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#7D9B90] px-1 mb-2.5">Çalışma Alanları</div>
+            <div class="ro-sage-side-nav flex flex-col gap-1.5">
+              <button type="button" data-hub-go="reading" class="ro-sage-nav-item">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-8 h-8 rounded-lg bg-[#E6EFE9] text-[#1A352D] flex items-center justify-center text-sm shrink-0">📖</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-white truncate">Okuma stüdyosu</div>
+                    <div class="text-[10px] text-[#99B3A9] truncate">Metin ve akıcılık</div>
+                  </div>
+                </div>
+                <span class="text-[#88A59A] text-xs shrink-0">↗</span>
+              </button>
+
+              <button type="button" data-hub-go="tach" class="ro-sage-nav-item">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-8 h-8 rounded-lg bg-[#FBE5A2] text-[#754900] flex items-center justify-center text-sm shrink-0">⚡</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-white truncate">Hızlı görme</div>
+                    <div class="text-[10px] text-[#99B3A9] truncate">Takistoskop çalışmaları</div>
+                  </div>
+                </div>
+                <span class="text-[#88A59A] text-xs shrink-0">↗</span>
+              </button>
+
+              <button type="button" data-hub-go="shadow" class="ro-sage-nav-item">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-8 h-8 rounded-lg bg-[#DFD6F7] text-[#3F2A75] flex items-center justify-center text-sm shrink-0">👁️</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-white truncate">Okuma ritmi</div>
+                    <div class="text-[10px] text-[#99B3A9] truncate">Gölgeleme egzersizi</div>
+                  </div>
+                </div>
+                <span class="text-[#88A59A] text-xs shrink-0">↗</span>
+              </button>
+
+              <button type="button" data-hub-go="attention" class="ro-sage-nav-item">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-8 h-8 rounded-lg bg-[#D7F07A] text-[#1D3511] flex items-center justify-center text-sm shrink-0">✳</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-white truncate">Zihin atölyesi</div>
+                    <div class="text-[10px] text-[#99B3A9] truncate">Dikkat ve algı</div>
+                  </div>
+                </div>
+                <span class="text-[#88A59A] text-xs shrink-0">↗</span>
+              </button>
+            </div>
           </div>
         </div>
-        <div class="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
-          <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#D6E2EC] text-[11px] font-semibold text-[#3D5266] shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>Ücretsiz öğrenme alanı
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#D6E2EC] text-[11px] text-[#5D7286] shadow-sm">
-            Hazırlayan <strong class="text-[#0F2438] font-bold">Murat Gençtürk</strong>
-          </span>
+
+        <!-- Bottom Motto & Author -->
+        <div class="ro-sage-side-desktop-foot flex flex-col gap-3">
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-3.5">
+            <div class="text-[#D7F07A] text-sm mb-1.5">✦</div>
+            <div class="text-xs font-extrabold text-white leading-snug">Kendi hızında ilerle.</div>
+            <div class="text-[10.5px] text-[#9BB4AA] mt-1 leading-relaxed">Küçük adımlar, güçlü alışkanlıklar oluşturur.</div>
+          </div>
+          <div class="px-1">
+            <div class="text-[9px] font-bold uppercase tracking-[0.14em] text-[#7D9B90]">Hazırlayan</div>
+            <div class="text-xs font-extrabold text-white mt-0.5">Murat Gençtürk</div>
+          </div>
         </div>
-      </div>
+      </aside>
 
-      <!-- Hero Ocean-Sage Banner (Airy Editorial Style matching image_fc693d.jpg) -->
-      <div class="shrink-0 relative overflow-hidden rounded-[26px] border border-[#DCE8EC] bg-gradient-to-br from-[#EDF6F9] via-[#F3FAF9] to-[#F6FBF9] px-6 sm:px-9 py-4 sm:py-5 shadow-[0_10px_30px_rgba(14,77,94,0.06)] flex flex-col md:flex-row items-center justify-between gap-4">
-        <!-- Subtle large concentric arc rings in background -->
-        <svg class="pointer-events-none hidden md:block absolute right-0 top-0 h-full w-[55%] opacity-55" viewBox="0 0 500 260" fill="none" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-          <circle cx="370" cy="130" r="145" stroke="#DCECEF" stroke-width="24"/>
-          <circle cx="370" cy="130" r="210" stroke="#E5F1F3" stroke-width="18"/>
-        </svg>
-
-        <div class="max-w-xl z-10 flex flex-col gap-1.5">
-          <div>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-[#DCE8EC] text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-[#155E75] shadow-sm">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>Kendi Ritminde Öğren
+      <!-- Warm Cream Main Canvas -->
+      <main class="ro-sage-main">
+        <!-- Top Subtle Breadcrumb Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#7C8B84]">
+            Öğrenme Alanı <span class="mx-1.5 opacity-50">/</span> <span class="text-[#233D35]">Ana Sayfa</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E2DFD7] text-[11px] font-bold text-[#2F4A41] shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#68A84F]"></span>Ücretsiz öğrenme alanı
+            </span>
+            <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-white border border-[#E2DFD7] text-[11px] font-medium text-[#5A6C65]">
+              Bugün kendin için bir adım at.
             </span>
           </div>
-          <h2 class="text-2xl sm:text-3xl lg:text-[2.25rem] font-black text-[#0F2438] leading-[1.08] tracking-tight">
-            Her küçük adım,<br />
-            <span class="text-[#0E7C9B]">daha güçlü</span> bir okuma yolculuğu.
-          </h2>
-          <p class="text-xs sm:text-[13px] text-[#4E6478] leading-snug max-w-md">
-            Okuma becerilerini geliştir, dikkatini güçlendir ve sana uygun çalışmayla ilerle.
-          </p>
-          <div class="pt-1 hidden sm:flex items-center gap-2 text-[11px] font-semibold text-[#3D5266]">
-            <span class="w-5 h-5 rounded-full bg-white border border-[#DCE8EC] flex items-center justify-center text-[#0E7C9B] text-xs shadow-sm">✦</span>
-            Her çocuk için sade, destekleyici ve özgür bir çalışma alanı.
-          </div>
         </div>
 
-        <!-- Right Floating "Oku." Card + Bottom Corner Index -->
-        <div class="hidden md:flex flex-col items-end justify-between self-stretch z-10 shrink-0 pr-2">
-          <div class="relative w-52 h-32 flex items-center justify-center" aria-hidden="true">
-            <svg viewBox="0 0 240 160" class="w-full h-full overflow-visible">
-              <ellipse cx="120" cy="80" rx="92" ry="52" fill="none" stroke="#CFE3E8" stroke-width="1.2" transform="rotate(-10 120 80)"/>
-              <ellipse cx="120" cy="80" rx="78" ry="58" fill="none" stroke="#D9EBEF" stroke-width="1" transform="rotate(14 120 80)"/>
-              <!-- Tilted Oku Card -->
-              <g transform="rotate(5 120 80)">
-                <rect x="78" y="20" width="84" height="114" rx="18" fill="#FFFFFF" stroke="#DCE8EC" stroke-width="1.5" style="filter:drop-shadow(0 10px 20px rgba(15,46,70,0.08))"/>
-                <rect x="110" y="37" width="20" height="24" rx="4" fill="#F0F8FA" stroke="#0E7C9B" stroke-width="1.5"/>
-                <line x1="114" y1="43" x2="126" y2="43" stroke="#0E7C9B" stroke-width="1.5" stroke-linecap="round"/>
-                <line x1="114" y1="48" x2="126" y2="48" stroke="#0E7C9B" stroke-width="1.5" stroke-linecap="round"/>
-                <line x1="114" y1="53" x2="122" y2="53" stroke="#0E7C9B" stroke-width="1.5" stroke-linecap="round"/>
-                <text x="120" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="22" fill="#0E7C9B">Oku.</text>
-                <text x="120" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="7.5" fill="#647B90">Öğren · Keşfet · Geliş</text>
-              </g>
-              <!-- Floating Aa chip -->
-              <g transform="rotate(-10 52 50)">
-                <rect x="33" y="33" width="38" height="32" rx="10" fill="#FFFFFF" stroke="#DCE8EC" stroke-width="1.2" style="filter:drop-shadow(0 4px 10px rgba(15,46,70,0.06))"/>
-                <text x="52" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="13" fill="#0F2438">Aa</text>
-              </g>
-              <!-- Floating Star chip -->
-              <g transform="rotate(6 188 46)">
-                <rect x="171" y="29" width="34" height="34" rx="10" fill="#FFFFFF" stroke="#F3E6CE" stroke-width="1.2" style="filter:drop-shadow(0 4px 10px rgba(15,46,70,0.06))"/>
-                <text x="188" y="52" text-anchor="middle" font-size="16" fill="#F0A500">✦</text>
-              </g>
-              <!-- Floating Arrow chip -->
-              <g transform="rotate(-4 176 118)">
-                <rect x="160" y="102" width="32" height="30" rx="10" fill="#FFFFFF" stroke="#D1ECE4" stroke-width="1.2" style="filter:drop-shadow(0 4px 10px rgba(15,46,70,0.06))"/>
-                <text x="176" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#0D9488">↗</text>
-              </g>
-            </svg>
-          </div>
-          <div class="flex items-center gap-2 text-[10px] font-extrabold tracking-[0.14em] text-[#5D7286] pt-1">
-            <span class="text-sm font-black text-[#0E7C9B] tracking-normal">01</span>
-            <span>OKUMA · DİKKAT · ALGI</span>
-          </div>
-        </div>
-      </div>
+        <!-- Calm Sage Hero Banner -->
+        <section class="ro-sage-hero">
+          <span class="hidden sm:inline-block absolute top-4 right-5 text-[10px] font-bold tracking-[0.14em] text-[#6B8478]">01 / 04</span>
 
-      <!-- 2-Program Architecture (Seçenek A: Okuma Stüdyosu + Dikkat ve Algı Programı) -->
-      <div class="flex flex-col gap-2">
-        <div class="flex flex-wrap items-end justify-between gap-2 px-1">
-          <div>
-            <div class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#0369A1]">Çalışma Programları</div>
-            <h3 class="text-lg sm:text-xl font-extrabold text-[#0F2438] leading-tight">Bugün ne üzerinde çalışalım?</h3>
-          </div>
-          <span class="hidden sm:inline text-xs font-medium text-[#5D7286]">Bir program veya alt alan seçerek başlayabilirsin ↓</span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
-          <!-- ANA PROGRAM 01: OKUMA STÜDYOSU -->
-          <div class="bg-white rounded-[24px] border border-[#CFE0EC] border-t-4 border-t-[#0284C7] shadow-[0_8px_28px_rgba(15,76,117,0.07)] p-4 sm:p-5 flex flex-col gap-3">
-            <div class="flex items-start gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-[#E0F2FE] text-[#0369A1] flex items-center justify-center text-2xl shrink-0">📖</div>
-              <div>
-                <div class="text-xl sm:text-2xl font-black tracking-tight uppercase text-[#0F2438] leading-tight">Okuma Stüdyosu</div>
-                <p class="text-[11.5px] text-[#4E6478] mt-0.5">Doğrudan okumayı, akıcılığı ve kelime tanımayı destekleyen çalışmalar.</p>
-              </div>
+          <div class="relative z-10 max-w-lg">
+            <div class="flex items-center gap-2 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#4C685D] mb-3">
+              <span class="w-4 h-[2px] rounded-full bg-[#E07A5F]"></span>
+              <span>Merhaba, hoş geldin</span>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1 content-center">
-              <button type="button" data-hub-go="reading" class="w-full text-left rounded-2xl border border-[#DCE8F2] bg-[#F2F8FC] hover:bg-[#E4F1FA] hover:border-[#0284C7] px-3 py-3 flex items-center justify-between gap-2 transition group cursor-pointer">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-9 h-9 rounded-xl bg-white border border-[#CFE0EC] flex items-center justify-center text-lg shrink-0">📚</span>
-                  <div class="min-w-0">
-                    <div class="text-sm font-extrabold text-[#0F2438] truncate">Okuma</div>
-                    <div class="text-[10.5px] text-[#4E6478] truncate">Hece, kelime, metin ve anlama</div>
-                  </div>
-                </div>
-                <span class="text-[#0369A1] font-bold text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0">↗</span>
+            <h1 class="text-3xl sm:text-[40px] lg:text-[44px] font-black tracking-tight text-[#142923] leading-[1.08]">
+              Bugün neyi <span class="text-[#E07A5F]">keşfetmek</span> istersin?
+            </h1>
+            <p class="mt-3 text-xs sm:text-sm text-[#435D53] leading-relaxed max-w-md">
+              Okuma becerilerini güçlendirmek ve dikkatini geliştirmek için sana uygun çalışma alanını seç.
+            </p>
+            <div class="mt-5 flex flex-wrap items-center gap-3.5">
+              <button type="button" data-hub-go="reading" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-[#142923] hover:bg-[#1E3B33] text-white text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer">
+                <span>Okumaya başla</span>
+                <span class="text-[#D7F07A]">↗</span>
               </button>
-
-              <button type="button" data-hub-go="tach" class="w-full text-left rounded-2xl border border-[#F3E6CE] bg-[#FFFAF0] hover:bg-[#FFF2DA] hover:border-[#F0A500] px-3 py-3 flex items-center justify-between gap-2 transition group cursor-pointer">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-9 h-9 rounded-xl bg-white border border-[#F3E6CE] flex items-center justify-center text-lg shrink-0">⚡</span>
-                  <div class="min-w-0">
-                    <div class="text-sm font-extrabold text-[#0F2438] truncate">Takistoskop</div>
-                    <div class="text-[10.5px] text-[#4E6478] truncate">Kısa süreli görme ve tanıma</div>
-                  </div>
-                </div>
-                <span class="text-[#D97706] font-bold text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0">↗</span>
-              </button>
-
-              <button type="button" data-hub-go="shadow" class="w-full text-left rounded-2xl border border-[#E2EDE9] bg-[#F5FBF9] hover:bg-[#E7F5F0] hover:border-[#1F8A8C] px-3 py-3 flex items-center justify-between gap-2 transition group cursor-pointer">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-9 h-9 rounded-xl bg-white border border-[#D4E8E2] flex items-center justify-center text-lg shrink-0">👁️</span>
-                  <div class="min-w-0">
-                    <div class="text-sm font-extrabold text-[#0F2438] truncate">Gölgeleme</div>
-                    <div class="text-[10.5px] text-[#4E6478] truncate">Akıcılık ve okuma ritmi</div>
-                  </div>
-                </div>
-                <span class="text-[#0F766E] font-bold text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0">↗</span>
-              </button>
-
-              <button type="button" data-hub-go="attention" data-hub-grp="lang" class="w-full text-left rounded-2xl border border-[#CBDCE6] bg-[#F2F6F9] hover:bg-[#E4EDF3] hover:border-[#3B6E8C] px-3 py-3 flex items-center justify-between gap-2 transition group cursor-pointer">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-9 h-9 rounded-xl bg-white border border-[#CBDCE6] flex items-center justify-center text-lg shrink-0">🔤</span>
-                  <div class="min-w-0">
-                    <div class="text-sm font-extrabold text-[#0F2438] truncate">Destekleyici Algı</div>
-                    <div class="text-[10.5px] text-[#4E6478] truncate">Lateralleşme, ayrıntı, hat, harf, RAN</div>
-                  </div>
-                </div>
-                <span class="text-[#1E4E6E] font-bold text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0">↗</span>
-              </button>
+              <span class="text-[11.5px] font-medium text-[#536B62]">Bir alan seç, hemen çalışmaya başla.</span>
             </div>
-            <div class="text-[10.5px] text-[#647B90] pt-1 border-t border-[#E6EEF5]">Doğrudan okuma ve kelime tanıma becerileri</div>
           </div>
 
-          <!-- ANA PROGRAM 02: DİKKAT, ALGI VE ZİHİN ATÖLYESİ -->
-          <div class="bg-white rounded-[24px] border border-[#DCEAE7] border-t-4 border-t-[#0D9488] shadow-[0_8px_28px_rgba(14,77,78,0.06)] p-4 sm:p-5 flex flex-col gap-3">
-            <div class="flex items-start gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-[#E6F5F2] text-[#0F766E] flex items-center justify-center text-2xl shrink-0">🧠</div>
-              <div>
-                <div class="text-xl sm:text-2xl font-black tracking-tight uppercase text-[#0F2438] leading-tight">Dikkat, Algı ve Zihin Atölyesi</div>
-                <p class="text-[11.5px] text-[#4E6478] mt-0.5">Okumaya temel oluşturan tüm dikkat, hafıza, algı ve mantık çalışmaları tek yerde.</p>
+          <!-- Tilted Floating "Oku." Card -->
+          <div class="relative z-10 hidden sm:flex items-center justify-center shrink-0 pr-4">
+            <div class="relative w-[220px] h-[200px] flex items-center justify-center">
+              <div class="absolute inset-0 rounded-full border border-[#B2C8BA]/70"></div>
+              <div class="absolute -left-2 top-8 px-2.5 py-1.5 rounded-xl bg-[#FAF8F3] border border-[#DDE4DC] shadow-sm text-xs font-black text-[#1A352D] -rotate-6">Aa</div>
+              <div class="absolute -right-2 bottom-9 w-10 h-10 rounded-xl bg-[#E07A5F] text-white flex items-center justify-center text-lg shadow-md rotate-6">✦</div>
+              <div class="w-[150px] h-[168px] rounded-[22px] bg-[#FFFDF9] border border-[#DDE4DC] shadow-[0_18px_36px_rgba(20,41,35,0.12)] p-4 flex flex-col justify-between rotate-[5deg]">
+                <div class="flex items-center justify-between">
+                  <span class="text-[8px] font-extrabold uppercase tracking-[0.14em] text-[#8DA096]">RahatOku</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#E07A5F]"></span>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="h-1.5 w-3/4 rounded-full bg-[#E3EAE5]"></div>
+                  <div class="h-1.5 w-full rounded-full bg-[#EDF2EE]"></div>
+                  <div class="h-1.5 w-2/3 rounded-full bg-[#EDF2EE]"></div>
+                </div>
+                <div class="text-4xl font-black tracking-tight text-[#142923] leading-none">Oku<span class="text-[#E07A5F]">.</span></div>
               </div>
+              <div class="absolute -bottom-1 right-0 text-[8.5px] font-bold uppercase tracking-[0.16em] text-[#6B8478]">Öğren · Keşfet · Geliş</div>
             </div>
+          </div>
+        </section>
 
-            <button type="button" data-hub-go="attention" class="flex-1 w-full text-left rounded-2xl border border-[#CFE6E0] bg-gradient-to-br from-[#F4FBF9] via-white to-[#EDF7F5] hover:from-[#E6F5F0] hover:to-[#E0F2EE] hover:border-[#0D9488] px-4 py-4 sm:py-5 flex flex-col justify-between gap-4 transition group cursor-pointer shadow-sm">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#CFE6E0] text-[10.5px] font-extrabold text-[#0F766E]">12 Kategori</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#CFE6E0] text-[10.5px] font-extrabold text-[#0369A1]">3 Seviye</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#DFD8F2] text-[10.5px] font-extrabold text-[#4B3E87]">Etkileşimli Çalışmalar</span>
-              </div>
+        <!-- 4 Balanced Pastel Module Cards -->
+        <section class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-end justify-between gap-2 px-0.5">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#E07A5F]">Sana uygun bir başlangıç</div>
+              <h2 class="text-lg sm:text-xl font-black text-[#142923] tracking-tight mt-0.5">Nasıl çalışmak istersin?</h2>
+            </div>
+            <span class="text-[11px] font-medium text-[#6B7B74]">İhtiyacına göre bir alan seçebilirsin.</span>
+          </div>
 
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
+            <!-- 01 / OKUMA -->
+            <button type="button" data-hub-go="reading" class="ro-sage-card bg-white border border-[#E5E2D9] hover:border-[#B9C94A]">
               <div>
-                <div class="text-base sm:text-lg font-extrabold text-[#0F2438] leading-snug">Çalışma alanını içeride seç</div>
-                <p class="text-xs text-[#4E6478] mt-1 leading-relaxed">Görsel dikkat, hafıza, seçici dikkat, odaklanma, işitsel dikkat, örüntü, uzamsal algı, şekil-zemin, tarama, mantık, dürtü kontrolü ve sözel dikkat bir arada.</p>
+                <div class="text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#8B9791] mb-3">01 / Okuma</div>
+                <div class="w-10 h-10 rounded-xl bg-[#DDF27E] text-[#1D3511] flex items-center justify-center text-lg shadow-sm mb-3">📖</div>
+                <div class="text-lg font-black text-[#142923] leading-snug">Okuma Stüdyosu</div>
+                <p class="mt-1.5 text-[11.5px] text-[#5B6D65] leading-relaxed">Harflerden metinlere, kendi ritminde akıcı okumaya ilerle.</p>
               </div>
-
-              <div class="flex items-center justify-between pt-2 border-t border-[#DFEEEA]">
-                <span class="text-xs font-extrabold text-[#0F766E]">Atölyeye Gir</span>
-                <span class="w-8 h-8 rounded-full bg-[#0D9488] text-white flex items-center justify-center font-bold text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition">↗</span>
+              <span class="ro-sage-wm text-[82px] text-[#1A352D]">A</span>
+              <div class="relative z-10 mt-4 pt-2.5 border-t border-[#F0EDE6] flex items-center justify-between text-[11.5px] font-extrabold text-[#142923]">
+                <span>Çalışmaya başla</span>
+                <span>↗</span>
               </div>
             </button>
-            <div class="text-[10.5px] text-[#6F8582] pt-1 border-t border-[#EBF3F1]">Genel dikkat, bellek ve görsel-mekânsal algı becerileri</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Clean Non-Overlapping Footer -->
-      <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#D6E2EC] text-[11px] text-[#5D7286]">
-        <div><strong class="text-[#0F2438]">Rahat<span class="text-[#0369A1]">Oku</span></strong> · Her çalışma hızına eşlik eden öğrenme deneyimi.</div>
-        <div>Açık kaynak eğitim platformu · rahatoku.com.tr</div>
-      </div>
+            <!-- 02 / DİKKAT & ALGI -->
+            <button type="button" data-hub-go="attention" class="ro-sage-card bg-[#E3ECE5] border border-[#CFE0D3] hover:border-[#78A684]">
+              <div>
+                <div class="text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#667F6E] mb-3">02 / Dikkat &amp; Algı</div>
+                <div class="w-10 h-10 rounded-xl bg-[#C8DEC9] text-[#1D3A27] flex items-center justify-center text-lg shadow-sm mb-3">✳</div>
+                <div class="text-lg font-black text-[#142923] leading-snug">Zihin Atölyesi</div>
+                <p class="mt-1.5 text-[11.5px] text-[#4C6454] leading-relaxed">Dikkat, hafıza, görsel algı ve mantık becerilerini keşfet.</p>
+              </div>
+              <span class="ro-sage-wm text-[82px] text-[#1E472D]">✻</span>
+              <div class="relative z-10 mt-4 pt-2.5 border-t border-[#D2E2D6] flex items-center justify-between text-[11.5px] font-extrabold text-[#142923]">
+                <span>Atölyeyi keşfet</span>
+                <span>↗</span>
+              </div>
+            </button>
+
+            <!-- 03 / HIZLI GÖRME -->
+            <button type="button" data-hub-go="tach" class="ro-sage-card bg-[#F6E9DA] border border-[#EAD6BF] hover:border-[#D99B4E]">
+              <div>
+                <div class="text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#9A7A58] mb-3">03 / Hızlı Görme</div>
+                <div class="w-10 h-10 rounded-xl bg-[#F4D08B] text-[#6D4400] flex items-center justify-center text-lg shadow-sm mb-3">⚡</div>
+                <div class="text-lg font-black text-[#142923] leading-snug">Takistoskop</div>
+                <p class="mt-1.5 text-[11.5px] text-[#6C5842] leading-relaxed">Görsel algı ve kelime tanıma hızını kısa egzersizlerle geliştir.</p>
+              </div>
+              <span class="ro-sage-wm text-[76px] text-[#B8731E]">⚡</span>
+              <div class="relative z-10 mt-4 pt-2.5 border-t border-[#EBD9C4] flex items-center justify-between text-[11.5px] font-extrabold text-[#142923]">
+                <span>Egzersize geç</span>
+                <span>↗</span>
+              </div>
+            </button>
+
+            <!-- 04 / OKUMA RİTMİ -->
+            <button type="button" data-hub-go="shadow" class="ro-sage-card bg-[#EAE6F4] border border-[#DBD4EC] hover:border-[#8B76C9]">
+              <div>
+                <div class="text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#7A6FA0] mb-3">04 / Okuma Ritmi</div>
+                <div class="w-10 h-10 rounded-xl bg-[#D7CCF0] text-[#3F2E75] flex items-center justify-center text-lg shadow-sm mb-3">◎</div>
+                <div class="text-lg font-black text-[#142923] leading-snug">Gölgeleme</div>
+                <p class="mt-1.5 text-[11.5px] text-[#5B5278] leading-relaxed">Gözle takibi, odak ve okuma temposunu birlikte geliştir.</p>
+              </div>
+              <span class="ro-sage-wm text-[76px] text-[#5B459E]">◎</span>
+              <div class="relative z-10 mt-4 pt-2.5 border-t border-[#DCD5ED] flex items-center justify-between text-[11.5px] font-extrabold text-[#142923]">
+                <span>Ritmi yakala</span>
+                <span>↗</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Minimal Footer -->
+        <footer class="pt-2.5 border-t border-[#E5E2D9] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6B7B74]">
+          <div><strong class="text-[#142923]">rahatoku</strong> — Herkes için daha rahat bir öğrenme yolculuğu</div>
+          <div>rahatoku.com.tr · Ücretsiz öğrenme alanı</div>
+        </footer>
+      </main>
     </div>
   </div>
 
@@ -18433,22 +18793,48 @@ function renderVisPack12() {
 <div id="roLatProOverlay" class="hidden" role="dialog" aria-modal="true" aria-label="Lateralleşme Stüdyosu">
   <!-- Top Bar -->
   <div class="w-full max-w-[1180px] flex flex-wrap items-center justify-between gap-2 mb-2 shrink-0">
-    <div id="roLatModeTabs" class="flex flex-wrap items-center gap-1.5 max-w-[920px]">
-      <button type="button" data-lat-mode="direction" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer border">🧭 Yönü Bul</button>
-      <button type="button" data-lat-mode="hands" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer border">🖐️ Sağ / Sol El</button>
-      <button type="button" data-lat-mode="front" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer border">👦 Önden Beden</button>
-      <button type="button" data-lat-mode="back" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer border">🚶 Arkadan Beden</button>
-      <button type="button" data-lat-mode="letters" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer border">🔤 b/d/p/q Yön</button>
-      <button type="button" data-lat-mode="oddone" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer border">👀 Farklı Yön</button>
-      <button type="button" data-lat-mode="shoes" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer border">👟 Sağ / Sol Ayak</button>
-      <button type="button" data-lat-mode="clock" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer border">🕐 Saat Yönü</button>
-      <button type="button" data-lat-mode="compass" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer border">🗺️ Pusula</button>
-      <button type="button" data-lat-mode="linehead" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer border">📖 Satır Yönü</button>
-      <button type="button" data-lat-mode="traffic" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer border">🚦 Trafik &amp; Dönüş</button>
-      <button type="button" data-lat-mode="symmetry" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer border">🪞 Ayna Yansıma</button>
-      <button type="button" data-lat-mode="dualrule" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer border">🎭 Ters Köşe</button>
-      <button type="button" data-lat-mode="speed" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer border">⚡ 30 sn Hız</button>
-      <button type="button" data-lat-mode="mixed" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer border">🎯 Karma Tur (10)</button>
+    <div class="relative flex items-center gap-1.5" id="roLatModePickerWrap">
+      <button id="roLatPrevModeBtn" type="button" title="Önceki Mod" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-black text-base flex items-center justify-center transition cursor-pointer shrink-0">‹</button>
+      <button id="roLatModeToggleBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ffda73] hover:bg-[#ffe18c] text-[#3d2100] border border-[#fff7e0] text-xs sm:text-sm font-black shadow-md transition cursor-pointer whitespace-nowrap">
+        <span id="roLatActiveModeLabel">🧭 Yönü Bul</span>
+        <span class="px-1.5 py-0.5 rounded-full bg-[#3d2100]/12 text-[10px] font-extrabold">15 Mod ▾</span>
+      </button>
+      <button id="roLatNextModeBtn" type="button" title="Sonraki Mod" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-black text-base flex items-center justify-center transition cursor-pointer shrink-0">›</button>
+
+      <div id="roLatModeDrawer" class="hidden">
+        <div id="roLatModeTabs" class="space-y-3">
+          <div>
+            <div class="text-[10px] font-black uppercase tracking-widest text-teal-200/80 mb-1.5">Temel Yön &amp; Beden</div>
+            <div class="ro-lat-drawer-grid">
+              <button type="button" data-lat-mode="direction" class="ro-lat-tab-btn">🧭 Yönü Bul</button>
+              <button type="button" data-lat-mode="hands" class="ro-lat-tab-btn">🖐️ Sağ / Sol El</button>
+              <button type="button" data-lat-mode="front" class="ro-lat-tab-btn">👦 Önden Beden</button>
+              <button type="button" data-lat-mode="back" class="ro-lat-tab-btn">🚶 Arkadan Beden</button>
+              <button type="button" data-lat-mode="shoes" class="ro-lat-tab-btn">👟 Sağ / Sol Ayak</button>
+            </div>
+          </div>
+          <div>
+            <div class="text-[10px] font-black uppercase tracking-widest text-sky-200/80 mb-1.5">Okuma, Harf &amp; Mekân</div>
+            <div class="ro-lat-drawer-grid">
+              <button type="button" data-lat-mode="letters" class="ro-lat-tab-btn">🔤 b/d/p/q Yön</button>
+              <button type="button" data-lat-mode="linehead" class="ro-lat-tab-btn">📖 Satır Yönü</button>
+              <button type="button" data-lat-mode="oddone" class="ro-lat-tab-btn">👀 Farklı Yön</button>
+              <button type="button" data-lat-mode="clock" class="ro-lat-tab-btn">🕐 Saat Yönü</button>
+              <button type="button" data-lat-mode="compass" class="ro-lat-tab-btn">🗺️ Pusula</button>
+              <button type="button" data-lat-mode="traffic" class="ro-lat-tab-btn">🚦 Trafik &amp; Dönüş</button>
+              <button type="button" data-lat-mode="symmetry" class="ro-lat-tab-btn">🪞 Ayna Yansıma</button>
+              <button type="button" data-lat-mode="dualrule" class="ro-lat-tab-btn">🎭 Ters Köşe</button>
+            </div>
+          </div>
+          <div>
+            <div class="text-[10px] font-black uppercase tracking-widest text-amber-200/80 mb-1.5">Hız &amp; Karma</div>
+            <div class="ro-lat-drawer-grid">
+              <button type="button" data-lat-mode="speed" class="ro-lat-tab-btn">⚡ 30 sn Hız</button>
+              <button type="button" data-lat-mode="mixed" class="ro-lat-tab-btn">🎯 Karma Tur (10)</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="flex items-center gap-1.5">
       <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/40 border border-white/25 text-white text-xs sm:text-sm font-extrabold">
@@ -21042,6 +21428,603 @@ function renderVisPack12() {
       openOverlay(Number(trigger.dataset.roPhotomemPro) || 0);
     }
   }, true);
+})();
+</script>
+
+
+
+<script id="roLatTidyBarScript">
+(() => {
+  const ORDER = ['direction','hands','front','back','shoes','letters','linehead','oddone','clock','compass','traffic','symmetry','dualrule','speed','mixed'];
+  const LABELS = {
+    direction:'🧭 Yönü Bul', hands:'🖐️ Sağ / Sol El', front:'👦 Önden Beden', back:'🚶 Arkadan Beden',
+    shoes:'👟 Sağ / Sol Ayak', letters:'🔤 b/d/p/q Yön', linehead:'📖 Satır Yönü', oddone:'👀 Farklı Yön',
+    clock:'🕐 Saat Yönü', compass:'🗺️ Pusula', traffic:'🚦 Trafik & Dönüş', symmetry:'🪞 Ayna Yansıma',
+    dualrule:'🎭 Ters Köşe', speed:'⚡ 30 sn Hız', mixed:'🎯 Karma Tur (10)'
+  };
+  const toggleBtn = document.getElementById('roLatModeToggleBtn');
+  const drawer = document.getElementById('roLatModeDrawer');
+  const labelEl = document.getElementById('roLatActiveModeLabel');
+  const prevBtn = document.getElementById('roLatPrevModeBtn');
+  const nextBtn = document.getElementById('roLatNextModeBtn');
+  if (!toggleBtn || !drawer || !labelEl) return;
+
+  let curIdx = 0;
+  function syncActive(mode) {
+    const i = ORDER.indexOf(mode);
+    if (i !== -1) curIdx = i;
+    if (LABELS[mode]) labelEl.textContent = LABELS[mode];
+    drawer.querySelectorAll('[data-lat-mode]').forEach(b => {
+      const on = b.dataset.latMode === mode;
+      b.style.background = on ? '#ffda73' : 'rgba(255,255,255,0.1)';
+      b.style.color = on ? '#3d2100' : '#fff';
+      b.style.borderColor = on ? '#fff7e0' : 'rgba(255,255,255,0.2)';
+    });
+  }
+
+  toggleBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    drawer.classList.toggle('hidden');
+  });
+  drawer.addEventListener('click', e => {
+    const b = e.target.closest('[data-lat-mode]');
+    if (!b) return;
+    syncActive(b.dataset.latMode);
+    drawer.classList.add('hidden');
+  });
+  prevBtn?.addEventListener('click', () => {
+    curIdx = (curIdx - 1 + ORDER.length) % ORDER.length;
+    const target = drawer.querySelector(`[data-lat-mode="${ORDER[curIdx]}"]`);
+    if (target) { target.click(); syncActive(ORDER[curIdx]); }
+  });
+  nextBtn?.addEventListener('click', () => {
+    curIdx = (curIdx + 1) % ORDER.length;
+    const target = drawer.querySelector(`[data-lat-mode="${ORDER[curIdx]}"]`);
+    if (target) { target.click(); syncActive(ORDER[curIdx]); }
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#roLatModePickerWrap')) drawer.classList.add('hidden');
+    const launch = e.target.closest('[data-ro-lat-pro]');
+    if (launch) syncActive(launch.dataset.roLatPro || 'direction');
+  });
+  syncActive('direction');
+})();
+</script>
+
+
+<div id="roMemProOverlay" class="hidden" role="dialog" aria-modal="true" aria-label="Görsel Hafıza Stüdyosu">
+  <!-- Top Compact Header -->
+  <div class="w-full max-w-[1160px] flex flex-wrap items-center justify-between gap-2 mb-3 shrink-0">
+    <div id="roMemModeTabs" class="flex flex-wrap items-center gap-1.5">
+      <button type="button" data-mem-mode="cards" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition cursor-pointer border">🃏 Kart Eşleştirme</button>
+      <button type="button" data-mem-mode="missing" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition cursor-pointer border">❓ Eksik Olanı Bul</button>
+      <button type="button" data-mem-mode="grid" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition cursor-pointer border">🟦 Konum Hafızası</button>
+      <button type="button" data-mem-mode="sequence" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition cursor-pointer border">🔢 Sıralamayı Hatırla</button>
+      <button type="button" data-mem-mode="colorpair" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition cursor-pointer border">🎨 Renk &amp; Şekil</button>
+      <button type="button" data-mem-mode="countmem" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition cursor-pointer border">🔢 Kaç Tane Vardı?</button>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/35 border border-white/20 text-white text-xs font-extrabold">⭐ <span id="roMemScore">0</span></div>
+      <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/35 border border-white/20 text-amber-200 text-xs font-extrabold">🔥 <span id="roMemStreak">0</span></div>
+      <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/35 border border-white/20 text-sky-200 text-xs font-extrabold">⏱ <span id="roMemTimer">0 sn</span></div>
+      <button id="roMemSoundBtn" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-sm cursor-pointer">🔊</button>
+      <button id="roMemFsBtn" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-sm cursor-pointer">⛶</button>
+      <button id="roMemCloseBtn" type="button" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 border border-white/40 text-white text-sm font-black cursor-pointer">✕</button>
+    </div>
+  </div>
+
+  <!-- Main Stage Card -->
+  <div class="w-full max-w-[1160px] flex-1 min-h-0 rounded-[28px] bg-[#fffdf9] border-2 border-indigo-200 shadow-2xl p-4 sm:p-6 flex flex-col overflow-hidden">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 shrink-0">
+      <div>
+        <div id="roMemCatTag" class="text-[10px] font-black uppercase tracking-widest text-indigo-600">GÖRSEL HAFIZA STÜDYOSU</div>
+        <h3 id="roMemQuestion" class="text-base sm:text-xl font-extrabold text-slate-800">Aynı çiftleri bul!</h3>
+      </div>
+      <div id="roMemLevels" class="flex items-center gap-1.5">
+        <button type="button" data-mem-lvl="easy" class="px-3 py-1 rounded-full text-xs font-extrabold border cursor-pointer transition">Kolay</button>
+        <button type="button" data-mem-lvl="medium" class="px-3 py-1 rounded-full text-xs font-extrabold border cursor-pointer transition">Orta</button>
+        <button type="button" data-mem-lvl="hard" class="px-3 py-1 rounded-full text-xs font-extrabold border cursor-pointer transition">Zor</button>
+        <button id="roMemNewBtn" type="button" class="ml-1 px-3.5 py-1 rounded-full text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer transition">↻ Yeni Tur</button>
+      </div>
+    </div>
+
+    <div id="roMemStatus" class="text-center text-sm sm:text-base font-extrabold text-indigo-700 py-2 min-h-[34px] shrink-0"></div>
+    <div id="roMemStage" class="flex-1 min-h-0 overflow-y-auto flex flex-col items-center justify-center p-2"></div>
+    <div id="roMemOptions" class="flex flex-wrap items-center justify-center gap-2.5 pt-3 shrink-0"></div>
+  </div>
+</div>
+
+
+<script id="roMemProScript">
+(() => {
+  const overlay = document.getElementById('roMemProOverlay');
+  if (!overlay) return;
+
+  const ICONS = ['🍎','🐶','🚀','🌟','🦋','🎈','🚗','🌸','🐸','🍓','🐟','🎁','🍕','🦁','🌙','🎨'];
+  const SHAPES = [
+    { id:'circle', name:'Daire', draw:(c)=>`<circle cx="50" cy="50" r="36" fill="${c}" stroke="#1e293b" stroke-width="5"/>` },
+    { id:'square', name:'Kare', draw:(c)=>`<rect x="16" y="16" width="68" height="68" rx="12" fill="${c}" stroke="#1e293b" stroke-width="5"/>` },
+    { id:'tri', name:'Üçgen', draw:(c)=>`<polygon points="50,12 88,84 12,84" fill="${c}" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>` },
+    { id:'star', name:'Yıldız', draw:(c)=>`<polygon points="50,10 61,38 92,38 66,56 76,86 50,68 24,86 34,56 8,38 39,38" fill="${c}" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>` }
+  ];
+  const COLORS = [
+    { name:'Kırmızı', hex:'#ef4444' },
+    { name:'Mavi', hex:'#3b82f6' },
+    { name:'Yeşil', hex:'#10b981' },
+    { name:'Sarı', hex:'#f59e0b' },
+    { name:'Mor', hex:'#8b5cf6' }
+  ];
+
+  const tabsWrap = document.getElementById('roMemModeTabs');
+  const stage = document.getElementById('roMemStage');
+  const optsEl = document.getElementById('roMemOptions');
+  const qEl = document.getElementById('roMemQuestion');
+  const statusEl = document.getElementById('roMemStatus');
+  const scoreEl = document.getElementById('roMemScore');
+  const streakEl = document.getElementById('roMemStreak');
+  const timerEl = document.getElementById('roMemTimer');
+  const soundBtn = document.getElementById('roMemSoundBtn');
+
+  let mode = 'cards';
+  let level = 'easy';
+  let score = 0;
+  let streak = 0;
+  let soundOn = true;
+  let timerInt = null;
+  let timers = [];
+  let startTs = 0;
+  let audioCtx = null;
+
+  const shuffle = a => { const b = a.slice(); for (let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; };
+  const clearAllTimers = () => { timers.forEach(t => clearTimeout(t)); timers = []; };
+  const wait = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); };
+
+  function tone(ok) {
+    if (!soundOn) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = ok ? 'triangle' : 'sawtooth';
+      o.frequency.setValueAtTime(ok ? 660 : 210, now);
+      if (ok) o.frequency.exponentialRampToValueAtTime(980, now + 0.14);
+      g.gain.setValueAtTime(0.12, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now); o.stop(now + 0.24);
+    } catch (_) {}
+  }
+
+  function addWin() {
+    score++; streak++;
+    scoreEl.textContent = String(score);
+    streakEl.textContent = String(streak);
+    tone(true);
+    try {
+      const k = 'ro_att_academy_v2';
+      const st = JSON.parse(localStorage.getItem(k) || '{"done":0,"correct":0,"attempts":0,"byCat":{}}');
+      st.done = (st.done||0) + 1;
+      st.correct = (st.correct||0) + 1;
+      st.attempts = (st.attempts||0) + 1;
+      st.byCat = st.byCat || {};
+      st.byCat.memory = (st.byCat.memory||0) + 1;
+      localStorage.setItem(k, JSON.stringify(st));
+    } catch (_) {}
+  }
+
+  function addMiss() {
+    streak = 0;
+    streakEl.textContent = '0';
+    tone(false);
+  }
+
+  function syncUI() {
+    tabsWrap.querySelectorAll('[data-mem-mode]').forEach(b => {
+      const on = b.dataset.memMode === mode;
+      b.className = on
+        ? 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition cursor-pointer border bg-[#ffda73] text-[#3d2100] border-[#fff7e0] shadow-md'
+        : 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition cursor-pointer border bg-white/15 text-white border-white/25 hover:bg-white/25';
+    });
+    document.querySelectorAll('[data-mem-lvl]').forEach(b => {
+      const on = b.dataset.memLvl === level;
+      b.className = on
+        ? 'px-3 py-1 rounded-full text-xs font-extrabold border cursor-pointer transition bg-indigo-600 text-white border-indigo-600'
+        : 'px-3 py-1 rounded-full text-xs font-extrabold border cursor-pointer transition bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+    });
+  }
+
+  function startRound() {
+    clearAllTimers();
+    stage.innerHTML = '';
+    optsEl.innerHTML = '';
+    statusEl.textContent = '';
+    syncUI();
+
+    if (mode === 'cards') runCards();
+    else if (mode === 'missing') runMissing();
+    else if (mode === 'grid') runGrid();
+    else if (mode === 'sequence') runSequence();
+    else if (mode === 'colorpair') runColorPair();
+    else if (mode === 'countmem') runCountMem();
+  }
+
+  function runCards() {
+    const pairs = level === 'hard' ? 8 : (level === 'medium' ? 6 : 3);
+    const cols = level === 'hard' ? 4 : (level === 'medium' ? 4 : 3);
+    const deck = shuffle([...shuffle(ICONS).slice(0, pairs), ...shuffle(ICONS).slice(0, pairs)].slice(0, pairs*2));
+    // Rebuild cleanly with exact pairs
+    const chosen = shuffle(ICONS).slice(0, pairs);
+    const exactDeck = shuffle([...chosen, ...chosen]);
+    qEl.textContent = 'Aynı kart çiftlerini eşleştir!';
+    statusEl.textContent = `${pairs} çift bulunuyor`;
+
+    let open = [];
+    let matched = 0;
+    let locked = false;
+
+    const grid = document.createElement('div');
+    grid.className = 'grid gap-3 w-full';
+    grid.style.maxWidth = cols === 3 ? '420px' : '560px';
+    grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+
+    exactDeck.forEach(sym => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ro-mem-card-btn';
+      btn.textContent = '?';
+      btn.addEventListener('click', () => {
+        if (locked || btn.classList.contains('flipped') || btn.classList.contains('matched')) return;
+        btn.classList.add('flipped');
+        btn.textContent = sym;
+        open.push({ btn, sym });
+        if (open.length === 2) {
+          locked = true;
+          if (open[0].sym === open[1].sym) {
+            open.forEach(x => x.btn.classList.add('matched'));
+            matched++;
+            tone(true);
+            statusEl.textContent = `Harika! ${matched} / ${pairs} çift eşleşti.`;
+            open = [];
+            locked = false;
+            if (matched === pairs) {
+              addWin();
+              statusEl.textContent = '🎉 Tebrikler! Tüm çiftleri buldun!';
+            }
+          } else {
+            addMiss();
+            wait(() => {
+              open.forEach(x => { x.btn.classList.remove('flipped'); x.btn.textContent = '?'; });
+              open = [];
+              locked = false;
+            }, 680);
+          }
+        }
+      });
+      grid.appendChild(btn);
+    });
+    stage.appendChild(grid);
+  }
+
+  function runMissing() {
+    const count = level === 'hard' ? 8 : (level === 'medium' ? 6 : 4);
+    const showMs = level === 'hard' ? 3200 : (level === 'medium' ? 3800 : 4200);
+    const set = shuffle(ICONS).slice(0, count);
+    const missing = set[Math.floor(Math.random() * set.length)];
+    qEl.textContent = 'Resimleri dikkatlice incele — birazdan biri kaybolacak!';
+    statusEl.textContent = 'Aklında tut...';
+
+    const box = document.createElement('div');
+    box.className = 'flex flex-wrap items-center justify-center gap-3 p-5 rounded-3xl bg-indigo-50 border-2 border-indigo-200 max-w-[680px]';
+    box.innerHTML = set.map(i => `<span class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white shadow-sm border border-slate-200 flex items-center justify-center text-4xl sm:text-5xl">${i}</span>`).join('');
+    stage.appendChild(box);
+
+    wait(() => {
+      const rem = shuffle(set.filter(i => i !== missing));
+      box.innerHTML = rem.map(i => `<span class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white shadow-sm border border-slate-200 flex items-center justify-center text-4xl sm:text-5xl">${i}</span>`).join('');
+      qEl.textContent = 'Hangi resim eksildi?';
+      statusEl.textContent = 'Aşağıdan eksik olanı seç!';
+      const distractors = shuffle(ICONS.filter(i => !set.includes(i))).slice(0, 3);
+      shuffle([missing, ...distractors]).forEach(opt => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white hover:bg-indigo-50 border-2 border-slate-200 text-4xl shadow-sm cursor-pointer transition';
+        b.textContent = opt;
+        b.addEventListener('click', () => {
+          optsEl.querySelectorAll('button').forEach(x => x.disabled = true);
+          if (opt === missing) {
+            b.classList.add('border-emerald-500', 'bg-emerald-50');
+            addWin();
+            statusEl.textContent = '✓ Doğru! Kaybolan resmi hatırladın!';
+          } else {
+            b.classList.add('border-rose-500', 'bg-rose-50');
+            addMiss();
+            statusEl.textContent = `Eksik olan resim ${missing} idi.`;
+          }
+          wait(startRound, 1400);
+        });
+        optsEl.appendChild(b);
+      });
+    }, showMs);
+  }
+
+  function runGrid() {
+    const size = level === 'hard' ? 5 : (level === 'medium' ? 4 : 3);
+    const targetCount = level === 'hard' ? 6 : (level === 'medium' ? 5 : 3);
+    const total = size * size;
+    const targets = new Set(shuffle([...Array(total).keys()]).slice(0, targetCount));
+    const found = new Set();
+    let ready = false;
+
+    qEl.textContent = 'Yanan karelerin yerini aklında tut!';
+    statusEl.textContent = 'İzle...';
+
+    const grid = document.createElement('div');
+    grid.className = 'grid gap-2.5 w-full';
+    grid.style.maxWidth = size === 3 ? '340px' : (size === 4 ? '420px' : '460px');
+    grid.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
+
+    const cells = [];
+    for (let i = 0; i < total; i++) {
+      const c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'ro-mem-tile' + (targets.has(i) ? ' flash' : '');
+      c.addEventListener('click', () => {
+        if (!ready || found.has(i)) return;
+        if (targets.has(i)) {
+          found.add(i);
+          c.classList.add('ok');
+          c.textContent = '✓';
+          tone(true);
+          statusEl.textContent = `${found.size} / ${targetCount} kare bulundu`;
+          if (found.size === targetCount) {
+            ready = false;
+            addWin();
+            statusEl.textContent = '🎉 Harika konum hafızası!';
+            wait(startRound, 1300);
+          }
+        } else {
+          ready = false;
+          c.classList.add('bad');
+          c.textContent = '✕';
+          targets.forEach(t => cells[t].classList.add('flash'));
+          addMiss();
+          statusEl.textContent = 'Yanlış kare! Doğru yerler tekrar gösteriliyor.';
+          wait(startRound, 1700);
+        }
+      });
+      cells.push(c);
+      grid.appendChild(c);
+    }
+    stage.appendChild(grid);
+
+    wait(() => {
+      cells.forEach(c => c.classList.remove('flash'));
+      ready = true;
+      qEl.textContent = `Aynı ${targetCount} kareyi işaretle!`;
+      statusEl.textContent = 'Şimdi dokunarak bul.';
+    }, level === 'hard' ? 2100 : 2500);
+  }
+
+  function runSequence() {
+    const seqLen = level === 'hard' ? 5 : (level === 'medium' ? 4 : 3);
+    const pool = shuffle(ICONS).slice(0, 4);
+    const seq = Array.from({ length: seqLen }, () => Math.floor(Math.random() * 4));
+    let step = 0;
+    let ready = false;
+
+    qEl.textContent = 'Parlayan sırayı dikkatle izle!';
+    statusEl.textContent = 'İzle...';
+
+    const row = document.createElement('div');
+    row.className = 'grid grid-cols-2 sm:grid-cols-4 gap-3.5 max-w-[560px] w-full';
+    const btns = pool.map((sym, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ro-mem-tile h-24 sm:h-28 text-5xl';
+      b.textContent = sym;
+      b.addEventListener('click', () => {
+        if (!ready) return;
+        b.classList.add('flash');
+        wait(() => b.classList.remove('flash'), 200);
+        if (idx === seq[step]) {
+          step++;
+          tone(true);
+          statusEl.textContent = `Sıra doğru! (${step} / ${seqLen})`;
+          if (step === seqLen) {
+            ready = false;
+            addWin();
+            statusEl.textContent = '🎉 Sıralamanın tamamını doğru hatırladın!';
+            wait(startRound, 1300);
+          }
+        } else {
+          ready = false;
+          addMiss();
+          statusEl.textContent = 'Sıra karıştı! Yeni tur başlıyor...';
+          wait(startRound, 1400);
+        }
+      });
+      row.appendChild(b);
+      return b;
+    });
+    stage.appendChild(row);
+
+    seq.forEach((idx, i) => {
+      wait(() => {
+        btns[idx].classList.add('flash');
+        tone(true);
+        wait(() => btns[idx].classList.remove('flash'), 420);
+      }, 600 + i * 760);
+    });
+    wait(() => {
+      ready = true;
+      qEl.textContent = 'Şimdi aynı sırayla dokun!';
+      statusEl.textContent = `0 / ${seqLen}`;
+    }, 600 + seqLen * 760);
+  }
+
+  function runColorPair() {
+    const count = level === 'hard' ? 4 : 3;
+    const pickedShapes = shuffle(SHAPES).slice(0, count);
+    const pickedColors = shuffle(COLORS).slice(0, count);
+    const pairs = pickedShapes.map((s, i) => ({ shape: s, color: pickedColors[i] }));
+    const ask = pairs[Math.floor(Math.random() * pairs.length)];
+    qEl.textContent = 'Şekillerin renklerini aklında tut!';
+    statusEl.textContent = 'İncele...';
+
+    const row = document.createElement('div');
+    row.className = 'flex flex-wrap items-center justify-center gap-4 p-5 rounded-3xl bg-slate-50 border-2 border-slate-200';
+    row.innerHTML = pairs.map(p => `<div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white border border-slate-200 p-2 shadow-sm"><svg viewBox="0 0 100 100" class="w-full h-full">${p.shape.draw(p.color.hex)}</svg></div>`).join('');
+    stage.appendChild(row);
+
+    wait(() => {
+      row.innerHTML = `<div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-white border-4 border-indigo-400 p-3 shadow-md"><svg viewBox="0 0 100 100" class="w-full h-full">${ask.shape.draw('#cbd5e1')}</svg></div>`;
+      qEl.textContent = `"${ask.shape.name}" hangi renkteydi?`;
+      statusEl.textContent = 'Rengi seç!';
+      shuffle(COLORS).slice(0, 4).concat([ask.color]).filter((v,i,a)=>a.findIndex(x=>x.name===v.name)===i).slice(0,4).sort(()=>Math.random()-0.5).forEach(col => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 font-extrabold text-sm text-slate-800 cursor-pointer shadow-sm';
+        b.innerHTML = `<span class="w-5 h-5 rounded-full border border-black/15" style="background:${col.hex}"></span>${col.name}`;
+        b.addEventListener('click', () => {
+          optsEl.querySelectorAll('button').forEach(x => x.disabled = true);
+          if (col.name === ask.color.name) {
+            addWin();
+            statusEl.textContent = `✓ Doğru! ${ask.shape.name} ${ask.color.name} rengindeydi.`;
+          } else {
+            addMiss();
+            statusEl.textContent = `${ask.shape.name} aslında ${ask.color.name} rengindeydi.`;
+          }
+          wait(startRound, 1400);
+        });
+        optsEl.appendChild(b);
+      });
+    }, level === 'hard' ? 2800 : 3500);
+  }
+
+  function runCountMem() {
+    const target = ICONS[Math.floor(Math.random() * 6)];
+    const other = ICONS[6 + Math.floor(Math.random() * 6)];
+    const targetCount = level === 'hard' ? (4 + Math.floor(Math.random() * 4)) : (2 + Math.floor(Math.random() * 4));
+    const otherCount = level === 'hard' ? 6 : 4;
+    const all = shuffle([...Array(targetCount).fill(target), ...Array(otherCount).fill(other)]);
+
+    qEl.textContent = `Kaç tane ${target} olduğunu say ve aklında tut!`;
+    statusEl.textContent = 'Hızlıca say...';
+
+    const box = document.createElement('div');
+    box.className = 'flex flex-wrap items-center justify-center gap-3 p-6 rounded-3xl bg-amber-50 border-2 border-amber-200 max-w-[540px]';
+    box.innerHTML = all.map(s => `<span class="text-4xl sm:text-5xl">${s}</span>`).join('');
+    stage.appendChild(box);
+
+    wait(() => {
+      box.innerHTML = `<div class="text-center py-6 px-10"><div class="text-6xl mb-2">${target}</div><div class="text-lg font-black text-slate-600">Kaç tane vardı?</div></div>`;
+      qEl.textContent = `Ekranda kaç tane ${target} vardı?`;
+      statusEl.textContent = 'Sayıyı seç!';
+      const choices = [...new Set([targetCount, Math.max(1, targetCount-1), targetCount+1, targetCount+2])].sort((a,b)=>a-b);
+      choices.forEach(num => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'w-16 h-16 rounded-2xl border-2 border-slate-200 bg-white hover:bg-indigo-50 text-2xl font-black text-slate-800 shadow-sm cursor-pointer';
+        b.textContent = String(num);
+        b.addEventListener('click', () => {
+          optsEl.querySelectorAll('button').forEach(x => x.disabled = true);
+          if (num === targetCount) {
+            b.classList.add('bg-emerald-100', 'border-emerald-500');
+            addWin();
+            statusEl.textContent = `✓ Harika! Tam ${targetCount} tane vardı.`;
+          } else {
+            b.classList.add('bg-rose-100', 'border-rose-500');
+            addMiss();
+            statusEl.textContent = `Doğru sayı ${targetCount} idi.`;
+          }
+          wait(startRound, 1400);
+        });
+        optsEl.appendChild(b);
+      });
+    }, level === 'hard' ? 2800 : 3500);
+  }
+
+  function openMemPro(startMode = 'cards') {
+    mode = startMode;
+    overlay.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    startTs = Date.now();
+    if (timerInt) clearInterval(timerInt);
+    timerInt = setInterval(() => {
+      timerEl.textContent = Math.floor((Date.now() - startTs) / 1000) + ' sn';
+    }, 500);
+    startRound();
+    if (overlay.requestFullscreen && !document.fullscreenElement) {
+      overlay.requestFullscreen().catch(() => {});
+    }
+  }
+
+  function closeMemPro() {
+    clearAllTimers();
+    if (timerInt) clearInterval(timerInt);
+    overlay.classList.add('hidden');
+    document.body.style.overflow = '';
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  tabsWrap.addEventListener('click', e => {
+    const b = e.target.closest('[data-mem-mode]');
+    if (b) { mode = b.dataset.memMode; startRound(); }
+  });
+  document.getElementById('roMemLevels').addEventListener('click', e => {
+    const b = e.target.closest('[data-mem-lvl]');
+    if (b) { level = b.dataset.memLvl; startRound(); }
+  });
+  document.getElementById('roMemNewBtn').addEventListener('click', startRound);
+  document.getElementById('roMemCloseBtn').addEventListener('click', closeMemPro);
+  document.getElementById('roMemFsBtn').addEventListener('click', () => {
+    if (!document.fullscreenElement && overlay.requestFullscreen) overlay.requestFullscreen().catch(() => {});
+    else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  });
+  soundBtn.addEventListener('click', () => { soundOn = !soundOn; soundBtn.textContent = soundOn ? '🔊' : '🔇'; });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !overlay.classList.contains('hidden')) closeMemPro();
+  });
+
+  // Inject launch button inside Görsel Hafıza category strip & breadcrumb
+  function injectMemBtn() {
+    const strip = document.getElementById('roCatUnifiedStrip');
+    const isMem = document.getElementById('roAttGameCategory')?.textContent?.toUpperCase().includes('GÖRSEL HAFIZA');
+    if (strip && isMem && !strip.querySelector('[data-ro-mem-pro]')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.roMemPro = 'cards';
+      btn.className = 'px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs sm:text-sm font-extrabold shadow-sm hover:brightness-105 transition cursor-pointer';
+      btn.textContent = '🧠 Görsel Hafıza Stüdyosu (6 Mod)';
+      strip.insertBefore(btn, strip.firstChild);
+    }
+    const bcSib = document.getElementById('roBreadcrumbSiblings');
+    const bcLbl = document.getElementById('roBreadcrumbCatLabel');
+    if (bcSib && bcLbl && bcLbl.textContent.includes('Görsel Hafıza') && !bcSib.querySelector('[data-ro-mem-pro]')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.roMemPro = 'cards';
+      btn.className = 'px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs sm:text-sm font-extrabold shadow-sm hover:brightness-105 transition cursor-pointer';
+      btn.textContent = '🧠 Görsel Hafıza Stüdyosu (6 Mod)';
+      bcSib.insertBefore(btn, bcSib.firstChild);
+    }
+  }
+  const mo = new MutationObserver(() => injectMemBtn());
+  mo.observe(document.body, { childList: true, subtree: true });
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-ro-mem-pro]');
+    if (t) {
+      e.preventDefault();
+      e.stopPropagation();
+      openMemPro(t.dataset.roMemPro || 'cards');
+    }
+  }, true);
+
+  window.openRoMemPro = openMemPro;
 })();
 </script>
 
